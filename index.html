@@ -1,0 +1,2451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8f1d1d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="宫灯一盏">
+<title>宫灯一盏</title>
+<meta name="claude:search" content="一款可以缩在屏幕角落里玩的宫斗养成文字游戏，正剧虐心向，分两部、两条主线，一局约两小时。玩家从答应起步，按月推进，每月上下旬各选一件事做，穿插主线剧情和随机事件，属性、人物关系和证据决定二十一种结局之一，包括黑化女帝线与宠冠六宫线。朱红宫墙配金色点缀的竖版小窗界面，类似橙光宫斗养成、互动小说或宫廷模拟器。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--wall:light-dark(#8f1d1d,#3a0f12);--wall2:light-dark(#6e1414,#250a0c);--gold:light-dark(#d9a441,#e0b45a);--paper:light-dark(#fbf5ea,#1b1414);--ink:light-dark(#2a1a14,#f1e6d6);--mute:light-dark(#7a6253,#b9a28c);--line:light-dark(#e6d6bd,#3d2c28);--btn:light-dark(#fff,#261b1a);--hl:light-dark(#8f1d1d,#e0b45a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;-webkit-tap-highlight-color:transparent;background:var(--wall2);color:var(--ink);font:16px/1.7 "Noto Serif SC","Songti SC","SimSun",serif;overflow-x:clip;display:flex;justify-content:center}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>window.addEventListener('error',function(e){var t=document.getElementById('txt');if(t)t.textContent='游戏加载出错：'+(e.message||'未知错误')+'\n\n请把这一屏截图发给我。'});</script>
+</head>
+<body>
+<noscript><div style="padding:24px;font-size:16px;line-height:1.7">这个游戏需要在浏览器里打开（Chrome、Safari、Edge 都可以）。文件预览、聊天软件内置的查看器不能运行它。</div></noscript>
+<style>
+#app{width:100%;max-width:440px;min-height:100%;display:flex;flex-direction:column;background:var(--paper)}
+header{transition:filter .8s;background:var(--wall);padding-top:env(safe-area-inset-top);color:#fbeedd;position:relative;overflow:hidden;flex:none}
+#sky{display:block;width:100%;height:92px}
+.bar{position:absolute;inset:auto 0 0 0;display:flex;align-items:center;gap:10px;padding:8px 12px}
+#seal{flex:none;width:48px;height:48px;border:2px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-weight:900;font-size:14px;line-height:1.1;text-align:center;background:rgba(0,0,0,.25);border-radius:6px;padding:2px}
+.hd{flex:1}
+#chap{font-weight:700;font-size:15px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{height:4px;background:rgba(255,255,255,.2);border-radius:2px;margin-top:5px}
+#pg{height:100%;width:0;background:var(--gold);border-radius:2px;transition:width .5s}
+#menuBtn{flex:none;background:none;border:1px solid rgba(255,255,255,.4);border-radius:6px;width:44px;height:44px;color:#fbeedd;font-size:18px}
+#hud{transition:filter .8s;display:flex;justify-content:space-between;gap:6px;padding:6px 14px;background:var(--wall2);color:#f3dcc0;font-size:13px;flex-wrap:wrap}
+#hud b{color:var(--gold);font-weight:700}
+</style>
+<div id="app">
+<header>
+<svg id="sky" viewBox="0 0 440 92" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle id="glow" cx="370" cy="24" r="30" fill="#f6dc9a" opacity="0"/>
+<circle id="moon" cx="370" cy="24" r="13" fill="#f6dc9a" opacity=".9"/>
+<g id="pearls" opacity="0" fill="#fff4dc"><circle cx="12" cy="4" r="2"/><circle cx="28" cy="9" r="2"/><circle cx="44" cy="13" r="2"/><circle cx="60" cy="15" r="2.4"/><circle cx="76" cy="13" r="2"/><circle cx="92" cy="9" r="2"/><circle cx="108" cy="4" r="2"/><circle cx="60" cy="22" r="1.6"/><circle cx="60" cy="28" r="2.6" fill="#f2c14e"/></g>
+<g id="spring" opacity="0" fill="#f7b6c2"><circle cx="60" cy="18" r="2"/><circle cx="150" cy="30" r="1.6"/><circle cx="240" cy="12" r="2"/><circle cx="330" cy="44" r="1.5"/><circle cx="100" cy="46" r="1.4"/><circle cx="200" cy="36" r="1.7"/><circle cx="410" cy="20" r="1.6"/></g>
+<g id="summer" opacity="0" fill="#fff3a0"><circle cx="80" cy="40" r="1.3"/><circle cx="170" cy="22" r="1.1"/><circle cx="230" cy="48" r="1.3"/><circle cx="300" cy="30" r="1"/><circle cx="420" cy="50" r="1.2"/><circle cx="130" cy="52" r="1"/></g>
+<g id="autumn" opacity="0" fill="#e8913a"><ellipse cx="70" cy="22" rx="3" ry="1.4" transform="rotate(30 70 22)"/><ellipse cx="160" cy="40" rx="3" ry="1.4" transform="rotate(-20 160 40)"/><ellipse cx="250" cy="18" rx="3" ry="1.4" transform="rotate(50 250 18)"/><ellipse cx="320" cy="56" rx="3" ry="1.4" transform="rotate(10 320 56)"/><ellipse cx="410" cy="34" rx="3" ry="1.4" transform="rotate(-40 410 34)"/></g>
+<g fill="rgba(0,0,0,.28)"><path d="M0 66 L40 66 L60 52 L150 52 L170 66 L210 66 L210 92 L0 92Z"/><path d="M190 62 L230 62 L255 42 L345 42 L370 62 L440 62 L440 92 L190 92Z"/></g>
+<g id="wcap" opacity="0" fill="#f4f1ea"><path d="M60 52 L150 52 L152 54.5 L58 54.5Z"/><path d="M255 42 L345 42 L347 44.5 L253 44.5Z"/><path d="M0 66 L40 66 L41 68 L0 68Z"/><path d="M370 62 L440 62 L440 64 L371 64Z"/></g>
+<g id="ingots" opacity="0" fill="#e9b949"><path transform="translate(80 50)" d="M-7 0 Q-9 -6 -3 -4 Q0 -9 3 -4 Q9 -6 7 0 Z"/><path transform="translate(130 50)" d="M-7 0 Q-9 -6 -3 -4 Q0 -9 3 -4 Q9 -6 7 0 Z"/><path transform="translate(280 40)" d="M-7 0 Q-9 -6 -3 -4 Q0 -9 3 -4 Q9 -6 7 0 Z"/><path transform="translate(320 40)" d="M-7 0 Q-9 -6 -3 -4 Q0 -9 3 -4 Q9 -6 7 0 Z"/></g>
+<g fill="#f2b33d"><rect x="96" y="56" width="7" height="10" rx="2"/><rect x="296" y="48" width="7" height="10" rx="2"/></g>
+<g id="lan2" opacity="0" fill="#f2b33d"><rect x="20" y="66" width="6" height="9" rx="2"/><rect x="176" y="66" width="6" height="9" rx="2"/><rect x="236" y="62" width="6" height="9" rx="2"/></g>
+<g id="hairpin" opacity="0" stroke="#e9b949" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M150 8 L215 30"/><circle cx="146" cy="7" r="4" fill="#e9b949"/><path d="M142 4 Q136 -2 132 6 M150 4 Q156 -2 160 6"/><circle cx="185" cy="23" r="1.6" fill="#c0392b" stroke="none"/></g>
+<g id="snow" fill="#fff" opacity="0"><circle cx="40" cy="20" r="1.6"/><circle cx="120" cy="34" r="1.3"/><circle cx="200" cy="14" r="1.8"/><circle cx="260" cy="40" r="1.2"/><circle cx="320" cy="58" r="1.5"/><circle cx="410" cy="46" r="1.3"/><circle cx="80" cy="50" r="1.2"/></g>
+</svg>
+<div class="bar"><div id="seal">答应</div><div class="hd"><div id="chap">宫灯一盏</div><div class="prog"><div id="pg"></div></div></div><button id="menuBtn" aria-label="菜单">☰</button></div>
+</header>
+<div id="hud"></div>
+
+<style>
+main{flex:1;padding:14px max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:10px}
+#who{font-weight:700;color:var(--hl);font-size:14px;min-height:1em}
+#txt{font-size:16px;white-space:pre-line}
+#res{font-size:15px;color:var(--mute);border-left:3px solid var(--gold);padding:2px 0 2px 10px;display:none;white-space:pre-line}
+#opts{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+#opts button{text-align:left;background:var(--btn);border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:44px;font-size:15px;line-height:1.5;transition:border-color .15s,transform .15s}
+#opts button:hover:not(:disabled){border-color:var(--gold);transform:translateX(2px)}
+#opts button.go{background:var(--wall);color:#fbeedd;border-color:var(--wall);text-align:center;font-weight:700}
+#opts button:disabled{opacity:.5;cursor:not-allowed}
+#opts small{display:block;color:var(--mute);font-size:13px}
+#opts .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#opts .grid button{padding:8px 10px}
+.toast{position:fixed;left:50%;top:128px;transform:translateX(-50%);background:var(--gold);color:#2a1a14;font-weight:700;font-size:14px;padding:6px 14px;border-radius:20px;box-shadow:0 4px 14px rgba(0,0,0,.25);animation:pop 2.8s forwards;z-index:9;white-space:nowrap}
+@keyframes pop{0%{opacity:0;top:116px}10%,80%{opacity:1;top:128px}100%{opacity:0}}
+.fade{animation:fd .35s}
+@keyframes fd{from{opacity:0;transform:translateY(4px)}}
+.namerow{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.namerow label{font-size:20px;font-weight:900;color:var(--hl)}
+.namerow input{flex:1;font:inherit;font-size:18px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--btn);color:var(--ink);min-height:44px}
+.namerow input:focus{outline:2px solid var(--gold)}
+.namerow button{background:var(--btn);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;font-size:14px}
+.tip{font-size:14px;color:var(--mute);margin-top:6px}
+</style>
+<main>
+<div id="who"></div>
+<div id="txt" class="fade">正在入宫……
+
+如果一直停在这里，说明当前的打开方式不能运行游戏。请用 Chrome 或 Safari 等浏览器打开这个文件。</div>
+<div id="res"></div>
+<div id="dl"></div>
+<div id="epi"></div>
+<div id="opts"></div>
+</main>
+
+<style>
+#panel{position:fixed;inset:0;background:rgba(20,8,8,.55);display:none;justify-content:center;align-items:flex-end;z-index:8}
+#panel.on{display:flex}
+.sheet{background:var(--paper);width:100%;max-width:440px;max-height:88vh;overflow:auto;border-radius:14px 14px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.savebox{width:100%;min-height:84px;font:13px/1.5 ui-monospace,monospace;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--btn);color:var(--ink);word-break:break-all;resize:vertical}
+.savemsg{font-size:13px;color:var(--hl);min-height:1.2em;margin:6px 0}
+.sheet h2{margin:0 0 8px;font-size:18px;color:var(--hl)}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button,.sheet .act{background:var(--btn);border:1px solid var(--line);border-radius:20px;padding:6px 14px;min-height:40px;font-size:14px}
+.tabs button[aria-pressed=true]{background:var(--wall);color:#fbeedd;border-color:var(--wall)}
+.it{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.it b{flex:none;width:34px;height:34px;display:grid;place-items:center;border:1.5px solid var(--gold);color:var(--gold);border-radius:4px;font-size:15px}
+.it.lock{opacity:.45}.it.lock b{border-color:var(--mute);color:var(--mute)}
+.it div{font-size:14px;line-height:1.5}.it strong{font-size:15px}
+.it span{display:block;color:var(--mute);font-size:13px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sheet .act.warn{border-color:var(--wall);color:var(--hl)}
+.stat{display:grid;grid-template-columns:7.2em minmax(0,1fr) 2.2em;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.stat i{display:block;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.stat i u{display:block;height:100%;background:var(--gold)}
+.note{font-size:13px;color:var(--mute);margin:4px 0 8px}
+.pcard{border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;padding:10px 12px;margin:2px 0 8px;background:var(--btn)}
+.pname{font-size:18px;font-weight:700;color:var(--hl);line-height:1.4}
+.pname small{font-size:13px;font-weight:500;color:var(--mute);margin-left:8px}
+.pline{font-size:14px;line-height:1.6}
+.sub{margin:12px 0 4px;font-weight:700;font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.tags span{border:1px solid var(--gold);border-radius:4px;padding:2px 8px}
+.cat{margin:14px 0 2px;font-size:13px;font-weight:700;color:var(--hl);letter-spacing:.05em}
+#dl{font-size:13px;color:var(--mute);min-height:1.2em;margin-top:-4px}
+#epi{font-size:14px;color:var(--mute);white-space:pre-line;border-top:1px dashed var(--line);padding-top:8px;display:none}
+</style>
+<div id="panel" role="dialog" aria-modal="true" aria-label="菜单"><div class="sheet" id="sheet"></div></div>
+</div>
+
+<script>
+// 宫灯一盏 · 主线剧情
+// 节点：{ch 标题, sp 说话人, t 文本, c 选项, route 路由函数, end 结局}
+// 选项：{t, r 结果, s 数值, rel 关系, f 标记, cnt 计数, fx 自定义, need 条件, lock 提示, go: 节点 | '@' 回到日常 | 'E:结局'}
+window.SCHEDULE = {
+ '3-3':'n1','3-4':'n3','3-5':'n4','3-6':'n5','3-8':'n6','3-10':'t1','3-11':'n7','3-12':'y1',
+ '4-1':'n8','4-3':'x1','4-5':'w1','4-7':'w2','4-8':'n9','4-9':'w3','4-10':'n10','4-12':'n11',
+ '5-2':'p1','5-4':'q1','5-6':'g1','5-8':'b1','5-10':'t2','5-12':'n12',
+ '6-1':'fin'
+};
+const EV = ['ev_chai','ev_med','ev_letter','ev_sachet','ev_cake','ev_tai','ev_fei','ev_spy','ev_ning'];
+window.evCount = s => EV.filter(k => s.f[k]).length;
+window.EV_NAMES = {ev_chai:'凤钗人证',ev_med:'安神汤药渣',ev_letter:'皇后密信',ev_sachet:'采薇的香囊',ev_cake:'御膳房的账',ev_tai:'太后的旧档',ev_fei:'冷宫废妃的证词',ev_spy:'小安子的口供',ev_ning:'宁嫔的证词'};
+
+window.STORY = {
+ // ———— 承熙三年 ————
+ n1:{ch:'殿选',sp:'旁白',t:'承熙三年春，储秀宫外的海棠开得正好。你是江南顾家的女儿，父亲是个不起眼的七品县令。你排在第七个进殿。\n\n御座上的人翻着名册，头也不抬：“顾氏，你读过什么书？”',c:[
+  {t:'“略识几个字，不敢称读书。”',r:'规矩、稳妥、挑不出错。皇后在一旁微微点头。',s:{name:1,wit:1},rel:{hou:1},go:'n2'},
+  {t:'“读过《山海经》，最喜欢里头会唱歌的鸟。”',r:'皇帝终于抬起头，笑出了声。站在他身侧的萧贵妃，笑意却淡了。',s:{fav:2,art:1},rel:{xiao:-1},cnt:{edge:1},go:'n2'},
+  {t:'故意答错，想落选回家',r:'皇帝皱了皱眉，还是留了牌子。你心里那点念想，被一个“留”字压了下去。',s:{heart:2,fav:-1},f:{homesick:1},go:'n2'}]},
+ n2:{ch:'分宫',sp:'温采薇',t:'你被封为答应，分到偏僻的长春宫西配殿。同住东配殿的是苏州来的温采薇，说话总是轻声细语。\n\n夜里她悄悄挪过来：“顾妹妹，宫里我谁也不认识……往后，我们互相照应好不好？”',c:[
+  {t:'握住她的手：“好，往后你我便是姐妹。”',r:'采薇眼睛亮了一下，把一包家乡的桂花糖塞进你手里。',s:{heart:1},rel:{wei:2},go:'tut'},
+  {t:'“宫里人心难测，姐姐也要留个心眼。”',r:'采薇愣了愣，轻轻“嗯”了一声。那晚她背对着你睡。',s:{wit:1},rel:{wei:-1},f:{lone:1},go:'tut'}]},
+ tut:{ch:'入宫',sp:'旁白',t:'从此，日子就是一页页翻过去的黄历。\n\n每月上旬、下旬，你各能做一件事：请安、练琴、读书、打点宫人……每月初一，内务府会按位分发月例银子。\n\n宫里的事，一半看圣心，一半看你自己。体魄耗尽会病倒，圣上猜忌太深，就再无转圜。',c:[{t:'开始',go:'@'}]},
+ n3:{ch:'碎盏',sp:'青杏',t:'“小主恕罪！”\n\n伺候你的小宫女青杏跪在地上，脚边是摔成两半的御赐茶盏。她才十四岁，按宫规要挨二十板子。',c:[
+  {t:'“是我自己失手打碎的。”替她担下',r:'内务府扣了你一个月的月例。青杏哭了一整晚。从那天起，你的衣裳总是熨得最平整。',s:{heart:1,money:-10},rel:{xing:3},go:'@'},
+  {t:'按规矩报上去',r:'规矩就是规矩。青杏挨了板子，见到你时，头埋得更低了。',s:{name:1},rel:{xing:-2},go:'@'},
+  {t:'悄悄找人补好，不声张',r:'你托人找来金漆匠，把裂纹描成了一枝梅。青杏看你的眼神，多了几分敬服。',s:{wit:1,money:-8},rel:{xing:2},go:'@'}]},
+ n4:{ch:'请安',sp:'萧贵妃',t:'翊坤宫里熏香浓得发腻。萧贵妃是大将军的妹妹，入宫八年，恩宠不衰。她斜倚在榻上，看着你端茶的手：\n\n“顾答应的茶，怎么是凉的？跪着，重新奉一盏。”',c:[
+  {t:'低头跪下，重新奉茶',r:'膝盖磕在金砖上，你一声没吭。萧贵妃觉得无趣，挥手让你退下。',s:{wit:1,sus:-1,hp:-1},rel:{xiao:1},go:'@'},
+  {t:'“茶是娘娘宫里的人倒的。”不卑不亢顶回去',r:'满殿寂静。萧贵妃慢慢坐直了身子。',s:{name:1},rel:{xiao:-3},cnt:{edge:1},go:s=>s.st.fav<=0?'fail1':'n4b'},
+  {t:'忍下来，转头去皇后宫里“请教规矩”',r:'皇后听完，只淡淡说了句“贵妃性子急”，却赏了你一盒药膏。',s:{wit:1},rel:{hou:2,xiao:-1},go:'@'}]},
+ fail1:{ch:'请安',sp:'旁白',t:'当夜，长春宫被搜出一包巫蛊用的布偶。\n\n没有人信你，也没有人替你说话——毕竟你连皇帝的面都没见过几回。一道旨意，顾答应迁居北三所。',end:'fail'},
+ n4b:{ch:'请安',sp:'旁白',t:'当夜，长春宫被搜出一包巫蛊布偶。就在你百口莫辩时，皇帝来了。\n\n“《山海经》里会唱歌的鸟，”他看着你，“会做这种事？”\n\n萧贵妃的人空手而回。你逃过一劫，也彻底成了翊坤宫的眼中钉。',c:[{t:'继续',s:{fav:1},f:{met:1},go:'@'}]},
+ n5:{ch:'御花园',sp:'旁白',t:'暮春的御花园，你独自在湖边吹笛。一曲未完，身后有人接着吹了下半阙。\n\n是皇帝，身边没带一个随从。',c:[
+  {t:'不慌不忙吹完整曲，再行礼',r:'“好胆量。”他笑了。当晚，敬事房的绿头牌上多了你的名字。',s:{fav:3},rel:{xiao:-1},cnt:{edge:1,sleep:1},f:{met:1},go:'@'},
+  {t:'立刻跪下请罪，借机退走',r:'他没有留你。走出很远，你还能感觉到那道目光落在背上。',s:{heart:1,wit:1,fav:1},f:{met:1},go:'@'},
+  {t:'“臣妾吹得不好，温答应的琵琶才是一绝。”',r:'三日后，采薇被召去弹琵琶。她回来时抱着你哭：“妹妹，我都知道。”',s:{fav:1},rel:{wei:3},f:{met:1},go:'@'}]},
+ n6:{ch:'中秋宴',sp:'青杏',t:'中秋宫宴，萧贵妃特意点名要你献舞。开宴前一个时辰，青杏捧着舞衣冲进来，脸都白了：\n\n“小主！舞衣的腰带……被人剪断了！”',promote:1,c:[
+  {t:'青杏连夜赶工，把舞衣补好',need:s=>s.rel.xing>=3,lock:'需要一个肯为你熬夜的人',r:'青杏的手指扎了七八个针眼，腰带补得看不出痕迹。那支舞，满座皆惊。',s:{fav:3,name:1},rel:{xing:1,xiao:-1},go:'@'},
+  {t:'临时改为清唱一曲',need:s=>s.st.art>=2,lock:'才情不足，开不了这个口',r:'你唱了一支江南小调，皇帝听得出神。萧贵妃捏碎了一只酒杯。',s:{fav:2,art:1},rel:{xiao:-1},go:'@'},
+  {t:'当众举起断带：“请娘娘为臣妾做主。”',r:'皇后下令彻查，查出一个替罪的小太监，当场杖毙。萧贵妃全身而退，却记住了你。',s:{name:2,sus:1},rel:{xiao:-2,hou:1},cnt:{edge:1},go:'@'},
+  {t:'称病不去',r:'你躲过了这一劫，也错过了这一场。',s:{heart:1,fav:-1},go:'@'}]},
+ t1:{ch:'太后寿辰',sp:'旁白',t:'十月初八，太后六十寿辰。太后常年在慈宁宫礼佛，极少见人。\n\n各宫献礼，萧贵妃送了一尊三尺高的珊瑚树，满殿惊叹。轮到你了。',c:[
+  {t:'献上亲手抄的《金刚经》',need:s=>s.st.art>=3,lock:'才情需达到 3',r:'太后一页页翻完，抬眼看你：“字里有静气。以后得空，来慈宁宫陪哀家说说话。”',s:{name:1},rel:{tai:3},f:{taihou:1},go:'@'},
+  {t:'献上重金买来的白玉观音',need:s=>s.st.money>=40,lock:'需要 40 两银子',r:'太后点点头，让人收了。你听见身后有人小声说“暴发户”。',s:{money:-40,name:1},rel:{tai:1},f:{taihou:1},go:'@'},
+  {t:'献上一罐江南带来的明前茶',r:'满殿都笑了。太后却让人当场沏了一盏：“哀家年轻时，也在江南喝过这样的茶。”',s:{heart:1},rel:{tai:2,xiao:-1},f:{taihou:1},go:'@'}]},
+ n7:{ch:'凤钗',sp:'旁白',t:'萧贵妃丢了一支御赐的金凤钗。半个时辰后，钗子在采薇的妆奁里被搜了出来。\n\n采薇跪在雨里，望向你的眼神里全是慌乱。',c:[
+  {t:'冲上前去，当众为她作保',r:'你和她一起在雨里跪了两个时辰。最后皇帝开口：“此事再查。”采薇攥着你的手，一直在发抖。',s:{name:1,sus:1,hp:-2},rel:{wei:3,xiao:-2},go:'@'},
+  {t:'不动声色，让青杏去查是谁放的钗',need:s=>s.rel.xing>=2,lock:'身边需要一个信得过的人',r:'青杏打听到，前一晚有个翊坤宫的宫女在长春宫外转悠。你记下了名字，也找到了人证。',s:{wit:2},rel:{wei:1},f:{ev_chai:1},go:'@'},
+  {t:'低下头，与她撇清关系',r:'采薇被禁足三月。她出来那天从你身边走过，没有看你一眼。',s:{wit:1,heart:-2},rel:{wei:-4},f:{abandon:1},go:'@'}]},
+ y1:{ch:'除夕',sp:'旁白',route:s=>s.f.abandon?'y1b':'y1a'},
+ y1a:{ch:'除夕',sp:'温采薇',t:'除夕夜，长春宫的小厨房里，你和采薇守着一锅饺子。青杏在门口放了一挂小小的炮仗，噼里啪啦。\n\n采薇拿筷子蘸了水，在桌上写：“岁岁平安。”她问你：“妹妹，你许了什么愿？”',c:[
+  {t:'“愿家人平安，愿姐姐平安。”',r:'采薇笑了：“那我也许一样的。”窗外落了雪，那是你们在宫里过的第一个年。',s:{heart:1},rel:{wei:1},go:'@'},
+  {t:'“愿圣眷长久，咱们都能熬出头。”',r:'采薇沉默了一下，轻声说：“也好。”',s:{wit:1},go:'@'},
+  {t:'“愿有一天，能走出这道宫门。”',r:'采薇吓得捂住你的嘴，眼圈却红了。',s:{heart:2},f:{homesick:1},go:'@'}]},
+ y1b:{ch:'除夕',sp:'旁白',t:'除夕夜，东配殿传来笑声，是采薇和她的宫女在包饺子。西配殿冷冷清清，只有青杏守着一盆炭火。\n\n你听着那边的笑声，坐了很久。',c:[
+  {t:'去敲她的门',r:'门开了一条缝。采薇看着你，最后还是让开了身子。“进来吧，饺子要凉了。”她没再提凤钗的事，你也没提。',s:{heart:1},rel:{wei:2},go:'@'},
+  {t:'吹灭蜡烛，早早睡下',r:'这一夜，你梦见了江南的家。',s:{wit:1},go:'@'}]},
+ // ———— 承熙四年 ————
+ n8:{ch:'汤药',sp:'陆太医',t:'开春你染了风寒，太医院派来一位年轻的陆太医，叫陆衡。他诊完脉，却迟迟不开方子。\n\n“小主近日服的安神汤……”他压低声音，“里头多了一味药。久服伤身，再难有孕。”\n\n那安神汤，是景仁宫皇后赏的。',c:[
+  {t:'悄悄留下药渣，请他作证',r:'陆衡犹豫良久，终于点头：“微臣只说实话。”药渣被你包好，藏在妆奁夹层里。',s:{wit:1},rel:{lu:2},f:{ev_med:1,lu:1},go:'@'},
+  {t:'当夜就告诉皇帝',r:'皇帝大怒，杖毙了煎药的宫女。线索就此断了——太快了，快得像有人一直在等这一刻。',s:{fav:1,sus:2},rel:{hou:-1},f:{lu:1},go:'@'},
+  {t:'倒掉汤药，什么也不说',r:'你换了汤药，照常请安。陆衡看你的眼神多了几分担忧。',s:{heart:1},rel:{lu:1},f:{lu:1},go:'@'},
+  {t:'不信这个面生的太医，照喝不误',r:'你把他打发走了。那碗汤，你一口一口喝完。',rel:{lu:-1},f:{poison:1,lu:1},go:'@'}]},
+ x1:{ch:'新人',sp:'宁贵人',on:s=>{s.f.ning_in=1},t:'三年一度的选秀，这一年进宫的新人里，最耀眼的是兵部尚书的嫡女宁婉。她一入宫就封了贵人，赐住承乾宫。\n\n她来长春宫“拜见姐姐”，目光却在你屋里的陈设上转了一圈：“姐姐这儿，真是清雅。”',c:[
+  {t:'亲手奉茶，示好结交',r:'宁婉笑得很甜，临走还拉着你的手说“往后常来往”。青杏小声说：她的笑没到眼睛里。',rel:{ning:2},go:'@'},
+  {t:'客气冷淡，礼数周全即可',r:'宁婉的笑容僵了一瞬，很快又恢复如常。',s:{wit:1},rel:{ning:-1},go:'@'},
+  {t:'等她走后，提醒采薇小心此人',r:'采薇点点头：“妹妹放心，我离她远远的。”',rel:{wei:1,ning:-1},go:'@'}]},
+ w1:{ch:'有喜',sp:'温采薇',route:s=>s.f.abandon&&s.rel.wei<0?'w1x':'w1a'},
+ w1a:{ch:'有喜',sp:'温采薇',t:'采薇拉着你进了内室，关上门，声音都在发颤：\n\n“妹妹，我……我有了。两个月了。”\n\n她眼里有欢喜，更多的是害怕。“宫里这些年，没有一个孩子能平安生下来。”',c:[
+  {t:'“先瞒着，过了三个月再说。”',r:'采薇用力点头。你们约好，从今天起，她的吃食都由青杏亲手经办。',s:{wit:1},rel:{wei:1},f:{wei_hide:1},go:'@'},
+  {t:'“这是喜事，我陪你去禀告皇上。”',r:'皇帝大喜，晋采薇为嫔，赏赐流水一样送进长春宫。那天夜里，你看见景仁宫的灯亮到很晚。',s:{name:1},rel:{wei:1},go:'@'},
+  {t:'“我请陆太医暗中照看你。”',need:s=>s.f.lu&&s.rel.lu>=1,lock:'需要一位信得过的太医',r:'陆衡每隔三日借着给你请脉，悄悄去东配殿一趟。他说：“温小主的脉象很稳。”',rel:{wei:2,lu:1},f:{wei_lu:1},go:'@'}]},
+ w1x:{ch:'有喜',sp:'旁白',t:'东配殿传出消息：温采薇有孕了。\n\n她没有来告诉你。你是从别的宫女嘴里听说的。',c:[
+  {t:'备一份贺礼送过去',r:'贺礼收下了，回礼是一句客客气气的“多谢顾小主”。',s:{money:-15},rel:{wei:1},go:'@'},
+  {t:'假装不知道',r:'你照常过日子。只是夜里，你总会不自觉地望向东边。',go:'@'}]},
+ w2:{ch:'端午',sp:'旁白',t:'端午那天，皇后给各宫赏了粽子。\n\n半夜，东配殿突然一阵乱。青杏冲进来：“小主！温小主见红了！血……好多血！”',c:[
+  {t:'冲过去守在她身边',r:'你握着她的手，她的手越来越凉。她一遍遍问你：“孩子呢？孩子还在不在？”你说不出话。',s:{heart:1,hp:-1},rel:{wei:2},f:{stay:1},go:'@'},
+  {t:'跑去养心殿求皇上派院判',need:s=>s.st.fav>=5,lock:'圣宠不够，你连养心殿的门都进不去',r:'你在养心殿外跪着磕头，额头磕出了血。院判终于来了，摇着头进了东配殿。',s:{sus:1},rel:{wei:2},f:{doc:1},go:'@'},
+  {t:'去御膳房，查那盘粽子',need:s=>s.cnt.info>=2,lock:'你在宫里的耳目还不够（多打点宫人）',r:'小太监偷偷给你看了出入的账：采薇那盘粽子，是景仁宫的人单独送的。你把账抄了下来。',s:{wit:2},f:{ev_cake:1},go:'@'}]},
+ n9:{ch:'秋夜',sp:'皇帝',t:'秋猎归来那夜，皇帝留宿长春宫。烛火将尽时，他忽然问：\n\n“宫里的人都怕朕，敬朕，算计朕。你呢？你心里可有朕？”',promote:1,c:[
+  {t:'“有。”说的是真心话',r:'他把你揽进怀里，很久没有说话。',s:{fav:2,heart:1},cnt:{love:1,sleep:1},go:'@'},
+  {t:'说他最想听的话',r:'你说得滴水不漏，他很满意。你望着帐顶，觉得离那个江南姑娘又远了一步。',s:{fav:2,wit:1,heart:-1},cnt:{sleep:1},go:'@'},
+  {t:'“臣妾心里……还有江南的家。”',r:'他没有生气，只是叹了口气：“朕也想去江南看看。”',s:{heart:2},cnt:{sleep:1},f:{homesick:1},go:'@'}]},
+ w3:{ch:'秋凉',sp:'旁白',route:s=>(s.f.wei_lu||s.f.doc||(s.f.wei_hide&&s.rel.xing>=4))?'w3a':'w3b'},
+ w3a:{ch:'秋凉',sp:'温采薇',t:'孩子没能留住。采薇活了下来，太医说，往后再也不能有孕了。\n\n她瘦得脱了形，整日坐在窗边，看着院里那棵枯了的海棠。\n\n“妹妹，”她忽然开口，“这宫里吃人。你要好好的。”',c:[
+  {t:'在她身边坐下，陪她看那棵树',r:'你们一句话也没说，坐到了天黑。临走时，她把一个旧香囊塞给你：“里头是我那天吐出来的半块粽子馅。我信你。”',s:{heart:1},rel:{wei:2},f:{wei_alive:1,ev_sachet:1},go:'@'},
+  {t:'“姐姐，我会替你讨回来。”',r:'采薇看着你，眼里第一次有了点光：“别为我把自己搭进去。”',s:{wit:1},cnt:{revenge:1},rel:{wei:1},f:{wei_alive:1},go:'@'}]},
+ w3b:{ch:'秋凉',sp:'温采薇',t:'采薇没能熬过这个秋天。\n\n最后那晚，她已经认不清人了，却还死死抓着你的手：“妹妹，别信……别信她……”\n\n她把一个旧香囊塞进你手心，手就垂了下去。',c:[
+  {t:'抱着她，哭到天亮',r:'第二天，东配殿就被内务府封了。你打开香囊，里面是半块发黑的粽子馅。',s:{heart:1,hp:-2},f:{wei_dead:1,ev_sachet:1},go:'@'},
+  {t:'擦干眼泪，在她灵前发誓',r:'“姐姐，害你的人，我一个都不会放过。”你打开香囊，里面是半块发黑的粽子馅。',s:{wit:2,heart:-1},cnt:{revenge:1},f:{wei_dead:1,ev_sachet:1},go:'@'}]},
+ n10:{ch:'景仁宫',sp:'皇后',t:'皇后屏退左右，亲手为你斟了一杯茶。\n\n“萧氏跋扈，本宫忍她很久了。你如今圣眷正浓，若肯与本宫联手……这后宫，往后有你一席之地。”\n\n你看着她温柔的眉眼，想起了那碗安神汤，和端午的那盘粽子。',promote:1,c:[
+  {t:'跪下谢恩，答应联手',r:'皇后扶你起来，笑得很温柔。从今往后，你是她手里的一把刀了。',s:{fav:1,money:30},rel:{hou:3,xiao:-2},f:{queen:1},go:'@'},
+  {t:'假意答应，暗中记下她说的每句话',need:s=>s.st.wit>=4,lock:'心计需达到 4',r:'你把那晚的话一字一句默写下来，压在了枕下。',s:{wit:2},rel:{hou:1},f:{double:1,queen:1},go:'@'},
+  {t:'婉言推辞',r:'“妹妹谨慎，也好。”皇后的笑意没变，茶却凉了。',s:{heart:1},rel:{hou:-3},go:'@'}]},
+ n11:{ch:'落雪',sp:'萧贵妃',t:'这年冬天，萧大将军获罪下狱，萧贵妃被禁足翊坤宫。第一场雪落下时，她派人来请你。\n\n她卸了钗环，看着比从前老了十岁：“你以为害你的人，是本宫？”',c:[
+  {t:'听她说完',need:s=>s.rel.xiao>=-3,lock:'她恨你入骨，不会再对你开口',r:'她递给你一封信，是皇后的亲笔，命人在你汤药里下药。“本宫斗了一辈子，到头来替人背锅。这个，送你。”',rel:{xiao:2},f:{ev_letter:1,xiao_fall:1},go:'@'},
+  {t:'“娘娘保重。”转身离开',r:'雪地上只留下你的脚印。身后传来她的笑声，像哭。',s:{wit:1},f:{xiao_fall:1},go:'@'}]},
+ // ———— 承熙五年 ————
+ p1:{ch:'春信',sp:'旁白',route:s=>(s.st.fav>=6||s.cnt.sleep>=4)?'p1a':'p1b'},
+ p1a:{ch:'春信',sp:'陆太医',t:'正月十五刚过，你吃什么都犯恶心。陆衡搭上脉，手指顿了顿，抬眼看你：\n\n“恭喜小主，是喜脉。”\n\n你下意识摸了摸小腹，想起了采薇。',c:[
+  {t:'立刻禀报皇上',r:'皇帝晋你一级，赏了一对玉如意。景仁宫送来的贺礼最厚。',s:{fav:1,name:1},f:{preg:1},fx:s=>{if(s.rank<6)s.rank++},go:'@'},
+  {t:'只告诉陆衡和青杏，先瞒着',need:s=>s.f.lu,lock:'需要一位信得过的太医',r:'陆衡开了一张寻常的调理方子当幌子。青杏把你所有的吃食都换成了自己经手的。',s:{wit:1},rel:{lu:1,xing:1},f:{preg:1,preg_hide:1},go:'@'}]},
+ p1b:{ch:'春信',sp:'旁白',t:'正月里，承乾宫传来喜讯：宁贵人有孕，晋为宁嫔。\n\n皇帝一连半个月宿在承乾宫。长春宫的绿头牌，落了灰。',c:[
+  {t:'送一份厚礼去承乾宫',need:s=>s.st.money>=20,lock:'需要 20 两银子',r:'宁嫔当着众人的面收了，转身就赏给了下人。',s:{money:-20},rel:{ning:1},go:'@'},
+  {t:'闭门不出，冷眼旁观',r:'你关起门来读书。有些事，急不来。',s:{wit:1,art:1},go:'@'}]},
+ q1:{ch:'台阶',sp:'旁白',route:s=>s.f.preg?'q1a':'q1b'},
+ q1a:{ch:'台阶',sp:'旁白',t:'去景仁宫请安的路上，下了一夜的雨，汉白玉台阶湿滑。\n\n你刚迈下第一级，脚下一滑——有人在台阶上抹了油。',c:[
+  {t:'青杏扑了过来',need:s=>s.rel.xing>=3,lock:'需要一个肯舍命护你的人',r:'青杏垫在你身下，滚下了整整九级台阶。她摔断了胳膊，第一句话是：“小主，孩子没事吧？”',rel:{xing:3},f:{xing_hurt:1},go:'@'},
+  {t:'死死抓住栏杆',need:s=>s.st.hp>=6,lock:'体魄需达到 6',r:'你的指甲劈了，手心磨出了血，终究没有摔下去。回去的路上，你一直在发抖。',s:{hp:-2,wit:1},go:'@'},
+  {t:'跌了下去',r:'醒来时，太医跪在床边。孩子没了。皇帝来看过一次，坐了一盏茶的工夫就走了。',s:{hp:-4,heart:-1,fav:-2},f:{lost:1},go:'@'}]},
+ q1b:{ch:'台阶',sp:'宁嫔',t:'宁嫔在御花园滑了一跤，孩子没保住。她哭着指向你：“是顾氏！她送来的贺礼里有麝香！”\n\n皇帝的目光落在你身上，冷得像冰。',c:[
+  {t:'请陆太医当场查验贺礼',need:s=>s.rel.lu>=2,lock:'需要陆太医愿意站出来',r:'陆衡跪着验了半个时辰：“回皇上，贺礼里并无麝香。倒是宁嫔娘娘的安胎药……”宁嫔脸色煞白。',s:{wit:1},rel:{lu:1,ning:-3},go:'@'},
+  {t:'求皇后为你作证',need:s=>s.rel.hou>=3,lock:'需要皇后愿意替你说话',r:'皇后一句“顾氏素来谨慎”，此事便压了下去。你知道，这个人情迟早要还。',rel:{hou:1,ning:-2},f:{owe:1},go:'@'},
+  {t:'跪下辩解',r:'皇帝没有听完。“禁足长春宫，静思己过。”',s:{sus:3,fav:-2},rel:{ning:-2},f:{grounded:3},go:'@'}]},
+ g1:{ch:'慎刑司',sp:'旁白',t:'慎刑司的人闯进了长春宫，说青杏偷了景仁宫一对金镯子，当场把人拖走了。\n\n青杏被拖出门时回头看你，没有喊冤，只是摇了摇头。\n\n你知道，他们要的不是镯子，是要她开口指证你。',c:[
+  {t:'拿出所有积蓄去打点',need:s=>s.st.money>=60,lock:'需要 60 两银子',r:'你几乎掏空了箱底。第三天夜里，青杏被扔了回来，浑身是伤，还活着。',s:{money:-60},rel:{xing:3},f:{xing_saved:1},go:'@'},
+  {t:'去养心殿求皇上',need:s=>s.st.fav>=7,lock:'圣宠还不够',r:'皇帝一句话，慎刑司放了人。可他看你的眼神，多了一丝探究：“一个宫女，值得你这样？”',s:{sus:2},rel:{xing:3},f:{xing_saved:1},go:'@'},
+  {t:'去慈宁宫求太后',need:s=>s.f.taihou&&s.rel.tai>=3,lock:'需要太后的垂怜',r:'太后只派了一个嬷嬷去慎刑司。半个时辰后，青杏就被扶了回来。',rel:{xing:3,tai:1},f:{xing_saved:1},go:'@'},
+  {t:'你什么也做不了',r:'你在长春宫等了三天三夜。',go:s=>s.rel.xing>=2?'g1d':'g1b'}]},
+ g1d:{ch:'慎刑司',sp:'旁白',t:'第四天，慎刑司送回来一张草席。\n\n管事太监说，那丫头骨头硬，到死没说一个字。\n\n你掀开草席的一角，青杏的手里还攥着一块帕子，是你去年赏她的，上面绣了一枝歪歪扭扭的梅花。',c:[
+  {t:'……',r:'你给她家里寄去了五十两银子，信里说，青杏在宫里一切都好。',s:{heart:-1,hp:-1},cnt:{revenge:1},f:{xing_dead:1},go:'@'}]},
+ g1b:{ch:'慎刑司',sp:'旁白',t:'第三天，青杏招了。\n\n她说，是你指使她偷的镯子；她还说，你常在夜里咒骂皇后。\n\n你没有见到她最后一面。听说她被发去了浣衣局。',c:[
+  {t:'……',r:'皇帝没有罚你，却有整整一个月没再翻你的牌子。',s:{sus:4,name:-2,fav:-2},f:{xing_gone:1},go:'@'}]},
+ b1:{ch:'临盆',sp:'旁白',route:s=>(s.f.preg&&!s.f.lost)?'b1a':'b1b'},
+ b1a:{ch:'临盆',sp:'旁白',t:'八月十五，月圆之夜，你发动了。\n\n疼了整整一天一夜，稳婆说胎位不正。景仁宫派来了两个“最有经验”的接生嬷嬷，已经候在门外。',c:[
+  {t:'“只要陆太医。别人一个都不许进。”',need:s=>s.rel.lu>=2,lock:'需要陆太医在',r:'天快亮时，你听见了一声啼哭。陆衡隔着屏风说：“母子平安。”他的声音在发抖。',s:{hp:-2},f:{child:1},fx:s=>{s.f.son=Math.random()<.5?1:0;if(s.rank<6)s.rank++},go:'b1c'},
+  {t:'让皇后的嬷嬷进来',r:'孩子生下来了，你却血崩不止。昏过去之前，你看见其中一个嬷嬷把什么东西塞进了袖子。',s:{hp:-5},f:{child:1},fx:s=>{s.f.son=Math.random()<.5?1:0;if(s.rank<6)s.rank++},go:'b1c'}]},
+ b1c:{ch:'临盆',sp:'皇帝',t:'皇帝抱着襁褓，难得地笑了：“是个{子}，眉眼像你。”\n\n他给孩子取名“念”，晋你为{位}。\n\n你看着那个皱巴巴的小脸，第一次觉得，在这宫里，你有了非活下去不可的理由。',c:[{t:'继续',s:{fav:2,heart:1},go:'@'}]},
+ b1b:{ch:'中秋',sp:'旁白',t:'又是一年中秋。宫宴上歌舞升平，你坐在角落里，看着满殿的人笑。\n\n两年前在这里献舞的那个姑娘，好像已经是很久以前的事了。',c:[
+  {t:'提前离席，去看看月亮',r:'御花园里没有人。你一个人看了很久的月亮。',s:{heart:1},go:'@'},
+  {t:'留下来，给皇帝敬一杯酒',r:'皇帝接了酒，多看了你一眼。',s:{fav:1},go:'@'}]},
+ t2:{ch:'慈宁宫',sp:'太后',route:s=>s.f.taihou&&s.rel.tai>=2?'t2a':'t2b'},
+ t2a:{ch:'慈宁宫',sp:'太后',t:'太后病重，点名要你侍疾。\n\n一天夜里，她屏退了所有人，从枕下摸出一个旧木匣：\n\n“二十年前，先皇后是怎么没的，哀家一直知道。哀家老了，护不住谁了。这个，你拿着。”',c:[
+  {t:'跪着接过木匣',r:'匣子里，是当年太医院的一页脉案，和一个宫女的供词。主使的名字，被人用朱笔圈了出来。',s:{wit:1},rel:{tai:2},f:{ev_tai:1},go:'t2c'},
+  {t:'“太后，臣妾只想您好起来。”',r:'太后笑了，摸了摸你的头，像摸一个小孩子。木匣还是塞到了你手里。',s:{heart:2},rel:{tai:2},f:{ev_tai:1},go:'t2c'}]},
+ t2c:{ch:'慈宁宫',sp:'太后',t:'“哀家这一辈子，赢过，也输过。到头来才明白，在这宫里，心一死，人就跟着死了。”\n\n“孩子，你若有一天熬不下去了，京郊有座静慈庵，庵主是哀家的旧人。”\n\n十一月初三，太后薨了。',c:[{t:'继续',s:{hp:-1},f:{nun_path:1},go:'@'}]},
+ t2b:{ch:'慈宁宫',sp:'旁白',t:'太后病重，各宫轮流侍疾。轮到你时，太后已经认不清人了。\n\n十一月初三，太后薨了。宫里挂满了白，人人都哭，你也跟着哭。',c:[{t:'继续',go:'@'}]},
+ n12:{ch:'退路',sp:'陆太医',t:'陆衡最后一次来请脉，脉枕下压着一张纸条：\n\n“娘娘若想走，臣有一味药，可令人假死三日。宫外有船。”\n\n他没有抬头。你看着窗外的宫墙，墙上落满了雪。',c:[
+  {t:'收下纸条',need:s=>s.rel.lu>=3&&s.st.heart>=5,lock:'他还不够信你，你也还没想清楚（陆太医关系 3、本心 5）',r:'你把纸条烧了，把药丸缝进了袖口。',f:{escape:1},rel:{lu:1},go:'@'},
+  {t:'把纸条还给他：“我不走。”',r:'他沉默地收拾药箱：“臣明白了。”走到门口，他又停了一下，终究没有回头。',go:'@'}]},
+ // ———— 终章 ————
+ fin:{ch:'终章 · 对质',sp:'旁白',t:'承熙六年正月，皇后在御前跪奏：长春宫{名}，以巫蛊诅咒中宫，谋害皇嗣，人证物证俱在。\n\n满殿的人都在看你。你摸了摸袖口，那里藏着你这三年攒下的所有东西。',c:[
+  {t:'呈上所有证据，当殿扳倒皇后',need:s=>evCount(s)>=4&&s.st.wit>=6,lock:'证据还不够让满殿闭嘴（需证据 4 件、心计 6）',r:'凤钗、药渣、密信、香囊……一件件摆上御案。皇后的脸，第一次失了颜色。',go:s=>(s.st.fav>=7||s.f.child)&&s.st.sus<7?(s.f.child?'E:mother':'E:ruler'):'E:cold'},
+  {t:'服下袖中药丸',need:s=>s.f.escape,lock:'宫墙之外，尚无人接应',r:'药很苦。你最后看了一眼殿顶的藻井，闭上了眼睛。',go:s=>s.f.child?'E:free2':'E:free'},
+  {t:'望向皇帝：“皇上信臣妾吗？”',need:s=>s.st.fav>=9,lock:'你还没有让他护你的分量（圣宠需很高）',r:'他沉默了很久，然后说：“朕信。”',go:'E:fav'},
+  {t:'把所有事都说出来，连同皇帝的旧账',need:s=>evCount(s)>=3&&s.st.name>=4,lock:'你还没有掀桌子的筹码（证据 3 件、名声 4）',r:'你说完最后一个字，殿上落针可闻。',go:'E:ruin'},
+  {t:'“臣妾愿去静慈庵，为太后祈福。”',need:s=>s.f.nun_path&&s.st.heart>=6,lock:'你心里还放不下（需太后遗言、本心 6）',r:'皇帝看了你很久，挥了挥手：“准。”',go:'E:nun'},
+  {t:'认罪',r:'你不想再争了。',go:'E:cold'}]}
+};
+
+window.ENDINGS = {
+ ruler:{t:'凤临六宫',seal:'凤',hint:'证据、心计与圣心，缺一不可',d:'皇后被废的诏书念完时，满殿的人一齐跪了下去。\n\n从答应走到这里，你记得每一级台阶的冷。凤冠很重，你戴得很稳。\n\n只是夜深的时候，你偶尔会想起长春宫那锅除夕的饺子，想起那些再也不能一起守岁的人。'},
+ mother:{t:'母仪天下',seal:'母',hint:'扳倒皇后，且膝下有子女',d:'你被册为皇后那天，念儿穿着小小的礼服站在你身边，学着大人的样子磕头。\n\n他不知道这身凤袍是用什么换来的。你会尽力让他永远不知道。\n\n六宫之主，一国之母。你终于护得住你想护的人了——至少，护得住这一个。'},
+ free:{t:'宫门之外',seal:'归',hint:'有人愿意为你铺一条出宫的路',d:'一具空棺抬出了西华门，宫里说{名}急病去了。\n\n那天清早，京郊渡口多了一个戴斗笠的女子。撑船的人摘下斗笠，是陆衡。\n\n船往南走。风很大，你第一次觉得天这么宽。'},
+ free2:{t:'一纸空棺',seal:'别',hint:'出宫了，却留下了最舍不得的人',d:'你走了，念儿留在了宫里。\n\n你在江南的小院里种了一棵海棠。每年花开，你都会想：他该长这么高了，该会背诗了，该……会不会，也有人告诉他，他的娘亲是急病去的。\n\n你自由了。你永远也不会自由了。'},
+ fav:{t:'宠冠一时',seal:'宠',hint:'圣心是最好的护身符，也是最薄的那层',d:'皇帝护住了你，一道旨意压下了所有议论。\n\n你仍是宫里最得宠的人——直到下一个春天，御花园里，又有新进宫的姑娘吹起了笛子。'},
+ cold:{t:'冷宫长夜',seal:'蛰',hint:'没有赢，也还没有真正输',d:'长春宫的门落了锁。\n\n所有人都以为你的故事结束了。只有你知道，冷宫最不缺的，就是把旧账一笔笔想清楚的时间。'},
+ ruin:{t:'玉石俱焚',seal:'焚',hint:'不肯赢，也不肯让这盘棋继续',d:'密信、药渣、香囊，连同这些年所有不能说的事，你一件件摆在了殿前。\n\n皇后倒了，你也没有站起来。三尺白绫送来的时候，你很平静。\n\n可这座宫墙，从此裂开了一道缝。'},
+ nun:{t:'青灯古佛',seal:'寂',hint:'太后留下的最后一条路',d:'静慈庵在半山腰，晨钟暮鼓，香火清淡。\n\n你剃了发，法号“了尘”。有时候扫完落叶，你会对着京城的方向站一会儿。\n\n宫里的事，渐渐想不起来了。只有采薇写在桌上的那四个字，你一直记得：岁岁平安。'},
+ fail:{t:'宫斗零分',seal:'零',hint:'锋芒太早，就是靶子',d:'宫里从不缺聪明人，缺的是知道何时开口、何时闭嘴的人。\n\n你的故事，在所有人反应过来之前，就停在了这一页。'},
+ sick:{t:'香消玉殒',seal:'殒',hint:'体魄耗尽，病倒在深宫',d:'那年冬天格外冷。你咳了一整个月，太医换了三拨，药越喝越苦。\n\n走的那天，窗外在下雪。青杏说，小主，开春就好了。\n\n宫里很快就有了新人，没有人再提起长春宫的{名}。'},
+ death:{t:'白绫三尺',seal:'绫',hint:'圣上的猜忌积重难返',d:'一道旨意，一条白绫。\n\n传旨的太监说，皇上念旧情，给你留了体面。\n\n你想，原来这就是体面。'}
+};
+
+window.ACHS = {
+ sis:{t:'姐妹同心',d:'采薇活了下来，且你们情分深厚',c:s=>s.f.wei_alive&&s.rel.wei>=6},
+ vow:{t:'灵前之誓',d:'采薇死后，你替她讨回了公道',c:(s,e)=>s.f.wei_dead&&['ruler','mother','ruin'].includes(e)},
+ xing:{t:'青杏护主',d:'从慎刑司救回了青杏',c:s=>s.f.xing_saved},
+ bone:{t:'到死没说一个字',d:'青杏为你守住了秘密',c:s=>s.f.xing_dead},
+ edge:{t:'显眼包的一生',d:'所有能出头的地方都要出头',c:s=>s.cnt.edge>=3},
+ love:{t:'恋爱脑初级证书',d:'三次把真心交给了皇帝',c:s=>s.cnt.love>=3},
+ evid:{t:'证据收藏家',d:'集齐 6 件以上证据',c:s=>evCount(s)>=6},
+ two:{t:'两面三刀',d:'假意投靠皇后，最后亲手扳倒她',c:(s,e)=>s.f.double&&['ruler','mother'].includes(e)},
+ heart:{t:'故心未改',d:'本心不改，走出宫门',c:(s,e)=>['free','free2','nun'].includes(e)&&s.st.heart>=8},
+ rich:{t:'富可敌宫',d:'攒下 300 两银子',c:s=>s.st.money>=300},
+ night:{t:'绿头牌常客',d:'侍寝 10 次以上',c:s=>s.cnt.sleep>=10},
+ zero:{t:'宫斗零分选手',d:'第一次请安就提前出局',c:(s,e)=>e==='fail'},
+ sick:{t:'药罐子',d:'病倒在深宫里',c:(s,e)=>e==='sick'},
+ all:{t:'阅尽宫墙',d:'见过全部 11 种命运',c:(s,e,g)=>g>=11}
+};
+
+</script>
+<script>
+// 宫灯一盏 · 出身分支与新增剧情（在 story.js 之后加载）
+(() => {
+const S0 = window.STORY;
+// 为某个节点加县主变体：原节点改名为 id_s，县主走 id_z
+const variant = id => { S0[id + '_s'] = S0[id]; S0[id] = { route: s => s.f.zhu ? id + '_z' : id + '_s' }; };
+['n1','n2','n4','n8','n10'].forEach(variant);
+
+window.ORIGINS = {
+ guan:{t:'七品县令之女',d:'江南小户，无依无靠。起点低，但无人防备你。',
+  st:{fav:0,wit:0,art:1,hp:7,money:20,heart:3,name:0,sus:0},rel:{},rank:0,f:{}},
+ zhu:{t:'皇后的外甥女 · 县主',d:'平阳侯嫡女，母亲是皇后的亲妹妹。起点高，银两充裕，但处处是眼睛。',
+  st:{fav:1,wit:1,art:2,hp:8,money:120,heart:1,name:3,sus:1},rel:{hou:4,xiao:-2,wei:-1,tai:-1,ning:-1},rank:2,f:{zhu:1}}
+};
+
+Object.assign(S0, {
+ // ———— 县主变体 ————
+ n1_z:{ch:'殿选',sp:'皇帝',t:'承熙三年春。你是平阳侯顾家的嫡女顾{字}，母亲是皇后的亲妹妹。两年前，姨母替你向皇上讨了个县主的封号。\n\n这次选秀，于你不过走个过场。御座上的人看了你一眼：“你就是皇后常提起的那个外甥女？”',c:[
+  {t:'“臣女顾{字}，叩见皇上。”端庄行礼',r:'皇后满意地点头。皇帝的目光在你身上停了一瞬，又移开了——他看的不是你，是你身后的顾家。',s:{name:1},rel:{hou:1},go:'n2'},
+  {t:'“臣女是顾{字}，不是谁的外甥女。”',r:'殿里静了一瞬。皇帝挑了挑眉，竟笑了：“有意思。”皇后的笑容，僵在了脸上。',s:{fav:2,sus:-1},rel:{hou:-2},cnt:{edge:1},go:'n2'},
+  {t:'低头不语，等姨母替你开口',r:'皇后笑着说：“这孩子腼腆。”皇帝“嗯”了一声，在名册上点了一下。',s:{wit:1},rel:{hou:1},go:'n2'}]},
+ n2_z:{ch:'分宫',sp:'温采薇',t:'你直接被封为贵人，赐住长春宫正殿，成了一宫主位。东配殿住进来一个答应，叫温采薇，苏州七品官的女儿。\n\n她来拜见你，跪得规规矩矩，头也不敢抬。你听见门外的宫女在小声说：长春宫住的，是皇后的眼睛。',c:[
+  {t:'亲手扶她起来：“同住一宫，往后就是姐妹。”',r:'采薇愣愣地看着你，过了很久才小声说：“谢……谢贵人。”她走的时候，回头看了你一眼。',s:{heart:1},rel:{wei:3},go:'tut'},
+  {t:'端坐受礼，赏她一对镯子',r:'采薇谢了恩，退下了。往后她见了你，总是低着头，绕着走。',s:{name:1,money:-10},rel:{wei:-1},f:{lone:1},go:'tut'}]},
+ n4_z:{ch:'请安',sp:'萧贵妃',t:'萧贵妃斜倚在榻上，上下打量你：“哟，这不是皇后娘娘的心肝外甥女吗？本宫这翊坤宫庙小，可别委屈了县主。”\n\n她把一盏滚烫的茶推到你面前：“喝了，本宫就当你是诚心来请安的。”',c:[
+  {t:'端起来，一饮而尽',r:'嗓子烫得生疼，你一声没吭。萧贵妃愣了一下，倒没再为难你：“倒是个狠角色。”',s:{hp:-1,wit:1},rel:{xiao:2},go:'@'},
+  {t:'“姨母常说，贵妃娘娘最是宽厚。”',r:'萧贵妃的脸沉了下去。这句话当天就传遍了六宫——顾贵人仗着皇后，连贵妃都敢敲打。',s:{name:1},rel:{hou:1,xiao:-2},go:'@'},
+  {t:'放下茶盏：“娘娘的茶太烫，臣妾改日再来。”',r:'你行了礼，转身就走。身后传来茶盏摔碎的声音。',s:{name:1,sus:1},rel:{xiao:-3},cnt:{edge:1},go:'@'}]},
+ n8_z:{ch:'汤药',sp:'陆太医',t:'开春你染了风寒，太医院派来一位年轻的陆太医，叫陆衡。他诊完脉，迟迟不开方子：\n\n“贵人近日服的安神汤，里头多了一味药。久服伤身，再难有孕。”\n\n那汤是姨母每日派人送来的。她说你身子弱，要好好补补。',c:[
+  {t:'悄悄留下药渣，请他作证',r:'你把药渣包好的时候，手一直在抖。是姨母。为什么？',s:{wit:1},rel:{lu:2},f:{ev_med:1,lu:1,aunt_know:1},go:'@'},
+  {t:'当夜就告诉皇帝',r:'皇帝杖毙了煎药的宫女。皇后来看你，握着你的手掉眼泪：“是姨母没看好下人。”你看着她的眼泪，不知道该不该信。',s:{fav:1,sus:1},f:{lu:1},go:'@'},
+  {t:'倒掉汤药，什么也不说',r:'第二天，景仁宫照常送汤来。你笑着接过，等人走了，倒进花盆里。那盆兰花，一个月后枯了。',s:{wit:1},rel:{lu:1},f:{lu:1,aunt_know:1},go:'@'},
+  {t:'“姨母不会害我。”照喝不误',r:'你把陆衡打发走了。那碗汤，你一口一口喝完。',rel:{lu:-1,hou:1},f:{poison:1,lu:1},go:'@'}]},
+ w2g:{ch:'食盒',sp:'皇后',t:'端午前一天，皇后把你叫到景仁宫，递给你一只食盒：\n\n“温答应有了身孕，本宫不便亲自去。这是御膳房新做的粽子，你替姨母送去，就说是你的心意。”\n\n食盒很轻。你的手却像被烫了一下。',c:[
+  {t:'照姨母说的送去',r:'采薇接过食盒，眼睛亮亮的：“谢谢姐姐，还惦记着我。”',s:{heart:-2},rel:{hou:1},f:{gave:1},go:'w2'},
+  {t:'推说身子不适',r:'皇后看了你一眼，没说什么。食盒最后还是送到了东配殿，换了一个人去送。',rel:{hou:-1},go:'w2'},
+  {t:'半路把粽子换成自己宫里包的',need:s=>s.st.wit>=4||s.cnt.info>=2,lock:'心计 4 或足够的耳目',r:'你在假山后把粽子倒进了湖里，换上长春宫小厨房包的。你不知道这样做，能不能护住她。',s:{wit:1},rel:{wei:1},f:{swap:1},go:'w2'}]},
+ n10_z:{ch:'景仁宫',sp:'皇后',t:'皇后屏退左右，拉着你的手，像小时候那样：\n\n“阿{字}，你是姨母看着长大的。萧氏一倒，这后宫就是咱们顾家的。你帮姨母，就是帮你娘，帮你爹，帮整个顾家。”\n\n她的手很暖。你想起了那碗安神汤。',promote:1,c:[
+  {t:'“阿{字}听姨母的。”',r:'皇后把你搂进怀里，轻轻拍着你的背。你闻到她身上熟悉的檀香味，忽然想哭。',s:{fav:1,money:30},rel:{hou:3,xiao:-2},f:{queen:1},go:'@'},
+  {t:'假意答应，暗中记下她说的每句话',need:s=>s.st.wit>=4,lock:'心计需达到 4',r:'你乖巧地点头。回到长春宫，你把那晚的话一字一句默写下来。写到“顾家”两个字时，墨洇开了一片。',s:{wit:2},rel:{hou:1},f:{double:1,queen:1},go:'@'},
+  {t:'“姨母，那碗安神汤，是怎么回事？”',need:s=>s.f.ev_med||s.f.aunt_know,lock:'你还不知道汤里的事',r:'皇后的手顿住了。良久，她叹了口气：“傻孩子，姨母是为你好。你若有了孩子，皇上就要防着顾家了。”\n\n你第一次觉得，她的手很冷。',s:{wit:1,heart:1},rel:{hou:-3},f:{confront:1},go:'@'},
+  {t:'婉言推辞',r:'“你长大了。”皇后松开你的手，笑意没变，眼神却冷了。',s:{heart:1},rel:{hou:-3},go:'@'}]},
+
+ // ———— 新增主线 ————
+ h1:{ch:'家书',sp:'旁白',route:s=>s.f.zhu?'h1z':'h1s'},
+ h1s:{ch:'家书',sp:'旁白',t:'七月，家里来信了。是弟弟写的，字歪歪扭扭：\n\n“阿姐，爹说你在宫里享福呢。娘每天晚上都去庙里给你烧香。我考上童生了！”\n\n信里夹着一片晒干的桂花。',c:[
+  {t:'回信报平安',r:'你写：宫里很好，吃得饱，穿得暖，姐姐一切都好。写完你把那片桂花夹进了枕边的书里。',s:{heart:1},go:'@'},
+  {t:'把攒下的月例寄回去',need:s=>s.st.money>=20,lock:'需要 20 两银子',r:'你把银子仔细包好，托人捎出宫。下个月，弟弟来信说，娘终于舍得扯布做了件新衣裳。',s:{money:-20,heart:2},go:'@'}]},
+ h1z:{ch:'母亲',sp:'母亲',t:'七月，母亲以命妇的身份入宫请安，顺道来看你。她摸着你的脸，眼圈红了：\n\n“瘦了。你姨母……待你可好？”\n\n她欲言又止。',c:[
+  {t:'“姨母待我很好。”',r:'母亲点点头，塞给你一沓银票：“宫里处处要用钱，别委屈了自己。”',s:{money:60},go:'@'},
+  {t:'“娘，您想说什么？”',r:'母亲看了看门外，压低声音：“你姨母这些年……手上不干净。你千万别全信她。”说完她又像后悔了，匆匆走了。',s:{wit:1,money:30},f:{aunt_know:1},go:'@'}]},
+ k1:{ch:'茱萸',sp:'旁白',t:s=>s.f.zhu?'重阳那天，萧贵妃的宫女与你擦肩而过，往你手里塞了一枝茱萸。茱萸里裹着一张纸条：\n\n“县主若想知道你姨母的事，今夜子时，翊坤宫后门。”':'重阳那天，萧贵妃的宫女与你擦肩而过，往你手里塞了一枝茱萸。茱萸里裹着一张纸条：\n\n“今夜子时，翊坤宫后门。”',c:[
+  {t:'赴约',r:'',go:'k1b'},
+  {t:'把纸条交给皇后',r:'皇后看完，笑着把纸条凑到烛火上烧了：“妹妹做得好。”第二天，萧贵妃身边那个宫女失足落了井。',s:{wit:1,heart:-1},rel:{hou:2,xiao:-3},go:'@'},
+  {t:'烧掉纸条，当作没看见',r:'你一夜没睡。子时过了，什么也没发生。',s:{wit:1},go:'@'}]},
+ k1b:{ch:'茱萸',sp:'萧贵妃',t:s=>s.f.zhu?'萧贵妃没穿那身扎眼的宫装，站在黑地里，像个寻常妇人。\n\n“你姨母这些年送走了多少人，你知道吗？她留着你，是因为你姓顾。等你哪天碍了她的事，你也一样。”\n\n“本宫不要你背叛她。本宫只要你，到时候别站在她那边。”':'萧贵妃没穿那身扎眼的宫装，站在黑地里，像个寻常妇人。\n\n“中秋那支舞，本宫看了。你有本事，也有胆子。”她盯着你，“景仁宫那位，面上菩萨，心里阎王。你一个人斗不过她。跟着本宫，本宫保你。”',c:[
+  {t:'“臣妾记下了。”',r:'萧贵妃笑了：“聪明人。”回去的路上，你听见有脚步声跟在后面，一回头，什么也没有。',rel:{xiao:3,hou:-1},f:{xiao_ally:1},go:'@'},
+  {t:'“臣妾谁也不跟。”',r:'萧贵妃冷笑一声：“那你就等着被人啃得骨头都不剩吧。”',s:{heart:1},rel:{xiao:-1},go:'@'}]},
+ c1:{ch:'春猎',sp:'旁白',t:'四月，皇帝带着几位妃嫔去西苑春猎。宁贵人骑一匹白马，笑声清脆，一路都在皇帝身边。\n\n你骑的那匹马走到半路，忽然一声长嘶，疯了一样往林子里冲。',c:[
+  {t:'死死抱住马脖子',need:s=>s.st.hp>=6,lock:'体魄需达到 6',r:'树枝刮破了你的脸。马终于停下来时，皇帝策马追到了身后，脸色煞白：“伤着没有？”',s:{fav:2,hp:-1},go:'@'},
+  {t:'咬牙跳下马',r:'你摔在草地上，滚了好几圈，左腿疼得站不起来。养了一个多月才好。',s:{hp:-3,wit:1},go:'@'},
+  {t:'大声呼救',r:'一个侍卫拦下了马。事后查出，马鞍下扎了一根银针。经手的马夫，是宁贵人从娘家带来的。马夫当晚就“畏罪自尽”了。',s:{wit:1},rel:{ning:-2},go:'@'}]},
+ xs:{ch:'求救',sp:'萧贵妃',t:s=>'萧大将军在北边打了败仗，被押解回京。萧贵妃脱簪跪在养心殿外三天，皇帝没有见她。\n\n第四天夜里，她出现在长春宫门口，眼睛肿得像桃子：\n\n'+(s.f.zhu?'“那封弹劾的折子，是你父亲递的。是你姨母的意思。我不怪你……我只求你，替我哥哥在皇上面前说一句话。”':'“我知道我从前待你不好……我只求你，替我哥哥在皇上面前说一句话。”'),c:[
+  {t:'答应替她求情',need:s=>s.st.fav>=5,lock:'圣宠还不够，说了也没用',r:'你开口了。皇帝没有发怒，只是看了你很久：“你倒是心软。”萧大将军的死罪，改成了流放。',s:{sus:2},rel:{xiao:4,hou:-2},go:'@'},
+  {t:'婉拒，但把自己的披风给她',r:'她攥着那件披风，在夜里站了很久，最后说：“谢谢。”',s:{heart:1},rel:{xiao:2},go:'@'},
+  {t:'关上门',r:'门外很久没有声音。后来，脚步声慢慢远了。',s:{wit:1},rel:{xiao:-1},go:'@'}]},
+ lu1:{ch:'旧事',sp:'陆太医',t:'陆衡来请平安脉，难得多坐了一会儿。窗外下着雨，他忽然说：\n\n“臣的师父，是二十年前给先皇后诊脉的太医。先皇后薨了不到一个月，他就投了井。”\n\n“臣进宫，就是想知道为什么。”',c:[
+  {t:'“我帮你查。”',need:s=>s.rel.lu>=2,lock:'他还没那么信你',r:'他看着你，第一次露出一点笑：“那臣这条命，往后就是娘娘的了。”',rel:{lu:2},f:{lu_secret:1},go:'@'},
+  {t:'静静听他说完',r:'他说了很多。说到师父出事前一晚还给他带了糖葫芦，他停了很久。',s:{heart:1},rel:{lu:1},go:'@'},
+  {t:'“这宫里的旧事，知道得越多，死得越快。”',r:'陆衡怔了怔，起身行礼：“娘娘说得是。是臣僭越了。”',s:{wit:1},rel:{lu:-1},go:'@'}]},
+ ny:{ch:'盟约',sp:'宁嫔',t:s=>s.f.preg?'宁嫔深夜来访，一身素衣，脸上没有脂粉。自你有孕，皇帝再没去过承乾宫。\n\n“我查到了一件事。”她把一包药渣放在桌上，“去年我身边换掉的那个嬷嬷，是景仁宫的人。皇后下一个要对付的，是你肚子里的孩子。”':'宁嫔深夜来访，一身素衣，脸上没有脂粉。她小产之后，瘦得像变了一个人。\n\n“我查到了，我的安胎药是景仁宫的人换的。”她看着你，“当初我冤枉了你。现在，我想跟你联手。”',c:[
+  {t:'握住她的手：“我们联手。”',r:'宁嫔的眼泪掉下来，砸在你手背上。你们说到天亮，把这些年景仁宫的事，一桩桩对了一遍。',rel:{ning:5},f:{ning_ally:1,ev_ning:1},go:'@'},
+  {t:'假意答应，套出她手里的东西',need:s=>s.st.wit>=6,lock:'心计需达到 6',r:'你什么都没承诺，她却把知道的全说了。送走她，你把药渣收进了妆奁。',s:{wit:1},rel:{ning:1},f:{ev_ning:1},go:'@'},
+  {t:'不信她',r:'宁嫔看着你，苦笑了一下：“也是。换了我，我也不信。”',s:{wit:1},rel:{ning:-1},go:'@'}]},
+ sep:{ch:'九月',sp:'旁白',route:s=>s.f.child?'ad1':'sk1'},
+ ad1:{ch:'抱养',sp:'皇后',t:'御前，皇后温声说：“{名}身子弱，念儿又年幼，不如抱到景仁宫，由本宫亲自教养，也算是念儿的福气。”\n\n满殿的人都低着头。皇帝没有立刻答应，看向了你。',c:[
+  {t:'跪下：“臣妾舍不得。”',need:s=>s.st.fav>=7,lock:'圣宠不够，皇上不会为你驳皇后',r:'皇帝沉吟片刻：“孩子还小，就留在生母身边吧。”皇后笑着说了声“也好”。你后背全是冷汗。',s:{sus:1},go:'@'},
+  {t:'走到皇后身边，低声说了一句话',need:s=>evCount(s)>=3,lock:'你手里还没有能让她收手的东西',r:'你说的是：“先皇后的脉案，在我手里。”\n\n皇后的脸色变了一瞬：“……本宫想了想，孩子还是跟着亲娘好。”',rel:{hou:-4},go:'@'},
+  {t:'磕头谢恩',r:'念儿被抱走那天，一直在哭，伸着小手要你。你站在长春宫门口，直到哭声再也听不见。',s:{heart:-2,hp:-2},f:{child_taken:1},go:'@'}]},
+ sk1:{ch:'侍疾',sp:'皇帝',t:'九月，皇帝病了，高烧三日不退。皇后忙着主持六宫，侍疾的差事落到了你头上。\n\n第三天夜里，他烧得迷迷糊糊，抓着你的手，叫了一个名字。\n\n不是你的。是先皇后的。',c:[
+  {t:'守着他，直到天亮',r:'天亮时他醒了，看见你趴在床边，愣了很久。\n\n“先皇后走的那年，也是这样守着朕。”他说，“她走得不明不白，朕一直知道。只是朕那时候……需要景仁宫。”',s:{fav:2,hp:-1},f:{emp_know:1},go:'@'},
+  {t:'趁他神志不清，问他先皇后的事',need:s=>s.st.wit>=5,lock:'心计需达到 5',r:'他断断续续说了很多。你听到最后，浑身发冷：原来他什么都知道。',s:{wit:1,sus:1},f:{emp_know:1},go:'@'},
+  {t:'悄悄抽回手',r:'他在梦里皱了皱眉，又沉沉睡去。你在床边坐到天亮，什么也没想。',s:{heart:1},go:'@'}]}
+});
+
+// 新增日程
+Object.assign(window.SCHEDULE, {'3-7':'h1','3-9':'k1','4-4':'c1','4-11':'xs','5-3':'lu1','5-7':'ny','5-9':'sep'});
+
+// 县主：端午粽子由你亲手送去
+S0.w2_x = S0.w2;
+S0.w2 = { route: s => (s.f.zhu && !s._w2g) ? (s._w2g = 1, 'w2g') : 'w2_x' };
+// 偷换粽子保住采薇性命
+const oldW3 = S0.w3.route;
+S0.w3.route = s => s.f.swap ? 'w3a' : oldW3(s);
+
+// 终章：知道先皇后旧事，求皇上更容易；县主可以求父亲接回府
+const fc = S0.fin.c;
+const ask = fc.find(c => c.t.startsWith('望向皇帝'));
+ask.need = s => s.st.fav >= 9 || (s.st.fav >= 6 && s.f.emp_know);
+ask.lock = '你还没有让他护你的分量（圣宠很高，或知道他的心事）';
+fc.splice(fc.length - 1, 0,
+ {t:'请父亲平阳侯上折，接你回府养病',need:s=>s.f.zhu&&s.st.money>=80&&s.rel.hou<6,lock:'县主专属：需要 80 两打点，且姨母不再护你',r:'父亲在宫门外跪了一天一夜。皇帝终于准了：县主体弱，归府静养。',s:{money:-80},go:'E:home'},
+ {t:'“姨母，收手吧。”',need:s=>s.f.zhu&&s.f.confront&&evCount(s)>=3,lock:'县主专属：需当面问过姨母汤药的事，且有 3 件证据',r:'你没有看皇帝，只看着她。皇后看着你，看了很久，忽然笑了，笑着笑着，眼泪掉了下来。\n\n“你娘小时候，也是这样看我的。”她撤回了所有指控，第二天自请去佛堂清修。',go:'E:aunt'});
+
+Object.assign(window.ENDINGS, {
+ home:{t:'归府',seal:'府',hint:'县主专属：母家还肯接你回去',d:'马车驶出神武门的时候，你掀开帘子回头看了一眼。宫墙很高，比你进来那天还高。\n\n你回到平阳侯府，住回从前的闺房，一切都没变。母亲每天陪着你，什么也不问。\n\n宫里再没有人提起顾{字}。你知道，顾家用你的体面，换回了你的命。'},
+ aunt:{t:'血浓于水',seal:'亲',hint:'县主专属：不靠扳倒，而是让她收手',d:'姨母去了佛堂，再也没有出来。\n\n凤印暂交给了你。你去佛堂看过她一次，她背对着你念经，没有回头。\n\n临走时她说：“阿{字}，别变成我。”\n\n你走出佛堂，阳光刺得睁不开眼。你不知道自己能不能做到。'}
+});
+
+Object.assign(window.ACHS, {
+ kin:{t:'大义灭亲',d:'以县主之身，扳倒了自己的姨母',c:(s,e)=>s.f.zhu&&['ruler','mother'].includes(e)},
+ gave:{t:'亲手送去的粽子',d:'那盒粽子，是你送到采薇手上的',c:s=>s.f.gave&&s.f.wei_dead},
+ swap:{t:'偷梁换柱',d:'换掉了端午的粽子',c:s=>s.f.swap},
+ enemy:{t:'敌人的敌人',d:'与曾经的对手宁嫔结盟',c:s=>s.f.ning_ally},
+ xiao:{t:'雪中送炭',d:'萧贵妃落难时，你拉了她一把',c:s=>s.rel.xiao>=5}
+});
+delete window.ACHS.all;
+window.ACHS.all = {t:'阅尽宫墙',d:'见过全部 13 种命运',c:(s,e,g)=>g>=13};
+})();
+
+</script>
+<script>
+// 宫灯一盏 · 每月行动与随机事件
+// 行动：{id, t 名称, d 简介, need 可用条件, cost 花费, s/rel/cnt 效果, fx 自定义, r 结果文本数组}
+const pick = a => a[Math.floor(Math.random() * a.length)];
+window.ACTIONS = [
+ {id:'qingan',t:'景仁宫请安',d:'皇后 · 名声',s:{name:1},rel:{hou:1},r:[
+  '皇后留你多坐了一会儿，问起江南的风物。',
+  '你到得最早，跪得最端正。皇后看了你一眼，没说什么。',
+  '请安时，几位娘娘话里有话。你低头喝茶，一句也没接。',
+  '皇后赏了你一碟点心。你谢了恩，回去后一口没动。']},
+ {id:'qin',t:'练琴作画',d:'才情',s:{art:1},fx:s=>{if(Math.random()<.3)s.st.art++},r:[
+  '一首《平沙落雁》弹了一下午，指尖磨出了薄茧。',
+  '你画了一幅墨梅，青杏说比内务府挂的还好。',
+  '琴弦断了一根。你换上新的，接着弹。',
+  '你临了一整本《洛神赋》的帖子。']},
+ {id:'shu',t:'读书习字',d:'心计',s:{wit:1},r:[
+  '你读完了一卷《资治通鉴》，越读越觉得后宫与前朝并无二致。',
+  '你把宫里每位娘娘的出身、母家、喜恶，一一记在心里。',
+  '你在灯下读《韩非子》，读到“术”的一章，看了很久。',
+  '你翻出前朝的宫史，读到一个和你同姓的妃子，下场很惨。']},
+ {id:'dadian',t:'打点宫人',d:'花 15 两 · 耳目',cost:15,need:s=>s.st.money>=15,s:{money:-15},cnt:{info:1},rel:{xing:1},r:[
+  '你让青杏给各宫的粗使太监送了些碎银子。消息，渐渐多了起来。',
+  '御膳房的刘公公收了你的银子，往后你宫里的菜，总是热的。',
+  '你打点了敬事房的小太监。他悄悄告诉你，皇上最近常看哪几块牌子。',
+  '内务府的管事收了银子，炭火和冰块，再也没有短过你的。']},
+ {id:'wei',t:'探望采薇',d:'采薇 · 本心',need:s=>!s.f.wei_dead,s:{heart:1},rel:{wei:1},fx:s=>{if(s.rel.wei<0)s.rel.wei++},r:[
+  '你和采薇坐在廊下绣花，她给你讲小时候在苏州偷摘枇杷的事。',
+  '采薇煮了一壶桂花酒，你们一人一杯，谁也没说宫里的事。',
+  '采薇的琵琶又精进了。你听着听着，竟有些想家。',
+  '采薇给你缝了一双护膝：“请安跪得多，别伤了腿。”']},
+ {id:'yuan',t:'御花园走走',d:'圣宠 · 有风险',fx:s=>{
+   if(s.f.met&&Math.random()<.25+s.st.art*.06){s.st.fav++;s._r='你在亭子里抚琴，一抬头，皇帝不知什么时候站在了廊下。他听完一曲才走。'}
+   else if(Math.random()<.3){if(s.f.ning_in)s.rel.ning--;else s.rel.xiao--;s._r=s.f.ning_in?'迎面撞上了宁嫔，她阴阳怪气地说：“姐姐好雅兴，又来等皇上？”':'迎面撞上了萧贵妃的仪仗，你在路边跪了足足一刻钟。'}
+   else s._r=pick(['园子里的芍药开了，你折了一枝回去插瓶。','你在湖边喂了会儿锦鲤，什么人也没遇见。','起风了，你站在假山后，听见两个宫女在说别宫的闲话。'])}},
+ {id:'fo',t:'慈宁宫礼佛',d:'太后 · 本心',need:s=>s.f.taihou&&!s.f.nun_path,s:{heart:1,sus:-1},rel:{tai:1},r:[
+  '你陪太后念了一下午的经。木鱼声里，心慢慢静了下来。',
+  '太后让你给她读《地藏经》，读到一半，她睡着了。',
+  '太后跟你讲起她刚进宫时的事。她说，那时候她也爱吹笛子。',
+  '你替太后抄了一卷经，她让人供在了佛前。']},
+ {id:'yang',t:'调养身体',d:'体魄',fx:s=>{const lu=s.f.lu&&s.rel.lu>=1;s.st.hp+=lu?3:2;if(lu)s.rel.lu++;if(s.f.poison&&lu&&s.rel.lu>=2){s.f.poison=0;s._r='陆衡给你换了方子，又仔细问了你近来的饮食。“小主体内的余毒，总算清了。”'}},r:[
+  '你歇了半个月，每天早早睡下。气色好了不少。',
+  '青杏炖了一盅乌鸡汤，看着你一口口喝完。',
+  '你让小厨房照着方子熬了药膳。苦是苦，身子却轻快了些。']},
+ {id:'zhen',t:'做绣活托人卖',d:'赚银子',s:{money:15},fx:s=>{if(s.st.art>=5)s.st.money+=10},r:[
+  '你绣了一幅双面绣的猫戏图，托人带出宫卖了个好价钱。',
+  '你和青杏连夜赶了几方帕子。宫外的绣坊说，下次还要。',
+  '你的绣活在宫外小有名气，可这事要是传出去，又是一条罪名。']},
+ {id:'shu2',t:'写家书',d:'本心',s:{heart:1},r:[
+  '你给父亲写信，说宫里一切都好。写完又撕了，重写了一遍，还是这句话。',
+  '母亲托人捎来一包家乡的笋干，信里说，你弟弟考中了秀才。',
+  '你写了满满三页纸，最后只寄出去一页。']}
+];
+
+// 随机事件：{w 权重(可为函数), when 条件, once 只发生一次, node 节点}
+window.EVENTS = {
+ e_sum:{w:s=>s.f.met&&!s.f.grounded?Math.max(0,s.st.fav)*1.4:0,node:{ch:'召幸',sp:'敬事房',t:['敬事房的太监来传话：今夜，皇上翻了长春宫的牌子。','皇帝批完折子，没有去别处，径直来了长春宫。','傍晚下起了雨。皇帝撑着伞来了，说是路过。'],c:[
+  {t:'温柔侍奉',r:'他今夜睡得很沉。临走时，他说：“明日朕还来。”',s:{fav:1},cnt:{sleep:1},go:'@'},
+  {t:'陪他说说朝堂上的烦心事',need:s=>s.st.wit>=4,lock:'心计需达到 4',r:'你只听，不评，偶尔说一两句。他看你的眼神，多了几分认真。',s:{fav:1,wit:1,sus:1},cnt:{sleep:1},go:'@'},
+  {t:'跟他说起江南的家',r:'他听得很有兴致，说等太平了，带你南巡。你知道这话当不得真。',s:{heart:1},cnt:{sleep:1},go:'@'}]}},
+ e_cold:{w:s=>[11,12,1,2].includes(s.m)?3:0,node:{ch:'炭火',sp:'青杏',t:'“小主，内务府又克扣了咱们的炭。说是今年炭贵，各宫都减了——可承乾宫那边，堆得跟小山似的。”\n\n屋里冷得像冰窖，你的手指都冻僵了。',c:[
+  {t:'忍着，多穿两件',r:'这个冬天格外难熬。你咳了好几天。',s:{hp:-2},go:'@'},
+  {t:'拿银子去打点',need:s=>s.st.money>=15,lock:'需要 15 两银子',r:'银子递过去，第二天炭就送来了，还是最好的银霜炭。',s:{money:-15},go:'@'},
+  {t:'亲自去内务府理论',r:'内务府总管赔着笑补了炭。可你知道，这一闹，又得罪了人。',s:{name:1,sus:1},cnt:{edge:1},go:'@'}]}},
+ e_home:{once:1,w:2,when:s=>s.y>=4&&!s.f.zhu,node:{ch:'家书',sp:'旁白',t:'母亲来信，字迹潦草：你父亲被上司弹劾，说他亏空了县里的赈灾银两，已经下了大狱。\n\n“女儿，家里实在没有法子了。”',c:[
+  {t:'把积蓄都寄回去',need:s=>s.st.money>=50,lock:'需要 50 两银子',r:'银子寄出去了。三个月后来信，父亲补齐了亏空，丢了官，好在人回来了。',s:{money:-50,heart:1},go:'@'},
+  {t:'求皇上开恩',need:s=>s.st.fav>=5,lock:'圣宠不够',r:'皇帝准了，父亲官复原职。可前朝有人上折子说，顾家的女儿干政。',s:{fav:-1,sus:3},f:{dad:1},go:'@'},
+  {t:'狠下心，不管',r:'你烧了那封信。后来听说，父亲在狱中病了一场。你一直没有回信。',s:{heart:-3,wit:1},go:'@'}]}},
+ e_sick:{w:s=>s.st.hp<=5?3:1,node:{ch:'风寒',sp:'旁白',t:['换季时你染了风寒，夜里烧得说胡话。','一连几天，你头晕得下不了床。','你吃了一口凉了的饭菜，当晚就上吐下泻。'],c:[
+  {t:'请陆太医来看',need:s=>s.f.lu&&s.rel.lu>=1,lock:'还没有信得过的太医',r:'陆衡开了方子，又叮嘱青杏怎么煎药。三天后你就能下床了。',s:{hp:-1},rel:{lu:1},go:'@'},
+  {t:'硬撑着',r:'你在床上躺了半个月，才慢慢缓过来。',s:{hp:-3},go:'@'}]}},
+ e_poem:{w:s=>[3,4,5].includes(s.m)?2:0,node:{ch:'赏花会',sp:'皇后',t:'皇后在御花园办赏花会，各宫姐妹都来了。酒过三巡，有人提议以“牡丹”为题作诗。\n\n不知是谁起的头，大家都看向了你：“顾妹妹是江南才女，先来一首吧？”',c:[
+  {t:'提笔作诗',r:'',go:s=>s.st.art>=4?'e_poem_ok':'e_poem_bad'},
+  {t:'推说不胜酒力',r:'你装醉退了席。有人笑你小家子气，你也不辩。',s:{wit:1},go:'@'}]}},
+ e_poem_ok:{node:{ch:'赏花会',sp:'旁白',t:'你略一思索，提笔写下四句。满座一时安静，皇后亲自念了一遍，赞了声“好”。\n\n第二天，这首诗就传到了养心殿。',c:[{t:'继续',s:{fav:1,name:2},go:'@'}]}},
+ e_poem_bad:{node:{ch:'赏花会',sp:'旁白',t:'你写得磕磕绊绊，最后一句还押错了韵。\n\n有人掩着嘴笑。那首诗，第二天就成了各宫的笑话。',c:[{t:'继续',s:{name:-1},go:'@'}]}},
+ e_ning:{w:s=>s.f.ning_in?2:0,node:{ch:'承乾宫',sp:'宁嫔',t:['宁嫔在请安时当众笑道：“听说顾姐姐的父亲，是个七品县令？难怪姐姐这般节俭。”','宁嫔把皇上赏她的一匹云锦送了过来：“姐姐宫里素净，添点颜色吧。”话里全是刺。','宁嫔的宫女“不小心”泼了你一身茶。宁嫔笑着说：“丫头手笨，姐姐别见怪。”'],c:[
+  {t:'笑而不语',r:'你一句也没接。几位老资历的娘娘，反倒多看了你一眼。',s:{wit:1,name:1},go:'@'},
+  {t:'不软不硬地回敬',r:'你一句话说得宁嫔脸色发青。殿里有人低头憋笑。',s:{name:1},rel:{ning:-2},cnt:{edge:1},go:'@'}]}},
+ e_sachet:{once:1,w:s=>s.m===5&&s.y>=4?6:0,node:{ch:'端午香囊',sp:'青杏',t:'端午前，皇后给各宫赏了香囊，说是驱虫辟邪。\n\n青杏拿着香囊闻了闻，皱起眉：“小主，这味道……有点怪。”',c:[
+  {t:'拆开看看',need:s=>s.st.wit>=4||s.cnt.info>=2,lock:'你没看出什么不对',r:'香囊的夹层里，缝着一小撮暗红色的粉末。你不认得，但你知道，这不是驱虫的东西。',s:{wit:1},rel:{hou:-1},go:'@'},
+  {t:'悄悄扔掉',r:'你把香囊扔进了井里。有些东西，不知道比知道好。',go:'@'},
+  {t:'照常佩戴',r:'那个夏天，你总是莫名地心慌、乏力。',s:{hp:-2},f:{poison:1},go:'@'}]}},
+ e_feifei:{once:1,w:1.5,when:s=>s.y>=4,node:{ch:'冷宫',sp:'废妃',t:'你走错了路，到了冷宫附近。一个头发花白的女人扒着门缝看你，嘻嘻地笑：\n\n“你也是来送死的？当年先皇后也是这样，以为自己赢了……”',c:[
+  {t:'给她送些吃的',r:'她狼吞虎咽地吃完，忽然清醒了一瞬，抓着你的袖子说了很多话。全是关于景仁宫的。你一个字一个字记了下来。',s:{heart:1},f:{ev_fei:1},go:'@'},
+  {t:'赶紧离开',r:'你快步走开。身后，她的笑声一直追了很远。',s:{wit:1},go:'@'}]}},
+ e_an:{once:1,w:1.5,when:s=>s.y>=4,node:{ch:'投靠',sp:'小安子',t:'内务府有个叫小安子的小太监，跪在长春宫门口不肯走：“奴才仰慕小主为人，求小主收留！奴才什么都能干！”\n\n他机灵、嘴甜，看着是个能办事的。',c:[
+  {t:'收下他',r:'小安子果然能干，宫里的消息，他总是第一个知道。',cnt:{info:2},f:{an:1},go:'@'},
+  {t:'婉拒',r:'小安子磕了个头走了。青杏松了口气：“小主，这人来得太巧了。”',s:{wit:1},go:'@'}]}},
+ e_spy:{once:1,w:s=>s.f.an?4:0,when:s=>s.y>=5,node:{ch:'内鬼',sp:'青杏',t:'青杏把你拉到一边：“小主，我看见小安子半夜偷翻你的书信，还往景仁宫跑。”\n\n原来他是皇后的人。',c:[
+  {t:'将计就计，喂他假消息',need:s=>s.st.wit>=6,lock:'心计需达到 6',r:'你故意让他“偷看”到一封假信。三天后，景仁宫果然按信里写的动了手，扑了个空。你把小安子绑了，让他写下了口供。',s:{wit:2},f:{ev_spy:1},go:'@'},
+  {t:'不动声色，把他打发走',r:'你寻了个由头，把小安子退回了内务府。',go:'@'},
+  {t:'杖责后赶出去',r:'小安子哭喊着被拖走了。这件事传开，各宫都说顾氏手狠。',s:{name:-1},cnt:{edge:1},go:'@'}]}},
+ e_rumor:{once:1,w:s=>s.rel.lu>=4?3:0,node:{ch:'流言',sp:'旁白',t:'宫里起了流言，说陆太医往长春宫跑得太勤，说你们……\n\n话没说完，但谁都听得懂。',c:[
+  {t:'疏远陆衡，换一位太医',r:'陆衡什么也没问，只是行了个礼，退下了。流言渐渐平息了。',s:{sus:-1},rel:{lu:-2},go:'@'},
+  {t:'当众澄清',need:s=>s.st.name>=4,lock:'名声需达到 4',r:'你在请安时坦坦荡荡说清了原委。几位老娘娘替你说话，流言不攻自破。',s:{name:1},go:'@'},
+  {t:'清者自清，不予理会',r:'流言越传越难听。皇帝来长春宫的次数，少了。',s:{sus:2,fav:-1},go:'@'}]}},
+ e_plum:{w:s=>s.f.met&&[12,1].includes(s.m)?2:0,node:{ch:'梅林',sp:'皇帝',t:'下了一夜的雪。你去梅林折梅，却遇见皇帝一个人站在树下。\n\n他没穿龙袍，像个寻常的读书人：“你也睡不着？”',c:[
+  {t:'陪他赏梅，说些闲话',r:'你们在雪里走了很久。他说，小时候先帝从没陪他看过一次梅花。',s:{fav:1,heart:1},cnt:{love:1},go:'@'},
+  {t:'行礼告退',r:'他“嗯”了一声，没有挽留。',s:{wit:1},go:'@'}]}},
+ e_weinight:{w:s=>!s.f.wei_dead&&s.rel.wei>=3?1.5:0,node:{ch:'雨夜',sp:'温采薇',t:'下雨的夜里，采薇抱着枕头来敲你的门：“打雷了，我睡不着。”\n\n她钻进你的被窝，像小时候在家里跟姐姐挤一张床那样。',c:[
+  {t:'和她说到天亮',r:'你们说起各自的家，说起进宫前想过的日子。说着说着，她睡着了，脸上还带着笑。',s:{heart:1},rel:{wei:1},go:'@'}]}},
+ e_xinghome:{once:1,w:s=>!s.f.xing_dead&&!s.f.xing_gone?1.5:0,node:{ch:'青杏',sp:'青杏',t:'你看见青杏躲在廊下偷偷抹眼泪。问了半天，她才说：\n\n“我娘病了，家里没钱抓药……奴婢不该哭的。”',c:[
+  {t:'给她二十两银子寄回去',need:s=>s.st.money>=20,lock:'需要 20 两银子',r:'青杏跪下给你磕了三个响头，额头都红了。',s:{money:-20},rel:{xing:2},go:'@'},
+  {t:'安慰她几句',r:'青杏擦干眼泪：“谢小主。”',rel:{xing:1},go:'@'}]}},
+ e_steal:{once:1,w:1,node:{ch:'失窃',sp:'旁白',t:'你妆奁里少了一支银簪。查来查去，是新来的小宫女秋月拿的，说是想给出嫁的姐姐添妆。\n\n她跪在地上，抖得像一片叶子。',c:[
+  {t:'饶了她，簪子送她',r:'秋月哭着谢恩。后来，她成了你宫里最忠心的人之一。',s:{heart:1},go:'@'},
+  {t:'按宫规处置',r:'秋月被送去了慎刑司。长春宫上下，再也没人敢动你的东西。',s:{name:1,heart:-1},go:'@'}]}},
+ e_paint:{w:s=>s.f.met&&s.st.art>=3?1.5:0,node:{ch:'赏画',sp:'皇帝',t:'皇帝得了一幅前朝古画，召几位擅长书画的嫔妃同赏。他指着画问你：“你看，这画好在哪里？”',c:[
+  {t:'细细点评笔法',need:s=>s.st.art>=5,lock:'才情需达到 5',r:'你说得头头是道。皇帝大笑，把画赏给了你。',s:{fav:2,name:1},go:'@'},
+  {t:'“臣妾只看出画里的人很寂寞。”',r:'皇帝愣了愣，看了你很久。',s:{fav:1},cnt:{love:1},go:'@'}]}},
+ e_xiao:{w:s=>s.f.xiao_fall?1.5:0,once:1,node:{ch:'翊坤宫',sp:'旁白',t:'萧贵妃失势后，翊坤宫的宫人跑了大半。听说这个冬天，她那里连炭火都断了。\n\n曾经最风光的人，如今谁都能踩上一脚。',c:[
+  {t:'悄悄让人送些炭火过去',r:'送炭的小太监回来说，萧贵妃什么都没说，只是把炭盆抱在怀里，坐了很久。',s:{heart:2,sus:1},rel:{xiao:2},go:'@'},
+  {t:'不去理会',r:'这是她的命，也可能是你的。你不敢多想。',go:'@'}]}},
+ e_gift:{w:s=>s.rel.hou>=3?1:0,node:{ch:'赏赐',sp:'景仁宫',t:'景仁宫来人，送来皇后的赏赐：两匹蜀锦，二十两银子。\n\n“娘娘说，顾小主懂事，该赏。”',c:[
+  {t:'谢恩收下',r:'你把银子收进箱底，把蜀锦压在了最下面。',s:{money:20},rel:{hou:1},go:'@'}]}},
+ e_tai:{w:s=>s.f.taihou&&!s.f.nun_path&&s.rel.tai>=2?1.5:0,node:{ch:'考校',sp:'太后',t:'太后忽然考你：“《心经》里，‘色即是空’之后是哪一句？你又是怎么懂的？”',c:[
+  {t:'答“空即是色”，并讲出自己的体会',need:s=>s.st.art>=4||s.st.heart>=6,lock:'才情 4 或本心 6',r:'太后听完，沉默良久：“这孩子，比哀家年轻时通透。”',s:{heart:1},rel:{tai:2},go:'@'},
+  {t:'老实说不懂',r:'太后笑了：“不懂好。懂了，就苦了。”',rel:{tai:1},go:'@'}]}},
+ e_luhelp:{once:1,w:s=>s.rel.lu>=3?2:0,node:{ch:'太医院',sp:'旁白',t:'太医院出了事：宁嫔的安胎药出了差错，所有人都把罪名往陆衡身上推。\n\n他已经被押在太医院后院，听候发落。',c:[
+  {t:'去求皇后替他说话',need:s=>s.rel.hou>=2,lock:'皇后不会帮你',r:'陆衡被放了出来，罚俸一年。他托人带话：“臣，记下了。”',s:{sus:1},rel:{lu:3,hou:-1},go:'@'},
+  {t:'自己去养心殿求情',need:s=>s.st.fav>=5,lock:'圣宠不够',r:'皇帝准了，但多问了一句：“你和这个太医很熟？”',s:{sus:3},rel:{lu:3},go:'@'},
+  {t:'不敢出头',r:'陆衡被贬去了太医院最末等。再来给你请脉时，他什么也没说。',rel:{lu:-2},go:'@'}]}},
+ e_dream:{w:s=>s.f.wei_dead||s.f.xing_dead?1.5:0,node:{ch:'梦',sp:'旁白',t:['你梦见采薇站在海棠树下冲你招手。你跑过去，她却越来越远。醒来时，枕头湿了一片。','你梦见青杏在给你熨衣裳，回头冲你笑：“小主，这件梅花的，您最喜欢。”','你半夜惊醒，听见东配殿好像有琵琶声。你披衣出去，那边黑漆漆的，门上还贴着封条。'],c:[
+  {t:'……',r:'天亮了，你照常梳妆、请安。没有人看得出你一夜没睡。',s:{hp:-1,wit:1},go:'@'}]}},
+ e_moon:{w:.8,node:{ch:'月下',sp:'旁白',t:['月亮很圆。你一个人坐在台阶上，想起离家那天，母亲往你包袱里塞的那包桂花糖。','宫墙上落了一只鸟，歇了一会儿，又飞走了。你看了很久。','你数了数，进宫已经很久了。你想不起来，上一次真心笑是什么时候。'],c:[
+  {t:'回屋睡吧',r:'明天还要早起请安。',s:{heart:1},go:'@'}]}},
+ e_lantern:{w:s=>s.m===1?5:0,node:{ch:'元宵',sp:'旁白',t:'元宵夜，乾清宫前挂满了灯谜。谁猜中最多，皇上有赏。\n\n宁嫔、几位贵人都围在灯下。一盏走马灯上写着：“画时圆，写时方，冬时短，夏时长。”',c:[
+  {t:'“是个‘日’字。”',need:s=>s.st.wit>=3||s.st.art>=3,lock:'才情或心计需达到 3',r:'你一连猜中了七盏。皇帝把一盏琉璃宫灯赏给了你，宁嫔的脸色很难看。',s:{fav:1,name:1},rel:{ning:-1},go:'@'},
+  {t:'站在人群后面看热闹',r:'你看着满天的灯，想起小时候在家，父亲把你扛在肩上看灯。',s:{heart:1},go:'@'}]}},
+ e_kite:{w:s=>s.m===3&&!s.f.wei_dead&&s.rel.wei>=1?4:0,node:{ch:'风筝',sp:'温采薇',t:'三月风正好，采薇扎了一只燕子风筝，拉你去御花园后头的空地上放。\n\n“妹妹，你说它能飞出宫墙去吗？”',c:[
+  {t:'“能。线断了，它就自由了。”',r:'采薇愣了一下，然后笑着，真的把线剪断了。那只燕子越飞越高，翻过宫墙，看不见了。',s:{heart:2},rel:{wei:1},go:'@'},
+  {t:'“飞不出去的。快收线吧，被人看见不好。”',r:'采薇默默收了线。回去的路上，她一直没说话。',s:{wit:1},go:'@'}]}},
+ e_qixi:{w:s=>s.m===7?5:0,node:{ch:'七夕',sp:'旁白',t:'七夕乞巧，各宫姐妹在月下比穿针。谁先把彩线穿过七孔针，就是“得巧”。',c:[
+  {t:'认真比一场',r:'',go:s=>s.st.art>=4?'e_qixi_ok':'e_qixi_no'},
+  {t:'在一旁给大家剥葡萄',r:'你剥了满满一碟葡萄。几位小贵人都说，顾姐姐脾气真好。',s:{name:1},go:'@'}]}},
+ e_qixi_ok:{node:{ch:'七夕',sp:'旁白',t:'你第一个穿过了七孔针。皇后笑着把一对金针赏给你：“顾妹妹心灵手巧。”',c:[{t:'继续',s:{name:1,money:10},rel:{hou:1},go:'@'}]}},
+ e_qixi_no:{node:{ch:'七夕',sp:'旁白',t:'线头分叉，怎么也穿不过去。你笑着认了输，抬头看见银河很亮。',c:[{t:'继续',s:{heart:1},go:'@'}]}},
+ e_hedeng:{w:s=>s.m===7&&(s.f.wei_dead||s.f.xing_dead)?6:0,once:1,node:{ch:'中元',sp:'旁白',t:'七月十五，中元节。宫里不许私祭，你趁着夜深，带着一盏小小的河灯去了太液池边。\n\n灯上，你写了一个名字。',c:[
+  {t:'把灯放进水里',r:'河灯打着转漂远了。你站在池边，直到那点光彻底看不见。有个巡夜的太监看见了你，什么也没说，转身走了。',s:{heart:1,sus:1},go:'@'}]}},
+ e_account:{once:1,w:s=>s.rel.hou>=3&&s.rank>=2?3:0,node:{ch:'账册',sp:'皇后',t:'皇后说身子乏，让你帮着核一核六宫这个月的用度账册。\n\n账册很厚。你翻到第三页，就发现景仁宫的胭脂水粉，一个月用了寻常妃嫔一年的量。',c:[
+  {t:'如实核完，一字不改',r:'皇后接过账册，看了你一眼：“妹妹做事，真是仔细。”你后背出了一层冷汗。',s:{name:1},rel:{hou:-1},go:'@'},
+  {t:'把那几页悄悄抄了一份',need:s=>s.st.wit>=5,lock:'心计需达到 5',r:'你把账册原样交还，抄本缝进了冬衣的夹层。那么多胭脂，买的究竟是什么？',s:{wit:2},go:'@'},
+  {t:'替她把账做平',r:'皇后很满意，赏了你五十两银子。从此，你也是这本账里的人了。',s:{money:50,heart:-2},rel:{hou:2},go:'@'}]}},
+ e_ningpunish:{w:s=>s.f.ning_in&&s.rel.ning<=-2?2:0,node:{ch:'罚跪',sp:'宁嫔',t:'下着雨，宁嫔在长街上拦住你，说你见了她没有行全礼：\n\n“姐姐既然不懂规矩，就在这儿跪半个时辰，好好想想。”她的位分，比你高。',c:[
+  {t:'跪下',r:'雨水顺着头发往下淌。半个时辰后，你几乎站不起来。',s:{hp:-2,wit:1},go:'@'},
+  {t:'“臣妾这就去景仁宫，请皇后娘娘教导规矩。”',need:s=>s.rel.hou>=2,lock:'皇后不会替你出头',r:'宁嫔的脸色变了变，冷哼一声走了。',s:{wit:1},rel:{ning:-1},go:'@'},
+  {t:'站着不动，直视她',r:'宁嫔扬手就是一巴掌。这事闹到了皇帝那里，各打五十大板。',s:{name:1,sus:2,fav:-1},rel:{ning:-2},cnt:{edge:1},go:'@'}]}},
+ e_angry:{w:s=>s.f.met&&s.st.fav>=4?1:0,node:{ch:'雷霆',sp:'旁白',t:'前朝出了事，北边打了败仗。皇帝来长春宫时一身戾气，你奉的茶，他嫌烫，一把挥到了地上。',c:[
+  {t:'默默收拾，换一盏温的',r:'他坐了半晌，忽然说：“刚才……是朕不好。”',s:{fav:1,hp:-1},go:'@'},
+  {t:'跪下请罪',r:'他看着你，心烦地挥了挥手：“你们一个个都这样。”他很快就走了。',s:{fav:-1},go:'@'},
+  {t:'问他：“是前朝的事吗？”',need:s=>s.st.wit>=5,lock:'心计需达到 5',r:'他愣了愣，竟然真的说了起来。那天夜里，他说了很多话。临走时他说：“后宫不得干政，今晚的话，你就当没听过。”',s:{fav:2,sus:2},go:'@'}]}},
+ e_oldeunuch:{once:1,w:1.5,when:s=>s.y>=4,node:{ch:'旧事',sp:'老太监',t:'你在宫墙根下遇见一个扫地的老太监，他在宫里待了四十年。他看着你，忽然叹了口气：\n\n“小主住的长春宫，二十年前住过一位宸妃，也是江南人。后来，说是急病没的。”',c:[
+  {t:'给他一块碎银，请他多说几句',need:s=>s.st.money>=10,lock:'需要 10 两银子',r:'他讲了很久。宸妃死前，也是先没了孩子。那年经手的，是如今景仁宫的掌事嬷嬷。',s:{money:-10,wit:1},cnt:{info:1},go:'@'},
+  {t:'谢过他，快步离开',r:'你回到长春宫，第一次觉得这屋子冷得刺骨。',s:{wit:1},go:'@'}]}},
+ e_childsick:{w:s=>s.f.child?2.5:0,node:{ch:'念儿',sp:'乳母',t:['半夜，乳母慌慌张张地来报：念儿发起了高烧，浑身滚烫。','念儿吃了半碗御膳房送来的燕窝，突然哭闹不止，小脸憋得发紫。'],c:[
+  {t:'连夜请陆太医',need:s=>s.rel.lu>=1,lock:'陆太医不会深夜赶来',r:'陆衡守了一整夜。天亮时，念儿的烧退了，在你怀里睡得很香。',s:{hp:-1},rel:{lu:1},go:'@'},
+  {t:'抱着他守一夜',r:'你抱着他，一夜没合眼。第二天，烧退了些。你瘦了一圈。',s:{hp:-2,heart:1},go:'@'}]}},
+ e_childword:{w:s=>s.f.child?2:0,node:{ch:'念儿',sp:'念儿',t:['念儿会叫人了。他第一个叫的不是“娘”，是“杏杏”——青杏抱他抱得最多。','念儿抓着你的手指，咿咿呀呀地说了半天。你一个字也没听懂，却笑了很久。','念儿学会走路了。他摇摇晃晃地扑进你怀里，身上有一股奶香。'],c:[
+  {t:'抱紧他',r:'在这宫里，你终于有了一样谁也拿不走的东西。你在心里说：谁也别想拿走。',s:{heart:1},go:'@'}]}},
+ e_xingfree:{once:1,w:s=>!s.f.xing_dead&&!s.f.xing_gone&&s.rel.xing>=4?3:0,when:s=>s.y>=5&&s.m>=7,node:{ch:'放归',sp:'青杏',t:'内务府来人说，青杏到年纪了，主子若肯开恩，可以放她出宫嫁人。\n\n青杏跪在地上：“奴婢不走。奴婢要伺候小主一辈子。”',c:[
+  {t:'放她出宫',r:'你给她备了一份嫁妆。她走的那天，一步三回头。从此，长春宫再也没有人把你的衣裳熨得那么平整。',s:{heart:2,money:-20},f:{xing_free:1},go:'@'},
+  {t:'留下她',r:'青杏破涕为笑：“小主赶也赶不走我。”你心里一暖，又一沉——留在这宫里，未必是福。',rel:{xing:1},go:'@'}]}},
+ e_library:{once:1,w:1,when:s=>s.st.wit>=4,node:{ch:'藏书阁',sp:'旁白',t:'你借口找琴谱进了藏书阁。最里面一排书架落满了灰，是历年的起居注。\n\n你抽出承熙元年的那一册，翻到某一页，发现被人整整齐齐地裁掉了。',c:[
+  {t:'找看守的老宫女打听',r:'老宫女说，那年先皇后薨了，前后几个月的起居注，都是景仁宫派人来“借”走的，再也没还。',s:{wit:1},cnt:{info:1},go:'@'},
+  {t:'把书放回去',r:'你把灰尘抹平，像从没来过一样。',go:'@'}]}},
+ e_guogong:{once:1,w:2,when:s=>s.f.zhu&&s.y>=4,node:{ch:'父命',sp:'旁白',t:'父亲平阳侯托人捎来一封信，信写得很长，意思只有一个：北疆的兵权空出来了，让你在皇上面前，替你大哥说几句好话。\n\n信的末尾写着：“顾家荣辱，系于你一身。”',c:[
+  {t:'照父亲说的办',need:s=>s.st.fav>=4,lock:'圣宠还不够，说了也没用',r:'你在枕边提了一句。皇帝没说话，第二天，你大哥果然领了兵符。可皇帝来长春宫的次数，明显少了。',s:{fav:-2,sus:3,money:50},go:'@'},
+  {t:'回信拒绝',r:'父亲再没有来过信。过年时，母亲托人捎来一件亲手缝的夹袄，什么话也没带。',s:{heart:2},go:'@'},
+  {t:'把信烧了，当作没收到',r:'你看着信纸卷曲、变黑。顾家的女儿，原来只是顾家的一枚棋子。',s:{wit:1},go:'@'}]}},
+ e_aunt:{w:s=>s.f.zhu&&s.rel.hou>=2?1.5:0,node:{ch:'姨母',sp:'皇后',t:['皇后叫你去景仁宫吃点心，拉着你的手说了半天家常，最后状似无意地问：“皇上昨儿在你那儿，都说了些什么？”','皇后让你陪她插花。她剪掉一枝开得最盛的牡丹，笑着说：“花开得太好，会抢了别的花的风头。”','皇后给你看你小时候的画像：“那时候你才这么高，见了姨母就要抱。”她叹了口气，“一转眼，都长大了。”'],c:[
+  {t:'说些无关痛痒的话',r:'皇后笑着听，偶尔点点头。你走的时候，她让人给你包了一盒点心。你一块也没吃。',s:{wit:1},go:'@'},
+  {t:'如实相告',r:'皇后很满意：“还是自家人贴心。”你走出景仁宫，觉得自己像是把什么东西交出去了。',s:{heart:-1,sus:1},rel:{hou:1},go:'@'},
+  {t:'撒娇岔开话题',need:s=>s.st.art>=3,lock:'才情需达到 3',r:'你缠着姨母讲你娘小时候的事。她讲着讲着，竟真的笑了，忘了要问什么。',s:{heart:1},rel:{hou:1},go:'@'}]}},
+ e_eyes:{once:1,w:s=>s.f.zhu?2:0,node:{ch:'背后',sp:'旁白',t:'你经过御花园的回廊，听见两个小宫女在假山后头嚼舌根：\n\n“长春宫那位？还不是靠着皇后。没有姨母，她算什么。”\n\n“小声点！她可是皇后的眼睛……”',c:[
+  {t:'走过去，让她们抬起头来',r:'两个小宫女吓得脸都白了，跪在地上直磕头。你看了她们一会儿，说：“去吧。”她们跑了。这件事，没有传出去。',s:{name:1,heart:1},go:'@'},
+  {t:'当作没听见',r:'你走过回廊，脚步没有停。可那句“没有姨母，她算什么”，你记了很久。',s:{wit:1},go:'@'},
+  {t:'叫人掌嘴',r:'从那天起，宫里再没人敢当面议论你。背后说的，更多了。',s:{name:-1},cnt:{edge:1},go:'@'}]}},
+ e_tribute:{once:1,w:s=>s.m===9&&s.f.met?6:0,node:{ch:'万寿节',sp:'旁白',t:'九月，皇帝万寿节，六宫都在准备寿礼。宁嫔送了一架西洋自鸣钟，皇后送了一幅百寿图。\n\n你该送什么？',c:[
+  {t:'花重金买一方古砚',need:s=>s.st.money>=60,lock:'需要 60 两银子',r:'皇帝很喜欢，当场就用它批了一份折子。',s:{money:-60,fav:2},go:'@'},
+  {t:'亲手画一幅《江南春》',need:s=>s.st.art>=5,lock:'才情需达到 5',r:'皇帝看了很久，说：“朕从未去过江南，今日算是去过了。”',s:{fav:2,name:1},cnt:{love:1},go:'@'},
+  {t:'送一双亲手做的布鞋',r:'满殿都在看你笑话。皇帝却当场换上了：“合脚。”',s:{fav:1,heart:1},go:'@'}]}}
+};
+
+</script>
+<script>
+// 宫灯一盏 · 第一部扩写：新角色、修正、对质改为分歧点、结局重组、尾声
+// 加载顺序：story.js → story2.js → events.js → story3.js → route_dark.js → route_love.js
+(() => {
+const ST = window.STORY, EVS = window.EVENTS;
+const node = id => ST[id] || (EVS[id] && EVS[id].node);
+const ch = (id, prefix) => { const n = node(id); const c = n && n.c.find(x => x.t.startsWith(prefix)); if (!c) console.warn('missing', id, prefix); return c || {}; };
+const addS = (c, k, v) => { c.s = c.s || {}; c.s[k] = (c.s[k] || 0) + v; };
+
+// ———— 修正：县主线的“江南”矛盾 ————
+ch('n6_x' in ST ? 'n6_x' : 'n6', '临时改为清唱').r = '你唱了一支幼时母亲教的小调，皇帝听得出神。萧贵妃捏碎了一只酒杯。';
+ch('t1', '献上一罐').t = '献上一罐亲手焙的桂花茶';
+ch('t1', '献上一罐').r = '满殿都笑了。太后却让人当场沏了一盏，慢慢喝完：“哀家年轻时，也喝过这样的茶。”';
+const n9c = ch('n9', '“臣妾心里');
+n9c.t = '“臣妾心里……还有{乡}。”';
+n9c.r = '他没有生气，也没有再问。过了很久，他翻了个身：“睡吧。”你听着他的呼吸，知道他根本没睡着。';
+EVS.e_poem.node.t = EVS.e_poem.node.t.replace('顾妹妹是江南才女', '顾妹妹素有才名');
+EVS.e_steal.node.t = EVS.e_steal.node.t.replace('秋月', '春桃');
+EVS.e_steal.node.c[0].r = EVS.e_steal.node.c[0].r.replace('秋月', '春桃');
+
+// ———— 皇帝不再替你出头：请安风波由皇后出手 ————
+ch('n4_s', '“茶是娘娘宫里').go = s => (s.rel.hou < 1 && s.st.fav <= 0) ? 'fail1' : 'n4b';
+ST.n4b = {ch:'请安',sp:'皇后',t:'当夜，长春宫被搜出一包巫蛊布偶。就在你百口莫辩时，皇后到了。\n\n她拈起布偶看了看，淡淡道：“这针脚，是翊坤宫绣娘的手法。”萧贵妃的脸，一下子白了。\n\n你逃过一劫。走出景仁宫时你回头看了一眼，皇后在笑。你忽然明白，你只是她用来敲打萧贵妃的一块石头。',c:[{t:'继续',rel:{hou:1,xiao:-1},go:'@'}]};
+ST.fail1.t = '当夜，长春宫被搜出一包巫蛊用的布偶。\n\n没有人替你说话。皇帝连问都没问，只说了一句：“后宫的事，皇后看着办。”\n\n一道旨意，顾答应迁居北三所。';
+
+// ———— 心性（黑化值）标记 ————
+const DARK = [['n3','按规矩',1],['n3','“是我自己',-1],['n7','低下头',2],['n7','冲上前去',-1],['w3b','擦干眼泪',2],['w3a','“姐姐，我会',1],
+ ['n10_s','假意答应',1],['n10_z','假意答应',1],['n9','说他最想听',1],['n4_z','放下茶盏',1],['w2g','照姨母',2],['n11','“娘娘保重',1],
+ ['k1','把纸条交给',2],['xs','关上门',1],['xs','婉拒',-1],['ad1','走到皇后',1],['ny','假意答应',1],
+ ['e_spy','杖责',1],['e_spy','将计就计',1],['e_steal','按宫规',1],['e_steal','饶了',-1],['e_eyes','叫人掌嘴',2],['e_account','替她把账',2],
+ ['e_home','狠下心',2],['e_guogong','照父亲',1],['e_ningpunish','站着不动',1],['e_rumor','疏远',1],['e_xiao','不去理会',1],['e_xiao','悄悄让人',-1],['e_feifei','给她送',-1]];
+DARK.forEach(([id, p, v]) => addS(ch(id, p), 'dark', v));
+window.darkScore = s => (s.st.dark || 0) + 2 * (s.cnt.revenge || 0) + (s.f.double ? 1 : 0) + (s.f.gave ? 1 : 0) - Math.floor(s.st.heart / 3);
+
+// ———— 新角色登场 ————
+Object.assign(ST, {
+ hui1:{ch:'惠嫔',sp:'方惠嫔',t:'惠嫔方氏入宫十二年，无宠，无子，却养着已故柔妃留下的大皇子。宫里人都说她是菩萨性子，从不与人争。\n\n她亲手提着一盒点心来看你，拉着你的手说：“妹妹初来乍到，有什么难处，只管来找姐姐。”她的手很软，指甲剪得干干净净。',c:[
+  {t:'亲热地谢过她',r:'惠嫔笑眯眯地走了。那盒点心，青杏用银针一块块试过，什么也没试出来。',rel:{hui:2},go:'@'},
+  {t:'客气收下，不多言',r:'惠嫔也不在意，又说了几句闲话才走。你注意到，她临走前往你的书案上多看了一眼。',s:{wit:1},go:'@'},
+  {t:'让人去打听她的底细',need:s=>s.cnt.info>=1,lock:'你在宫里还没有耳目',r:'小太监回话：惠嫔入宫前，是景仁宫皇后娘家的家生丫头，是皇后亲手抬举起来的。',s:{wit:1},f:{hui_know:1},go:'@'}]},
+ bi1:{ch:'碧痕',sp:'碧痕',t:'你从景仁宫请安出来，在后头的夹道里撞见了皇后的掌事宫女碧痕。她正蹲在墙角烧东西，火光映着她的脸。\n\n看见你，她慢慢站起来，没有慌：“奴婢在给妹妹烧些纸钱。她在浣衣局，病了三个月，昨夜没了。没人肯给她请太医。”',c:[
+  {t:'把身上的银子都给她：“好好葬了她。”',need:s=>s.st.money>=30,lock:'囊中羞涩',r:'碧痕盯着那包银子，很久没接。最后她收下了，什么也没说，只对你福了一福。',s:{money:-30,dark:-1},rel:{bi:3},f:{bi_debt:1},go:'@'},
+  {t:'“宫中私祭，是大罪。”',r:'碧痕笑了一下：“小主说得是。”第二天，你听说她自己去慎刑司领了二十板子。从那以后，她看你的眼神，像在看一个死人。',s:{name:1,dark:1},rel:{bi:-3,hou:1},go:'@'},
+  {t:'装作没看见，转身走开',r:'身后的火光，很久才灭。',s:{wit:1},go:'@'}]},
+ gao1:{ch:'御前',sp:'高怀恩',t:'御前总管太监高怀恩亲自来了一趟长春宫。他四十来岁，笑起来眼睛眯成一条缝：\n\n“皇上让奴才来瞧瞧，长春宫近来可缺什么。”他顿了顿，“皇上日理万机，后宫的事，向来是奴才替皇上多看几眼。”',c:[
+  {t:'塞给他一张银票',need:s=>s.st.money>=50,lock:'囊中羞涩',r:'银票在他袖子里消失得无声无息。“小主放心，”他笑得更深了，“奴才这双眼睛，最会看人。”',s:{money:-50},rel:{gao:3},f:{gao:1},go:'@'},
+  {t:'只奉茶，不提别的',r:'高怀恩喝了茶，夸了你宫里的陈设，客客气气地走了。他没白来，你也没白请。',rel:{gao:1},go:'@'},
+  {t:'“公公以为，皇上心里，在意的是什么？”',need:s=>s.st.wit>=5,lock:'你还看不透这一层',r:'高怀恩放下茶盏，第一次没有笑：“皇上不在乎谁输谁赢。皇上只在乎，谁听话。”\n\n他走后，你一个人坐了很久。',s:{wit:1,sus:-1},rel:{gao:1},f:{emp_cold:1},go:'@'}]},
+ liu1:{ch:'柳答应',sp:'旁白',t:'承乾宫献上一个唱曲的姑娘，姓柳，十六岁，是宁嫔从宫外寻来的。皇帝听了一夜曲子，封了答应，然后就把她忘了。\n\n宫里人都叫她“戏子”。你在御花园碰见她，她一个人坐在石头上，脸上还有个巴掌印。',c:[
+  {t:'坐到她身边，问她疼不疼',r:'柳答应愣了愣，眼泪一下子涌了出来。她说她叫柳莺，家里还有个瞎眼的娘。那天下午，她给你唱了一支家乡的小曲。',s:{heart:1,dark:-1},rel:{liu:3},go:'@'},
+  {t:'教她怎么在这宫里活下去',need:s=>s.st.wit>=4,lock:'你自己尚且看不清这宫里的路',r:'你告诉她：别唱曲了，读书，学规矩，离宁嫔远一点。她听得很认真，像在记一道救命的方子。',s:{wit:1},rel:{liu:2},go:'@'},
+  {t:'记下这枚棋子，日后有用',r:'你没有上前。你只是记住了她，记住了宁嫔为什么要把她送进来。',s:{wit:1,dark:1},f:{liu_pawn:1},go:'@'}]},
+ qiu1:{ch:'秋月',sp:'旁白',t:'内务府给长春宫拨来一个新宫女，叫秋月，十七岁，手脚麻利，话不多，眼睛却什么都看。\n\n青杏私下说：“小主，她是从养心殿那边调过来的。”',c:[
+  {t:'留下她，一视同仁',r:'秋月做事无可挑剔。你只是偶尔觉得，夜里写字的时候，窗外好像有人。',rel:{qiu:1},f:{qiu:1},go:'@'},
+  {t:'留下，暗中试探',need:s=>s.st.wit>=5,lock:'你还看不透这一层',r:'你故意把一封无关紧要的信留在桌上。三天后，皇帝随口提起了信里的一句话。\n\n秋月是高怀恩的人，也就是皇上的眼睛。你没有拆穿她。',s:{wit:1},f:{qiu:1,qiu_know:1},go:'@'},
+  {t:'找个由头退回去',r:'秋月被退回了内务府。当天晚上，高怀恩来传话：皇上问，长春宫为何不要人？',s:{sus:2},rel:{gao:-1},go:'@'}]},
+
+ // ———— 第一部终章：对质（不再直接结局）————
+ fin:{ch:'第一部终章 · 对质',sp:'旁白',t:'承熙六年正月，皇后在御前跪奏：长春宫{名}，以巫蛊诅咒中宫，谋害皇嗣，人证物证俱在。\n\n皇帝坐在上首，脸上看不出喜怒。他不在乎谁是真凶，他只想知道，今天谁会输。\n\n满殿的人都在看你。',c:[
+  {t:'呈上所有证据，当殿扳倒皇后',need:s=>evCount(s)>=4&&s.st.wit>=6,lock:'证据还不够让满殿闭嘴',r:'凤钗、药渣、密信、香囊……一件件摆上御案。\n\n皇帝一件件看完，面无表情：“皇后失德，废居冷宫。”他看了你一眼：“你很会收集东西。”\n\n你忽然明白，他早就想废后了，只缺一个由头。你就是那个由头。',s:{sus:2},f:{queen_down:1},go:'mid'},
+  {t:'让碧痕站出来作证',need:s=>s.f.bihen_turn,lock:'皇后身边没有人肯为你开口',r:'碧痕从皇后身后走出来，跪在殿中央，一桩一桩说了二十年。皇后看着她，像看一个陌生人。\n\n皇帝听完，只说了两个字：“废了。”',s:{sus:1},f:{queen_down:1},go:'mid'},
+  {t:'把所有事都说出来，连同皇帝的旧账',need:s=>evCount(s)>=3&&s.st.name>=4,lock:'你还没有掀桌子的筹码',r:'你说完最后一个字，殿上落针可闻。\n\n“都拖下去。”皇帝说。皇后被废，你也被打入了冷宫。',s:{dark:3,sus:3},f:{queen_down:1,ruin:1,cold:1},fx:s=>{s.rank=Math.max(0,s.rank-3)},go:'mid'},
+  {t:'“臣妾请皇上彻查。”',need:s=>s.st.fav>=6,lock:'你在皇上面前，还说不上这句话',r:'皇帝看了你们两个很久：“朕谁也不信。交慎刑司去查，查不出来，就都别查了。”\n\n事情不了了之。皇后依旧是皇后，你依旧是你。只是从那天起，你们都知道，对方必须死。',f:{queen_up:1},go:'mid'},
+  {t:'“姨母，收手吧。”',need:s=>s.f.zhu&&s.f.confront&&evCount(s)>=3,lock:'县主专属：姨母不会为你收手',r:'你没有看皇帝，只看着她。皇后看了你很久，忽然笑了，笑着笑着，眼泪掉下来。\n\n“你娘小时候，也是这样看我的。”她撤回了所有指控，第二天自请去佛堂清修。',f:{queen_retreat:1},go:'mid'},
+  {t:'认罪',r:'你不想再争了。皇帝挥了挥手，像打发一只猫：“冷宫。”',f:{queen_up:1,cold:1},fx:s=>{s.rank=Math.max(0,s.rank-2)},go:'mid'}]},
+ mid:{ch:'第一部 · 终',sp:'旁白',t:s=>{
+   let a='承熙六年的雪，下了整整一个正月。\n\n';
+   if(s.f.cold)a+='冷宫的窗纸破了一个洞，风从洞里灌进来。你缩在角落里，看着那一小块灰白的天。';
+   else if(s.f.queen_down)a+='景仁宫空了。宫里的人见了你，跪得比从前更低，眼神也比从前更怕。';
+   else if(s.f.queen_retreat)a+='姨母去了佛堂。凤印暂时无人执掌，六宫都在看着下一个是谁。';
+   else a+='皇后依旧端坐在景仁宫。每日请安，她仍旧笑着叫你“妹妹”。';
+   return a+'\n\n三年了。你看着铜镜里的人，有些认不出来。\n\n往后的路，你想怎么走？'},c:[
+  {t:'护住我想护的人，守住这颗心',need:s=>s.st.heart>=3,lock:'你的心，已经冷了',r:'你把铜镜扣在桌上。不管这宫墙多高，你总要做那个还会疼的人。\n\n—— 第二部 · 海棠 ——',fx:s=>{s.f.route='love'},go:'@'},
+  {t:'把这宫墙，踩在脚下',need:s=>darkScore(s)>=3,lock:'你还狠不下这个心',r:'镜子里的人对你笑了一下。你认出来了，那是你自己，是你一直不敢承认的那个自己。\n\n—— 第二部 · 凤翎 ——',fx:s=>{s.f.route='dark'},go:'@'},
+  {t:'随心而行',r:'你没有选。可这三年里的每一个选择，早就替你选好了。',fx:s=>{s.f.route=darkScore(s)>=s.st.heart+Math.floor(s.st.fav/3)?'dark':'love'},go:'@'}]}
+});
+Object.assign(window.SCHEDULE, {'4-2':'hui1','4-6':'bi1','5-1':'gao1','5-5':'liu1','5-11':'qiu1'});
+ST.mid.c[2].r = s => s.f.route === 'dark' ? '你没有选。可这三年里的每一个选择，早就替你选好了。\n\n—— 第二部 · 凤翎 ——' : '你没有选。可这三年里的每一个选择，早就替你选好了。\n\n—— 第二部 · 海棠 ——';
+
+// ———— 新角色的随机事件 ————
+Object.assign(EVS, {
+ e_bi2:{once:1,w:s=>s.f.bi_debt&&s.rel.bi>=3?4:0,when:s=>s.y>=5,node:{ch:'夹道',sp:'碧痕',t:'碧痕在夹道里拦住了你，四下看了看，压低声音：\n\n“娘娘这些年做的事，奴婢都经过手。奴婢不想有一天，也被人烧在墙角。”\n\n“小主若有用得着奴婢的一天，奴婢愿意开口。”',c:[
+  {t:'“我记下了。”',r:'碧痕福了福身，转身走了。她走得很快，像怕被谁看见。',rel:{bi:2},f:{bihen_turn:1},go:'@'},
+  {t:'“你今天的话，我没听过。”',r:'碧痕看了你一眼，眼里的光慢慢灭了。',s:{wit:1},go:'@'}]}},
+ e_gao2:{w:s=>s.rel.gao>=2?1.5:0,node:{ch:'御前',sp:'高怀恩',t:['高怀恩路过长春宫，“顺道”进来喝了杯茶。他说皇上最近为北边的军饷发愁，脾气不好。','高怀恩笑眯眯地说：“皇上昨儿翻了承乾宫的牌子，又撂下了。小主猜，是为什么？”'],c:[
+  {t:'塞给他二十两，请他多说几句',need:s=>s.st.money>=20,lock:'囊中羞涩',r:'高怀恩收了银子，说了几句皇上近来的心思。句句有用，句句也都不够用。',s:{money:-20},cnt:{info:1},rel:{gao:1},go:'@'},
+  {t:'陪他闲话几句',r:'高怀恩喝完茶走了。你琢磨了半天，也没琢磨出他到底想说什么。',go:'@'}]}},
+ e_hui2:{w:s=>s.rel.hui>=2?1.5:0,node:{ch:'惠嫔',sp:'方惠嫔',t:['惠嫔带着大皇子来串门。大皇子八岁，规规矩矩地给你行礼，叫你“顾娘娘”。','惠嫔给你送来一双亲手做的鞋：“请安的路长，妹妹别磨了脚。”'],c:[
+  {t:'留他们用了晚膳',r:'大皇子吃得很香。惠嫔一直在给他夹菜，自己几乎没动筷子。',s:{heart:1},rel:{hui:1},go:'@'},
+  {t:'旁敲侧击，问起景仁宫',need:s=>s.st.wit>=5,lock:'你还看不透这一层',r:'惠嫔笑着把话岔开了。可她给大皇子擦嘴的手，顿了一下。',s:{wit:1},f:{hui_know:1},go:'@'}]}},
+ e_liu2:{w:s=>s.rel.liu>=2&&!s.f.liu_dead?1.5:0,node:{ch:'柳莺',sp:'柳答应',t:['柳答应偷偷来长春宫，给你唱了一支新学的曲子。唱到一半，她自己先笑了：“姐姐别告诉别人，宁嫔不许我唱。”','柳答应拿着一本《女诫》来问你字。她学得很慢，一个字要描十几遍。'],c:[
+  {t:'陪她坐一会儿',r:'她走的时候，在门口回头冲你笑了一下。那是你在宫里见过的，最干净的笑。',s:{heart:1},rel:{liu:1},go:'@'}]}},
+ e_qiu2:{w:s=>s.f.qiu?1.2:0,node:{ch:'秋月',sp:'秋月',t:['秋月给你梳头，梳着梳着，忽然轻声说：“小主的头发真好。奴婢的娘，从前也有这样一头好头发。”','夜里你醒来，看见秋月坐在外间的小凳上，就着月光缝一只小小的布老虎。'],c:[
+  {t:'问她家里的事',r:'她说得很少，只说娘死得早，爹把她卖进了宫。说完她低头继续干活，好像说的是别人的事。',rel:{qiu:1},go:'@'},
+  {t:'什么也不问',r:'你翻了个身，假装没醒。',s:{wit:1},go:'@'}]}}
+});
+
+// ———— 结局重组：共通线死亡 / 凤翎线 / 海棠线 ————
+const old = window.ENDINGS;
+window.ENDINGS = {
+ fail:{...old.fail,cat:'common'}, sick:{...old.sick,cat:'common'}, death:{...old.death,cat:'common'}
+};
+window.ENDING_CATS = {common:'共通线 · 早逝',dark:'凤翎线 · 黑化女帝',love:'海棠线 · 宠冠六宫'};
+
+// ———— 动态尾声 ————
+window.EPILOGUE = (s, e) => {
+ const L = [];
+ if (s.f.wei_dead) L.push(s.f.gave ? '东配殿再也没有人住过。那盒粽子的事，你到死都没有对任何人说起。' : '东配殿再也没有人住过。每年海棠开的时候，你都会想起那个在桌上写“岁岁平安”的人。');
+ else if (s.f.wei_alive && !['haitang'].includes(e)) L.push(s.rel.wei >= 6 ? '采薇一直留在长春宫的东配殿。她不能再有孩子了，可她给院里那棵海棠浇了很多年的水。' : '采薇后来很少说话。你们在宫里遇见，彼此点一点头，就走过去了。');
+ if (s.f.xing_dead) L.push('青杏的帕子，你一直收在妆奁最底下。那枝歪歪扭扭的梅花，线都褪色了。');
+ else if (s.f.xing_gone) L.push('后来你在浣衣局见过青杏一次。她低着头搓衣裳，没有认出你，或者装作没有认出。');
+ else if (s.f.xing_free) L.push('青杏出宫后嫁了个货郎，生了两个女儿。她托人捎信来，说大女儿叫“念恩”。');
+ else if (s.f.xing_sac) L.push('青杏被拖走那天，没有喊一声。你后来再也没让人给你熨过衣裳。');
+ else if (s.rel.xing >= 5) L.push('青杏一直跟在你身边。她老了，眼睛不好了，可你的衣裳，还是她熨得最平。');
+ if (s.f.liu_dead) L.push('柳莺死的时候才十七岁。宫里没有人记得她唱过的曲子，只有你记得。');
+ if (s.f.child_taken) L.push('念儿长大了，叫别人“母妃”。他见了你，规规矩矩地行礼，叫你“顾娘娘”。');
+ else if (s.f.child && !['free2'].includes(e)) L.push(s.f.son ? '念儿长成了一个沉默的少年，读书很用功。他不知道他的娘为他做过什么，你也不打算告诉他。' : '念儿长成了一个爱笑的姑娘。你教她读书，教她吹笛，从不教她宫里的规矩。');
+ if (s.rel.xiao >= 5) L.push('萧氏流放的哥哥后来遇赦回了京。她托人给你送来一件披风，正是当年你给她的那件。');
+ if (s.f.ning_dead) L.push('承乾宫换了新的主人。宁婉的名字，从玉牒上被抹去了。');
+ if (s.f.lu_dead) L.push('太医院再没有人提起陆衡。你偶尔头疼，也不再叫太医。');
+ else if (s.rel.lu >= 5 && !['free','free2','haitang'].includes(e)) L.push('陆衡后来辞官回了乡，开了一间小医馆。听说他不收穷人的诊金。');
+ if (s.f.qiu_dead) L.push('秋月没有留下什么东西，只有一只没缝完的布老虎。');
+ if (s.f.killed_queen) L.push(s.f.zhu ? '你每年都会去冷宫外站一会儿。那杯酒是你亲手端给姨母的，你记得她最后看你的眼神。' : '冷宫的那口井被封了。你从不从那边走。');
+ if (s.cnt.sleep >= 10 && !['chong'].includes(e)) L.push('皇帝在你宫里留宿过很多夜。他从没问过你的名字是哪两个字。');
+ return L.slice(0, 5);
+};
+})();
+
+</script>
+<script>
+// 宫灯一盏 · 第二部 · 凤翎线（黑化女帝线）
+(() => {
+const ST = window.STORY;
+window.SCHED2 = window.SCHED2 || {};
+window.SCHED2.dark = {'6-2':'d1','6-4':'d2','6-6':'d3','6-8':'d4','6-10':'d5','6-12':'d6','7-2':'d7','7-4':'d8','7-6':'d9','7-8':'d10','7-10':'d11','7-12':'d12','8-1':'dfin'};
+
+Object.assign(ST, {
+ d1:{ch:'凤翎 · 起',sp:'旁白',route:s=>s.f.cold?'d1c':'d1a'},
+ d1c:{ch:'凤翎 · 冷宫',sp:'旁白',t:'冷宫的墙皮一碰就往下掉。送饭的小太监把碗往地上一搁就走，饭是馊的。\n\n第七天夜里，有人从门缝里塞进来一张纸条。你凑到月光下看——',c:[
+  {t:'是高怀恩的字：“皇上要用人了。”',need:s=>s.rel.gao>=2,lock:'御前没有人记得你',r:'半个月后，一道旨意把你从冷宫里放了出来，说是“念其旧劳”。高怀恩在门口等你，笑得眼睛眯成一条缝：“裴家的姑娘要进宫了。皇上需要一个人，去咬她。”',s:{power:1},fx:s=>{s.f.cold=0;s.rank=Math.max(s.rank,2)},go:'@'},
+  {t:'是碧痕的字：“奴婢替您送信。”',need:s=>s.rel.bi>=3,lock:'宫里没有人肯冒这个险',r:'碧痕替你把信送到了母家，又送到了几位欠过你人情的娘娘手里。两个月后，冷宫的门开了。',s:{power:1},rel:{bi:1},fx:s=>{s.f.cold=0;s.rank=Math.max(s.rank,1)},go:'@'},
+  {t:'在冷宫的墙上题一首诗',need:s=>s.st.art>=5,lock:'你的才情撑不起这首诗',r:'不知是谁把诗抄了出去，传到了养心殿。皇帝看完，什么也没说。第二天，冷宫的门开了。\n\n你知道，他不是心软。他只是觉得，你还有用。',s:{fav:1},fx:s=>{s.f.cold=0;s.rank=Math.max(s.rank,1)},go:'@'},
+  {t:'把纸条吞下去，等',r:'你等了两个月，瘦得只剩一把骨头。内务府终于来人：皇上开恩。\n\n你走出冷宫的时候，没有回头。',s:{hp:-2,dark:1},fx:s=>{s.f.cold=0;s.rank=Math.max(s.rank,1)},go:'@'}]},
+ d1a:{ch:'凤翎 · 起',sp:'旁白',t:s=>(s.f.queen_down?'皇后被废，凤印暂交惠嫔方氏代管。谁都没想到会是她——那个从不争的菩萨。':s.f.queen_retreat?'姨母去了佛堂，凤印暂交惠嫔方氏代管。':'皇后依旧端坐景仁宫，凤印在她手里攥得死紧。')+'\n\n你坐在长春宫里，把这些年的人和事在心里过了一遍。从今天起，你不等别人出手了。\n\n第一步，你要……',c:[
+  {t:'买下御前总管高怀恩',need:s=>s.st.money>=40,lock:'囊中羞涩',r:'高怀恩收下银票，又收下一句话：“往后养心殿的风吹草动，本宫要第一个知道。”他躬身：“奴才明白。”',s:{money:-40,power:1},rel:{gao:2},go:'@'},
+  {t:'把秋月变成自己的人',need:s=>s.f.qiu,lock:'你身边没有那双眼睛',r:'你把秋月叫到跟前，只说了一句：“你娘的坟，本宫让人去修了。”秋月跪下来，哭得浑身发抖。从此，她往养心殿递的每一句话，都是你教的。',s:{power:1},rel:{qiu:3},f:{qiu_double:1},go:'@'},
+  {t:'拉拢代掌凤印的惠嫔',r:'你带着厚礼去看惠嫔，陪大皇子读了一下午书。惠嫔送你出门时说：“妹妹是聪明人。”',s:{power:1},rel:{hui:2},go:'@'}]},
+ d2:{ch:'凤翎 · 裴氏',sp:'裴明姝',t:'镇北侯之女裴明姝入宫，一入宫就封了贵妃。她骑马射箭，不施脂粉，见了皇帝也不低头。宫里都说，这是皇上拿来压后宫的一把刀。\n\n她来长春宫，没带宫女，在你对面坐下，开门见山：\n\n“我听说过你。你和她们不一样——你是真的想要。”',c:[
+  {t:'迎上她的目光：“娘娘也是。”',r:'裴明姝看了你很久，忽然笑了。那是你在宫里见过的，最不像宫里人的笑。',s:{dark:1},rel:{pei:3},go:'@'},
+  {t:'低头示弱：“臣妾不懂娘娘的意思。”',r:'裴明姝眼里闪过一丝失望：“那是我看错了。”她起身走了，脚步很快。',s:{wit:1},rel:{pei:-1},go:'@'},
+  {t:'暗中设局，让她在请安时出丑',need:s=>s.st.power>=2,lock:'你手里的人还不够',r:'裴明姝在景仁宫的台阶前被裙角绊了一跤，满殿哄笑。她站起来，掸了掸裙子，直直地看向你。\n\n她知道是你。',s:{name:1,dark:1},rel:{pei:-3},go:'@'}]},
+ d3:{ch:'凤翎 · 柳莺',sp:'旁白',t:s=>(s.rel.liu>=2?'柳答应来找你，脸色白得吓人：“姐姐，我……有了。”':'你听说，柳答应有了身孕。')+'\n\n宫里一个无宠无势的答应有了孩子，等于在额头上写了一个“死”字。宁嫔不会让她生，景仁宫也不会。',c:[
+  {t:'护住她',need:s=>s.st.power>=2||s.rel.lu>=3,lock:'你手里的人还不够',r:'你把柳莺挪进长春宫偏殿，饮食起居全由你的人经手。宁嫔来“探望”了两次，都被挡在了门外。',s:{power:-1},rel:{liu:3,ning:-1},f:{liu_safe:1},go:'@'},
+  {t:'用她的孩子，做一个局',r:'你什么也没做，只是让人把柳莺有孕的消息，同时送到了承乾宫和景仁宫。\n\n一个月后，柳莺小产，血崩而亡。你手里多了一份承乾宫宫女的口供。',s:{dark:3,power:2},rel:{ning:-2},f:{liu_dead:1,liu_used:1},go:'@'},
+  {t:'不插手',r:'你没有动。一个月后，柳莺失足落水。捞上来的时候，手里还攥着一本描了一半的《女诫》。',s:{dark:1},f:{liu_dead:1},go:'@'}]},
+ d4:{ch:'凤翎 · 储位',sp:'旁白',t:'前朝开始议立储了。大皇子八岁，由惠嫔抚养，生母早亡，干干净净。\n\n皇帝一个字也没表态。他看着朝臣们站队，就像看着后宫的女人们争宠。\n\n谁手里有皇子，谁就有将来。',c:[
+  {t:'把大皇子抱到自己宫里',need:s=>s.st.power>=3&&darkScore(s)>=6,lock:'你还没有那么狠，也没有那么硬',r:'你让高怀恩递了一句话：惠嫔出身卑微，不宜抚育皇长子。三天后，大皇子被送进了长春宫。\n\n惠嫔来要人，跪在长春宫门口，从天亮跪到天黑。你没有开门。',s:{dark:2},rel:{hui:-6},f:{adopt_prince:1},go:'@'},
+  {t:'与惠嫔结盟，共扶大皇子',r:'你和惠嫔在佛堂里说了一夜的话。天亮时，她握着你的手：“只要孩子好，我什么都不要。”你不知道她说的是真是假。',rel:{hui:3},f:{hui_ally:1},go:'@'},
+  {t:'为自己的孩子争',need:s=>s.f.son&&!s.f.child_taken,lock:'你膝下没有能争的皇子',r:'你开始请名儒给念儿开蒙，带他去给皇帝请安。皇帝摸了摸念儿的头，没有说话。你却看见，他看你的眼神，冷了几分。',s:{sus:2},f:{son_heir:1},go:'@'}]},
+ d5:{ch:'凤翎 · 旧人',sp:'旁白',route:s=>s.f.queen_down?'d5a':'d5b'},
+ d5a:{ch:'凤翎 · 旧人',sp:s=>s.f.zhu?'姨母':'废后',t:s=>'冷宫来报：废后病重，要见你。\n\n她穿着一件旧衣，头发白了一半，坐在那张破了的榻上，却还是端端正正的。\n\n'+(s.f.zhu?'“阿'+s.given+'，”她叫你的小名，“你终于变成我了。”':'“你来了。”她看着你，“我第一次见你，就知道你会变成我。”'),c:[
+  {t:'赐她一杯酒',r:'她接过酒，看了你很久：“这宫里，总得有人坐在那个位子上。”\n\n她一饮而尽，把杯子放回托盘里，摆得端端正正。',s:{dark:3,power:1},f:{killed_queen:1},go:'@'},
+  {t:'听她说完',r:'她说了很多。最后她说：“先皇后的药，是我端的。可方子，是他开的。”\n\n“他”是谁，她没有说。她也不用说。',s:{wit:2},f:{emp_secret:1},go:'@'},
+  {t:'留她一命，转身离开',r:'你走到门口，听见她在身后说：“你会后悔的。”你没有回头。',s:{heart:1,dark:-1},go:'@'}]},
+ d5b:{ch:'凤翎 · 反扑',sp:'皇后',t:s=>(s.f.queen_retreat?'姨母从佛堂出来了。她说佛祖托梦，后宫不宁。':'皇后出手了。')+'\n\n景仁宫的碧痕跪在御前，指证你与太医陆衡私通，说亲眼见过陆衡深夜出入长春宫。',c:[
+  {t:'看向碧痕，等她改口',need:s=>s.f.bihen_turn||s.rel.bi>=4,lock:'碧痕不欠你什么',r:'碧痕抬起头，看了你一眼，然后转向皇帝：“奴婢方才说的，都是皇后娘娘教的。奴婢还有别的要说。”\n\n她说了整整一个时辰。皇后瘫在了椅子上。',s:{power:1},f:{queen_down:1,queen_up:0},go:'@'},
+  {t:'舍弃陆衡，自保',r:'你当众说陆衡医术不精，早有僭越之心。陆衡被逐出太医院，发回原籍。临走时，他托人带给你一句话：“娘娘保重。”',s:{dark:2},rel:{lu:-6},f:{lu_gone:1},go:'@'},
+  {t:'硬扛到底',r:'没有证据，也没有人信你。事情最后不了了之，可皇帝来长春宫的次数，少了一半。',s:{sus:3,fav:-2},go:'@'}]},
+ d6:{ch:'凤翎 · 盟',sp:'裴明姝',t:s=>(s.f.queen_down?'腊月，皇帝立裴明姝为继后。册封那天，她穿着凤袍从你面前走过，目不斜视。\n\n当夜，':'腊月，')+'裴明姝独自来了长春宫，手里提着一壶酒。\n\n“这宫里的男人，一个比一个靠不住。皇上不信任何人，你我也不必信他。”她给你斟了一杯，“我们要的东西，是一样的。”',c:[
+  {t:'接过酒杯：“好。”',r:'你们碰了杯。她的手很稳，指腹上有一层薄薄的茧，是拉弓磨出来的。\n\n那天夜里，你们说到了天亮。',s:{power:1},rel:{pei:3},f:{pei_ally:1},go:'@'},
+  {t:'接过酒杯，但留一手',need:s=>s.st.wit>=7,lock:'你还看不透她',r:'你喝了酒，说了许多，又什么都没说。裴明姝笑了：“你防着我。很好，我也防着你。”',rel:{pei:1},f:{pei_ally:1,pei_guard:1},go:'@'},
+  {t:'推开酒杯',r:'裴明姝把那杯酒自己喝了，起身：“可惜了。”她走到门口，又停下来，“你会一个人走到最后的。我不知道，那是好事还是坏事。”',rel:{pei:-2},go:'@'}]},
+ d7:{ch:'凤翎 · 弃子',sp:'旁白',route:s=>(!s.f.xing_dead&&!s.f.xing_gone&&!s.f.xing_free)?'d7a':'d7b'},
+ d7a:{ch:'凤翎 · 弃子',sp:'高怀恩',t:'高怀恩在宫门口截住了青杏，从她怀里搜出一封信。信是你写给母家的，信里提到了北疆的兵权。\n\n后宫干政，是死罪。\n\n高怀恩把信呈到了养心殿。皇帝只问了一句：“谁写的？”',c:[
+  {t:'弃车保帅：信是青杏自己写的',r:'青杏被拖走前，回头看了长春宫最后一眼。她没有喊。\n\n第二天，慎刑司送来一张草席。',s:{dark:3},f:{xing_sac:1,xing_dead:1},go:'@'},
+  {t:'让秋月顶罪',need:s=>s.f.qiu,lock:'你身边没有别的人可以推出去',r:'秋月跪在养心殿，认下了所有的罪。她是皇上的眼睛，皇上最恨的，就是眼睛背主。\n\n她被杖毙的那天，你在宫里描了一下午的字。',s:{dark:2},f:{qiu_dead:1},go:'@'},
+  {t:'自己认下',r:'你跪在养心殿：“信是臣妾写的，与旁人无关。”\n\n皇帝看了你很久：“禁足三月。”他没有罚你更重，可你知道，这件事他会记一辈子。',s:{sus:3,power:-1},f:{grounded:3},go:'@'}]},
+ d7b:{ch:'凤翎 · 弃子',sp:'旁白',t:'高怀恩截住了一封你写给母家的信，信里提到了北疆的兵权。\n\n后宫干政，是死罪。皇帝只问了一句：“谁写的？”',c:[
+  {t:'推给秋月',need:s=>s.f.qiu,lock:'你身边没有别的人可以推出去',r:'秋月被杖毙了。她临死前对行刑的太监说：“告诉娘娘，布老虎我缝好了，在枕头底下。”',s:{dark:3},f:{qiu_dead:1},go:'@'},
+  {t:'让高怀恩把信“弄丢”',need:s=>s.rel.gao>=4,lock:'高怀恩不会为你冒这个险',r:'那封信在呈上去的路上不见了。高怀恩跪着请罪，挨了二十板子。他爬起来对你笑：“娘娘，这份情，奴才记下了。”',s:{money:-30},rel:{gao:2},go:'@'},
+  {t:'自己认下',r:'皇帝罚你禁足三月。他没有罚得更重，可你知道，他会记一辈子。',s:{sus:3,power:-1},f:{grounded:3},go:'@'}]},
+ d8:{ch:'凤翎 · 参汤',sp:'高怀恩',t:'你的势力一天比一天大，皇帝看你的眼神，一天比一天冷。\n\n这天傍晚，高怀恩亲自端来一碗参汤：“皇上说，娘娘近来操劳，赏您补补身子。”\n\n汤是温的，热气袅袅地往上冒。',c:[
+  {t:'一饮而尽',r:'你喝完了，把碗递还给高怀恩。他接过碗，什么也没说。\n\n一个月后，你开始在夜里咳嗽。',s:{sus:-2},f:{poison:1,emp_tried:1},go:'@'},
+  {t:'看着高怀恩，等他开口',need:s=>s.rel.gao>=4,lock:'高怀恩不会为你冒这个险',r:'高怀恩的手抖了一下，压低声音：“娘娘明白就好。”他转身出去，换了一碗回来。',rel:{gao:1},f:{emp_tried:1},go:'@'},
+  {t:'当着他的面，倒进花盆里',r:'高怀恩面不改色地看着那盆兰花：“奴才会如实回禀。”',s:{sus:4,dark:1},f:{emp_tried:1},go:'@'}]},
+ d9:{ch:'凤翎 · 宁氏',sp:'宁嫔',route:s=>s.f.ning_ally?'d9a':'d9b'},
+ d9a:{ch:'凤翎 · 宁氏',sp:'宁嫔',t:'兵部尚书宁大人被参贪墨军饷，下了诏狱。皇帝要拿宁家开刀，杀鸡给前朝看。\n\n宁婉跪在长春宫门口，妆也没化：“你答应过我的。我们联手。”',c:[
+  {t:'倾尽全力保宁家',need:s=>s.st.power>=4,lock:'你的势力还护不住一个尚书',r:'你动用了所有能动用的人。宁大人保住了一条命，革职流放。宁婉活了下来，你的势力折了一半。\n\n她抱着你，哭得说不出话。',s:{power:-2,sus:2},rel:{ning:3},go:'@'},
+  {t:'舍弃她',r:'你没有开门。宁家抄家那天，宁婉在承乾宫悬梁自尽。她留下一张纸，上面只有一个字：“你”。',s:{dark:3,power:1},f:{ning_dead:1},go:'@'}]},
+ d9b:{ch:'凤翎 · 宁氏',sp:'旁白',t:'兵部尚书宁大人被参贪墨军饷，下了诏狱。宁嫔在承乾宫里砸了一整套茶具，然后安静了下来。\n\n你手里，有她这些年的不少把柄。',c:[
+  {t:'落井下石',r:'你让人把宁嫔的把柄一件件递了上去。宁家满门抄斩，宁嫔赐死。兵部空出来的位子，换上了你母家举荐的人。',s:{dark:2,power:2},f:{ning_dead:1},go:'@'},
+  {t:'放她一马',r:'宁嫔被降为答应，迁居北三所。她搬走那天，在长春宫门口站了一会儿，什么也没说。',s:{heart:1,dark:-1},go:'@'}]},
+ d10:{ch:'凤翎 · 药',sp:'陆太医',route:s=>s.f.lu_gone?'d10b':'d10a'},
+ d10a:{ch:'凤翎 · 药',sp:'陆太医',t:'你把陆衡叫到了内室，屏退所有人。你没有说要什么，可他听懂了。\n\n他跪在地上，很久没有抬头：“娘娘，臣的师父，就是因为配了一副药，投了井。”\n\n“您……真的要走到这一步吗？”',c:[
+  {t:'“本宫要。”',r:'陆衡闭上眼睛，叩了一个头。三天后，他交给你一个小小的瓷瓶，然后递上了辞官的折子。',s:{dark:3},rel:{lu:-3},f:{emp_poison:1,lu_gone:1},go:'@'},
+  {t:'让他走',r:'你扶他起来：“出宫去吧，去开个医馆。往后别再进这道门了。”\n\n陆衡看着你，眼眶红了。他走的那天，你没有去送。',s:{heart:1,dark:-1},rel:{lu:3},f:{lu_gone:1},go:'@'},
+  {t:'他知道得太多了',need:s=>darkScore(s)>=10,lock:'你还下不了这个手',r:'陆衡在回乡的路上，马车翻进了河里。\n\n你在佛堂里跪了一夜。佛像垂着眼睛，什么也没说。',s:{dark:4},f:{lu_dead:1,lu_gone:1},go:'@'}]},
+ d10b:{ch:'凤翎 · 药',sp:'高怀恩',t:'陆衡已经不在宫里了。你需要一个能接近御药房的人。\n\n高怀恩站在你面前，眼睛眯着，像在掂量什么。',c:[
+  {t:'许他一个将来',need:s=>s.rel.gao>=5,lock:'高怀恩还不敢把命押在你身上',r:'“娘娘若成了事，奴才要做大内总管，一辈子。”你点头。三天后，他交给你一个小小的瓷瓶。',s:{dark:2},f:{emp_poison:1},go:'@'},
+  {t:'算了',r:'你让高怀恩退下了。这一步，你终究没有迈出去。',s:{heart:1},go:'@'}]},
+ d11:{ch:'凤翎 · 病',sp:'旁白',t:s=>(s.f.emp_poison?'十月，皇帝在早朝上晕倒了。太医们跪了一地，谁也说不出是什么病。':'十月，皇帝染了风寒，一病不起。')+'\n\n前朝乱了，后宫也乱了。惠嫔抱着大皇子日夜守在养心殿外，裴明姝的父亲连夜从北疆调兵回京。\n\n皇帝在昏沉中醒来一次，看着床边的你：“你们都在等朕死。”',c:[
+  {t:'封锁养心殿，任何人不得进出',need:s=>s.st.power>=5&&s.rel.gao>=3,lock:'你还没有封住养心殿的人手',r:'高怀恩带着御前侍卫守住了养心殿的每一扇门。从今夜起，皇帝说的每一句话，都要经过你的耳朵。',s:{dark:2},f:{lock:1},go:'@'},
+  {t:'请裴明姝调兵入宫',need:s=>s.f.pei_ally,lock:'你和裴家没有盟约',r:'裴明姝只问了一句：“想好了？”你点头。当夜，镇北军的旗子插上了午门。',rel:{pei:2},f:{pei_army:1},go:'@'},
+  {t:'守在他床边',r:'你守了他三天三夜。第三天，他清醒了一会儿，说：“你比她们都能忍。”这是他对你说过的，最像真心话的一句话。',s:{fav:2,heart:1},f:{vigil:1},go:'@'}]},
+ d12:{ch:'凤翎 · 夜',sp:'旁白',t:'腊月二十八，养心殿的灯亮了一夜。\n\n这一夜过后，这座宫城会换一个主人，或者不会。所有人都在等，等你推开那扇门之后，说的第一句话。',c:[
+  {t:'扶幼主登基',need:s=>(s.f.son_heir||s.f.adopt_prince)&&s.st.power>=5,lock:'你手里没有能扶上去的皇子',r:'你牵着那个孩子的手，一步一步走上了太和殿的台阶。他的手很小，在发抖。你握得更紧了一些。',f:{end_regent:1},go:'@'},
+  {t:'自己坐上去',need:s=>s.st.power>=7&&darkScore(s)>=12&&(s.f.lock||s.f.pei_army),lock:'你的势力和心肠，都还差一步',r:'你推开了养心殿的门。龙椅就在那里，比你想象中的小。',f:{end_throne:1},go:'@'},
+  {t:'与裴明姝共掌天下',need:s=>s.f.pei_ally&&s.rel.pei>=8,lock:'她还没有那么信你，你也没有',r:'裴明姝站在你身边。你们谁也没有说话，只是一起看着养心殿的门，慢慢打开。',f:{end_dual:1},go:'@'},
+  {t:'什么也不做，等天亮',r:'你坐在长春宫里，听着更鼓一声声敲过去。天亮了。',f:{end_wait:1},go:'@'}]},
+ dfin:{ch:'凤翎 · 终',sp:'旁白',t:'承熙八年正月初一，雪停了。',c:[{t:'推开门',go:s=>{
+   if(s.f.ruin&&s.st.power<6)return 'E:ruin';
+   if(s.st.sus>=9&&!s.f.lock&&!s.f.pei_army&&!s.f.end_throne)return 'E:bird';
+   if(s.f.end_throne)return 'E:nvdi';
+   if(s.f.end_dual)return 'E:shuangfeng';
+   if(s.f.end_regent)return 'E:chuilian';
+   if(s.f.zhu&&s.f.queen_retreat&&!s.f.killed_queen)return 'E:aunt';
+   if((s.f.queen_down||s.st.power>=5)&&s.st.fav>=5)return s.f.child&&!s.f.child_taken?'E:mother':'E:ruler';
+   return 'E:qiufeng';}}]}
+});
+
+const old = window.ENDINGS_OLD || {};
+Object.assign(window.ENDINGS, {
+ nvdi:{cat:'dark',t:'承熙女帝',seal:'帝',hint:'势力、狠心，与一夜之间的决断',d:'登基那天，满朝文武跪了一地，没有一个人敢抬头。\n\n你坐在那把龙椅上，想起十六岁那年，你排在第七个进殿，御座上的人问你读过什么书。\n\n如今你读过所有的书了。你知道，史官会怎么写你。你不在乎。'},
+ chuilian:{cat:'dark',t:'垂帘听政',seal:'帘',hint:'扶一个孩子坐上去，你坐在帘子后面',d:'新帝年幼，太后垂帘。\n\n每天早朝，你坐在珠帘后面，听着满朝文武争吵。那个孩子坐在龙椅上，脚还够不着地。\n\n他叫你“母后”。你答应着，心里想：这是你替他争来的天下，也是你给他铸的笼子。'},
+ shuangfeng:{cat:'dark',t:'双凤',seal:'双',hint:'与裴明姝的盟约，不只是盟约',d:'两宫太后，一东一西。\n\n朝臣们说，本朝开国以来，从没有两位太后这样和睦。他们不知道，每天夜里，西宫的灯熄了以后，东宫的门会再开一次。\n\n裴明姝说，这宫里的男人一个比一个靠不住。她说得对。你们谁也没有再需要过他们。'},
+ ruler:{cat:'dark',t:'凤临六宫',seal:'凤',hint:'凤印，最终落在了你手里',d:'册后的诏书念完时，满殿的人一齐跪了下去。\n\n从答应走到这里，你记得每一级台阶的冷。凤冠很重，你戴得很稳。\n\n皇帝在你身边坐着。他不爱你，你也不爱他。你们是这宫里，最般配的一对。'},
+ mother:{cat:'dark',t:'母仪天下',seal:'母',hint:'凤印在手，膝下有子',d:'你被册为皇后那天，念儿穿着小小的礼服站在你身边，学着大人的样子磕头。\n\n他不知道这身凤袍是用什么换来的。你会尽力让他永远不知道。'},
+ aunt:{cat:'dark',t:'血浓于水',seal:'亲',hint:'县主专属：她终究是你的姨母',d:'宫变那夜，佛堂里的姨母派人送来了一样东西：景仁宫二十年的账本。\n\n靠着这本账，你赢了。你去佛堂谢她，她背对着你念经，没有回头。\n\n临走时她说：“阿{字}，别变成我。”\n\n你没有回答。你们都知道，太晚了。'},
+ ruin:{cat:'dark',t:'玉石俱焚',seal:'焚',hint:'冷宫那一夜说出口的话，终究追了上来',d:'你从冷宫里爬了出来，却没能爬得更高。\n\n正月初一，当年殿上的那些话，被人一字一句誊抄了，递到了御案上。皇帝没有再问你一句。\n\n白绫送来的时候，你很平静。这座宫墙因你裂开的那道缝，一直没有补上。'},
+ bird:{cat:'dark',t:'飞鸟尽',seal:'尽',hint:'他病好了。他一直都记得',d:'皇帝的病好了。\n\n正月初一，他在养心殿召见你，赐座，赐茶，说了很多旧事。最后他说：“你很能干。可朕的后宫，不需要这么能干的人。”\n\n那盏茶，你没有喝完。'},
+ qiufeng:{cat:'dark',t:'囚凤',seal:'囚',hint:'你赢了很多回，却没有赢到最后',d:'你仍是贵妃，仍住在长春宫。可宫门外换了侍卫，往来的信都要拆开查验。\n\n你算计了那么多人，最后被这座宫城，算计成了一只关在金笼子里的鸟。\n\n你常常坐在窗边，看宫墙上的天。四四方方的，和十六岁那年，一模一样。'}
+});
+})();
+
+</script>
+<script>
+// 宫灯一盏 · 第二部 · 海棠线（宠冠六宫线）
+(() => {
+const ST = window.STORY;
+window.SCHED2 = window.SCHED2 || {};
+window.SCHED2.love = {'6-2':'l1','6-4':'l2','6-5':'l3','6-7':'l4','6-9':'l5','6-11':'l6','7-1':'l7','7-3':'l8','7-5':'l9','7-7':'l10','7-9':'l11','7-11':'l12','8-1':'lfin'};
+const weiOk = s => s.f.wei_alive && !s.f.wei_away;
+
+Object.assign(ST, {
+ l1:{ch:'海棠 · 起',sp:'旁白',route:s=>s.f.cold?'l1c':'l1a'},
+ l1c:{ch:'海棠 · 冷宫',sp:'旁白',t:'冷宫的墙皮一碰就往下掉。送饭的小太监把碗往地上一搁就走，饭是馊的。\n\n第三天夜里，墙根下的狗洞里，有人塞进来一个包袱。',c:[
+  {t:'是采薇',need:weiOk,lock:'',r:'包袱里是两个还热着的馒头，一件夹袄，还有一包桂花糖。纸条上是采薇的字：“妹妹，我在。”\n\n你攥着那包糖，哭了出来。',rel:{wei:3},go:'l1c2'},
+  {t:'是青杏',need:s=>!s.f.xing_dead&&!s.f.xing_gone&&!s.f.xing_free,lock:'',r:'包袱里是你的旧衣裳，熨得平平整整。青杏在洞外小声说：“小主，奴婢每天都来。”',rel:{xing:2},go:'l1c2'},
+  {t:'不知道是谁',r:'包袱里只有一床旧棉被。你裹着它，熬过了冷宫最冷的那几夜。\n\n后来你才知道，是柳答应。她拿自己的月例，买通了看门的太监。',rel:{liu:3},go:'l1c2'}]},
+ l1c2:{ch:'海棠 · 冷宫',sp:'旁白',t:'三个月后，冷宫的门开了。\n\n来传旨的是高怀恩：“裴家的姑娘要进宫了。皇上说，后宫得有个懂事的人，替他看着。”\n\n你明白了。他放你出来，不是因为想起了你，而是因为你有用。',c:[{t:'走出冷宫',s:{hp:-1},fx:s=>{s.f.cold=0;s.rank=Math.max(s.rank,2)},go:'@'}]},
+ l1a:{ch:'海棠 · 起',sp:'高怀恩',t:'高怀恩来传旨：皇上命{名}协理六宫。\n\n赏赐流水一样抬进长春宫。宫里人都说，顾氏如今是宠冠六宫了。\n\n只有你知道，皇帝给你这份体面，是因为裴家的姑娘要进宫了。他需要一个人去和裴家打擂台，而你，最懂事。',c:[
+  {t:'接下协理六宫',r:'你接过账册和对牌。从今天起，六宫的柴米油盐、赏罚进退，都要经你的手。也都会算在你的头上。',s:{name:2,sus:1},f:{xieli:1},go:'@'},
+  {t:'推辞，说自己才疏学浅',r:'高怀恩笑了：“娘娘这是聪明人。”皇帝没有勉强，把协理六宫的差事给了惠嫔。他看你的眼神，倒是松了一些。',s:{heart:1,sus:-2},go:'@'}]},
+ l2:{ch:'海棠 · 许瑶',sp:'旁白',t:'这一年的选秀，进宫了一个叫许瑶的姑娘，十七岁，江南人。\n\n她眉眼像极了先皇后的画像。皇帝看她的第一眼，手里的茶盏掉在了地上。\n\n当晚，许瑶封了贵人。宫里人私下都叫她“影子”。她自己还不知道。',c:[
+  {t:'照拂她，教她宫里的规矩',r:'许瑶很乖，什么都听你的。她喜欢吃甜的，喜欢放风筝，常常拉着你的袖子叫“姐姐”。\n\n你看着她，想起了三年前的自己。',s:{heart:1},rel:{yao:3},go:'@'},
+  {t:'离她远一点',r:'你没有去看她。离“影子”太近，是会被影子吞掉的。',s:{wit:1},go:'@'},
+  {t:'教她怎么讨皇上欢心，借她分宠',r:'你教许瑶怎么梳先皇后的发髻，怎么学先皇后的笑。皇帝一连半个月宿在她那里，裴明姝的承乾宫，冷了。\n\n许瑶很高兴，拉着你的手说谢谢姐姐。',s:{wit:1,dark:1},rel:{yao:1,pei:-1},f:{yao_used:1},go:'@'}]},
+ l3:{ch:'海棠 · 裴氏',sp:'裴明姝',t:'镇北侯之女裴明姝入宫，封贵妃。她骑马射箭，不施脂粉，见了皇帝也不低头。\n\n她在御花园拦住你，上下打量：“你就是那个顾氏？我听说你心软。”她笑了一下，“心软的人，在这里活不长。”',c:[
+  {t:'“那娘娘可要看好了。”',r:'裴明姝挑了挑眉：“有意思。”她转身走了，靴子踩得石子路咯吱作响。',rel:{pei:2},go:'@'},
+  {t:'答应陪她赛一场马',need:s=>s.st.hp>=7,lock:'你的身子撑不住',r:'你输了，输得很难看。可裴明姝下马的时候，伸手扶了你一把：“下次再来。”',s:{hp:-1},rel:{pei:3},go:'@'},
+  {t:'行礼退开',r:'裴明姝看着你的背影，嗤笑了一声。',s:{wit:1},go:'@'}]},
+ l4:{ch:'海棠 · 七夕',sp:'旁白',route:s=>{const w=weiOk(s)&&s.rel.wei>=4,n=s.f.ning_ally&&!s.f.ning_dead&&s.rel.ning>=4;return w&&(!n||s.rel.wei>=s.rel.ning)?'l4w':n?'l4n':'l4x'}},
+ l4w:{ch:'海棠 · 七夕',sp:'温采薇',t:'七夕夜，你和采薇坐在长春宫的葡萄架下，谁也没去乞巧。\n\n她靠着你的肩膀，看着天上的银河，忽然说：\n\n“妹妹，要是我们不是在这里遇见就好了。要是在苏州，在随便哪条巷子里……那我就能光明正大地对你好了。”',c:[
+  {t:'握住她的手：“现在也可以。”',r:'采薇的手抖了一下，没有抽回去。你们就那样坐着，一直坐到露水打湿了裙角。\n\n那天晚上，谁也没有再说话。也不需要再说了。',s:{heart:2},rel:{wei:3},f:{wei_vow:1},go:'@'},
+  {t:'“我们是姐妹，一辈子都是。”',r:'采薇笑了一下：“嗯。一辈子。”她把头靠得更近了一点。',s:{heart:1},rel:{wei:1},go:'@'}]},
+ l4n:{ch:'海棠 · 七夕',sp:'宁嫔',t:'七夕夜，宁婉提着一坛酒来了长春宫，进门就自己倒了一碗。\n\n她喝得很快，喝到第三碗，忽然红着眼睛看你：\n\n“你知道我为什么一直跟你过不去吗？我恨过你。后来我发现……我只是想让你看看我。”',c:[
+  {t:'“我一直都在看。”',r:'宁婉愣住了，然后笑了，笑得眼泪都掉了下来。那一夜，承乾宫的宫女来找了三次，都被她骂了回去。',s:{heart:1},rel:{ning:3},f:{ning_vow:1},go:'@'},
+  {t:'扶她回承乾宫',r:'宁婉靠在你身上，一路都在笑。到了承乾宫门口，她忽然站直了：“今晚的话，你就当没听过。”',rel:{ning:1},go:'@'}]},
+ l4x:{ch:'海棠 · 七夕',sp:'旁白',t:'七夕夜，各宫都在乞巧，长春宫冷冷清清。\n\n你一个人坐在院子里，想起很多人。有的走了，有的变了，有的再也见不到了。',c:[
+  {t:'对着银河，说几句话',r:'你说了很久。说给谁听的，你自己也不知道。',s:{heart:1},go:'@'}]},
+ l5:{ch:'海棠 · 柳莺',sp:'柳答应',t:s=>(s.f.liu_dead?'承乾宫新进的一个小答应有了身孕，却在第三个月见了红。':'柳答应有了身孕，却在第三个月见了红。')+'\n\n她的宫女跑来长春宫，跪在地上磕头：“求娘娘救救我们小主！太医院说……说一个答应，不值得惊动院判。”',c:[
+  {t:'连夜请陆太医',need:s=>s.rel.lu>=3&&!s.f.lu_gone,lock:'太医院没有肯为你出头的人',r:'陆衡守了一夜。孩子没保住，人救回来了。柳莺醒来的时候，第一句话是：“姐姐，我还能唱曲吗？”',rel:{liu:3,lu:1},f:{liu_safe:1},go:'@'},
+  {t:'去养心殿求皇上',r:'皇帝在批折子，头也没抬：“一个答应而已，让太医院看着办。”\n\n你回来的时候，柳莺已经没了。她才十七岁。',s:{heart:-1,dark:1},f:{liu_dead:1},go:'@'},
+  {t:'守在她床边',r:'你握着她的手，她一直在说胡话，叫娘。天亮之前，她的手凉了。',s:{heart:1,hp:-1},f:{liu_dead:1},go:'@'}]},
+ l6:{ch:'海棠 · 影子',sp:'旁白',route:s=>s.rel.yao>=3?'l6a':'l6b'},
+ l6a:{ch:'海棠 · 影子',sp:'许瑶',t:'许瑶半夜偷偷跑来长春宫，脸都哭花了：\n\n“姐姐，裴贵妃让我在皇上面前说，你在宫里扎先皇后的小人……她说，我不照做，就让皇上知道我不是真的像先皇后。”\n\n“姐姐，我不想害你。”',c:[
+  {t:'抱住她：“别怕，我来想办法。”',r:'你连夜让人把长春宫上上下下搜了一遍，果然在佛龛底下翻出一个布人。第二天裴明姝派人来搜宫，什么也没搜到。\n\n许瑶从此成了你的人。',rel:{yao:3,pei:-2},f:{yao_ally:1},go:'@'},
+  {t:'让她照说，你将计就计',need:s=>s.st.wit>=6,lock:'你还想不出这样的局',r:'许瑶照说了。搜宫的人从你佛龛底下翻出布人，你当场拆开——里面的生辰八字，是用承乾宫的朱砂写的。\n\n裴明姝被罚禁足。许瑶吓得三天没敢出门。',s:{name:2,wit:1},rel:{pei:-3,yao:1},go:'@'}]},
+ l6b:{ch:'海棠 · 影子',sp:'旁白',t:'许瑶跪在御前，哭着说看见你在宫里扎先皇后的小人。\n\n搜宫的人从长春宫的佛龛底下，翻出了一个布人。皇帝看着那个布人，脸色铁青。\n\n先皇后，是他心里唯一碰不得的地方。',c:[
+  {t:'请高怀恩查布人的来历',need:s=>s.rel.gao>=3,lock:'御前没有人肯替你查',r:'高怀恩查了三天，查出布人用的料子，是承乾宫上个月领的。裴明姝被罚禁足，许瑶被降为常在。',rel:{pei:-2},go:'@'},
+  {t:'当众拆穿许瑶',r:'你一句一句问，问得许瑶前言不搭后语，最后伏在地上大哭。皇帝下令杖责许瑶二十。\n\n她被拖下去的时候，看着你，眼神像淬了毒。',s:{name:1},rel:{yao:-6},f:{yao_hate:1},go:'@'},
+  {t:'不辩，认罚',r:'皇帝罚你禁足两月，收回了协理六宫的对牌。你跪着谢恩，膝盖磕在金砖上，一点也不疼。',s:{sus:2,fav:-2},f:{grounded:2,xieli:0},go:'@'}]},
+ l7:{ch:'海棠 · 棋盘',sp:'皇帝',route:s=>(s.f.child&&!s.f.child_taken)?'l7a':(weiOk(s)?'l7b':'l7c')},
+ l7a:{ch:'海棠 · 棋盘',sp:'皇帝',t:'裴大将军在北疆打了胜仗。庆功宴后，皇帝来了长春宫，看了一眼在榻上睡着的念儿：\n\n“裴贵妃膝下空虚，朕想把念儿交给她抚养，也算是给裴家一个交代。”\n\n他说这话的口气，就像在说今天天气不错。',c:[
+  {t:'跪下求他',r:'他低头看着你：“你一向懂规矩，就该知道，朕最不喜欢被人求。”\n\n第二天，念儿被抱去了承乾宫。',s:{heart:-1,sus:1},f:{child_taken:1},go:'@'},
+  {t:'拿协理六宫的账本做交换',need:s=>s.f.xieli&&s.st.wit>=6,lock:'你手里没有能和他交换的东西',r:'你把账本翻到某一页，推到他面前。那一页记着裴家这些年从内务府领走的东西。\n\n皇帝看了很久，合上账本：“念儿还小，离不开生母。”他走的时候，没有看你。',s:{sus:3},go:'@'},
+  {t:'“臣妾遵旨。”',r:'念儿被抱走那天，一直在哭，伸着小手要你。你站在长春宫门口，直到哭声再也听不见。',s:{heart:-2,hp:-1},f:{child_taken:1},go:'@'}]},
+ l7b:{ch:'海棠 · 棋盘',sp:'皇帝',t:'皇帝来长春宫，随口说起：西山行宫缺个主位，他打算让温氏过去住几年，“养养身子”。\n\n你知道，这是因为采薇的父亲在苏州得罪了裴家的人。皇帝要给裴家一个交代，而采薇，是最不值钱的那一个。',c:[
+  {t:'求他收回成命',need:s=>s.st.fav>=8,lock:'你在他面前，还说不上这句话',r:'皇帝看了你一会儿：“你倒是重情。”采薇留下了。可他那之后半个月没来长春宫。',s:{sus:2},go:'@'},
+  {t:'去告诉采薇',r:'采薇听完，很平静地开始收拾东西：“行宫也好，清净。”她把那棵海棠的浇水时辰写在纸上，留给了你。\n\n她走的那天，你送到了神武门。',s:{heart:-1},rel:{wei:2},f:{wei_away:1},go:'@'}]},
+ l7c:{ch:'海棠 · 棋盘',sp:'皇帝',t:'皇帝在长春宫用晚膳，吃到一半，忽然说：“你父亲在任上，倒是勤勉。”\n\n你手里的筷子停了一下。他从不和你说前朝的事。他说了，就是在提醒你：顾家的前程，在他一句话里。',c:[
+  {t:'“臣妾替父亲谢皇上恩典。”',r:'他点点头，继续吃饭。你一口也吃不下了。',s:{wit:1},go:'@'},
+  {t:'“臣妾不懂前朝的事。”',r:'皇帝笑了一下：“不懂最好。”那天晚上，他没有留宿。',s:{sus:-1},go:'@'}]},
+ l8:{ch:'海棠 · 时疫',sp:'旁白',t:'三月，宫里闹起了时疫。先是浣衣局，然后是御膳房，最后蔓延到了各宫。\n\n'+'太医院人手不够，染病的宫人被一批批抬去北三所，再也没有回来。\n\n这天早上，有人来报：你宫里的小宫女春桃，发起了高热。',c:[
+  {t:'亲自照顾她',r:'你守了春桃七天。她活了下来。第八天早上，你梳头的时候，发现自己的手在抖。',s:{heart:2},f:{infected:1},go:'@'},
+  {t:'请陆太医来',need:s=>s.rel.lu>=3&&!s.f.lu_gone,lock:'太医院顾不上一个小宫女',r:'陆衡蒙着面巾来了，开了方子，又教长春宫的人怎么熏艾、怎么煮碗筷。春桃活了下来，长春宫一个人也没染上。',rel:{lu:2},go:'@'},
+  {t:'把她送去北三所',r:'春桃被抬走的时候，烧得已经认不出人了。长春宫保住了。你在佛前多点了一盏灯。',s:{dark:2,heart:-1},go:'@'}]},
+ l9:{ch:'海棠 · 秋月',sp:'秋月',route:s=>s.f.qiu&&!s.f.qiu_dead?'l9q':'l9x'},
+ l9q:{ch:'海棠 · 秋月',sp:'秋月',t:'夜里，秋月忽然跪在你床前，磕了三个头：\n\n“娘娘，奴婢是高公公派来的。这些年，长春宫的一举一动，奴婢都报给了养心殿。”\n\n“可奴婢……不想再报了。”',c:[
+  {t:'扶她起来：“我早就知道了。”',r:'秋月愣住了，然后哭得浑身发抖。从那天起，她往养心殿递的，都是你想让皇帝知道的事。',rel:{qiu:4},f:{qiu_loyal:1,qiu_double:1},go:'@'},
+  {t:'“明天起，你回养心殿当差吧。”',r:'秋月走的那天，把一只缝好的布老虎放在了你的枕边。',f:{qiu_gone:1},go:'@'}]},
+ l9x:{ch:'海棠 · 旧信',sp:'旁白',t:'你在收拾旧物的时候，翻出了一叠信。有家里的，有采薇的，还有一张陆衡写的药方，背面画着一枝梅花。\n\n你一封封看完，坐了很久。',c:[
+  {t:'把信收好',r:'这些年，你失去了很多，也还剩下一些。剩下的，你要好好守着。',s:{heart:1},go:'@'}]},
+ l10:{ch:'海棠 · 静慈庵',sp:'旁白',route:s=>(s.f.infected&&!(s.rel.lu>=4&&!s.f.lu_gone))?'l10d':'l10a'},
+ l10d:{ch:'海棠 · 病',sp:'旁白',t:'你开始咳嗽，起初只是夜里，后来白天也咳，咳出了血。\n\n太医来了三拨，开了三张方子，都说是时疫的余毒，入了肺腑。\n\n照顾春桃的那七天，你一点也不后悔。你只是有点遗憾，还有好多事，来不及做了。',c:[{t:'……',go:'E:hongyan'}]},
+ l10a:{ch:'海棠 · 静慈庵',sp:'庵主',t:'太后忌日，你奉旨去京郊的静慈庵上香。\n\n庵主是个很老的尼姑，她给你斟了一杯茶：“太后生前说过，若有一个姓顾的孩子来，就告诉她——这扇门，一直开着。”',c:[
+  {t:'“若有一日，我会回来。”',need:s=>s.st.heart>=6,lock:'你心里还放不下宫里的事',r:'庵主点点头，什么也没问。下山的路上，你回头看了一眼，庵门真的没有关。',f:{nun_ready:1},go:'@'},
+  {t:'“若有一日，我想带一个人来。”',need:s=>s.f.wei_vow||s.f.ning_vow,lock:'',r:'庵主看了你很久，笑了：“佛门清净，不问来处。两个人，也住得下。”',f:{nun_ready:1,nun_two:1},go:'@'},
+  {t:'上完香就回宫',r:'山门在你身后慢慢合上。你没有回头。',go:'@'}]},
+ l11:{ch:'海棠 · 渡口',sp:'陆太医',route:s=>s.f.lu_gone?'l11x':'l11a'},
+ l11a:{ch:'海棠 · 渡口',sp:'陆太医',t:'陆衡来请脉，脉枕下压着一张纸条，和两颗药丸。\n\n“娘娘若想走，这药可令人假死三日。上一次，臣只弄到了一颗。”\n\n他没有抬头：“这一次，臣弄到了两颗。”',c:[
+  {t:'收下两颗',need:s=>s.f.wei_vow||s.f.ning_vow,lock:'你没有想带走的人',r:'你把两颗药丸缝进了袖口。陆衡收拾药箱，走到门口时说：“船在京郊渡口，每月十五等一夜。”',f:{escape:1,escape2:1},go:'@'},
+  {t:'收下一颗',r:'你把一颗药丸还给了他：“我一个人就够了。”',f:{escape:1},go:'@'},
+  {t:'都还给他',r:'陆衡沉默了很久，收起药丸：“臣明白了。”',go:'@'}]},
+ l11x:{ch:'海棠 · 渡口',sp:'旁白',t:'陆衡已经离开了太医院。你收到一封从南边寄来的信，没有署名，只有一句话：“每月十五，京郊渡口。”\n\n信里夹着一颗药丸。',c:[
+  {t:'收好药丸',f:{escape:1},r:'你把药丸缝进袖口，把信烧了。',go:'@'}]},
+ l12:{ch:'海棠 · 风暴',sp:'旁白',t:s=>(s.f.yao_hate?'许瑶升了嫔位。她来长春宫请安，亲手给你斟了一杯茶，笑得很甜：“姐姐，从前是妹妹不懂事。”\n\n你喝了那杯茶。三天后，你开始呕血。\n\n与此同时，':'')+'裴家在前朝发难，弹劾你父亲勾结外臣。折子递到了御前，皇帝把它压了三天，然后召你去养心殿。\n\n“朕不在乎是真是假，”他说，“朕只在乎，你能不能给朕一个交代。”',c:[
+  {t:'让秋月把裴家的事递上去',need:s=>s.f.qiu_double,lock:'养心殿里没有你的耳目',r:'第二天，高怀恩从秋月那里“截获”了一封裴家与北疆私通的密信。皇帝看完，把弹劾你父亲的折子扔进了火盆。',s:{wit:1},rel:{pei:-3},go:'@'},
+  {t:'请许瑶在皇上面前替你说话',need:s=>s.f.yao_ally,lock:'',r:'许瑶在皇帝面前哭了一场，说你待她如亲姐姐。皇帝看着那张像先皇后的脸，心软了。这件事，就这么过去了。',rel:{yao:1},go:'@'},
+  {t:'“臣妾无话可说，任凭皇上处置。”',r:'皇帝看了你很久：“你倒是从不让朕为难。”他降了你父亲的官，却没有动你。你跪着谢恩，一个字也没多说。',s:{fav:1,heart:-1},go:'@'},
+  {t:'把这些年的委屈，都说出来',r:'你说了很多。他一直在听，听完了，只说了一句：“说完了？”\n\n你被降了两级，迁居偏殿。',s:{fav:-3,sus:2},fx:s=>{s.rank=Math.max(0,s.rank-2)},go:'@'}]},
+ lfin:{ch:'海棠 · 终',sp:'旁白',t:s=>'承熙八年正月初一，雪停了。'+(s.f.yao_hate?'\n\n你又咳了一夜的血。太医说，是慢毒，入了骨。':'')+'\n\n你坐在长春宫里，看着院子里那棵海棠。它熬过了一个冬天，枝头冒出了一点点绿。\n\n这一年，你想怎么过？',c:[
+  {t:'留在宫里，做皇上最懂事的人',need:s=>s.st.fav>=8&&s.rank>=3&&!s.f.yao_hate,lock:'你在他心里，还没有那个分量',go:'E:chong'},
+  {t:'和采薇一起服下假死药',need:s=>s.f.escape2&&s.f.wei_vow&&s.f.wei_alive,lock:'需要两颗药，和一个要一起走的人',go:'E:haitang'},
+  {t:'和宁婉一起，请旨去西山行宫',need:s=>s.f.ning_vow&&s.rel.ning>=7&&!s.f.ning_dead,lock:'她还没有和你约好',go:'E:shuangdeng'},
+  {t:'服下袖中的假死药',need:s=>s.f.escape&&!s.f.yao_hate,lock:'袖中没有药，或者你的身子已经撑不到渡口',go:s=>s.f.child&&!s.f.child_taken?'E:free2':'E:free'},
+  {t:'去静慈庵',need:s=>s.f.nun_ready||(s.f.nun_path&&s.st.heart>=7),lock:'那扇门，还没有为你打开',go:s=>s.f.nun_two&&s.f.wei_vow&&s.f.wei_alive?'E:haitang':'E:nun'},
+  {t:'请父亲接你回府',need:s=>s.f.zhu&&s.st.money>=80,lock:'县主专属：需要 80 两打点',go:'E:home'},
+  {t:'什么也不做，就这样过下去',go:s=>s.f.yao_hate||s.st.hp<=2?'E:hongyan':'E:changmen'}]}
+});
+
+Object.assign(window.ENDINGS, {
+ chong:{cat:'love',t:'宠冠六宫',seal:'宠',hint:'圣心是最好的护身符，也是最薄的那层',d:'你是宫里最得宠的人。皇贵妃的仪仗走过长街，所有人都跪下来。\n\n皇帝待你很好，很客气。他夸你懂事，夸你从不让他为难。\n\n很多年后，他病重时，叫的还是先皇后的名字。你坐在床边，给他掖了掖被角。你早就不在意了。'},
+ free:{cat:'love',t:'宫门之外',seal:'归',hint:'有人愿意为你铺一条出宫的路',d:'一具空棺抬出了西华门，宫里说{名}急病去了。\n\n那天清早，京郊渡口多了一个戴斗笠的女子。撑船的人摘下斗笠，是陆衡。\n\n船往南走。风很大，你第一次觉得天这么宽。'},
+ free2:{cat:'love',t:'一纸空棺',seal:'别',hint:'出宫了，却留下了最舍不得的人',d:'你走了，念儿留在了宫里。\n\n你在江南的小院里种了一棵海棠。每年花开，你都会想：他该长这么高了，该会背诗了……会不会也有人告诉他，他的娘亲是急病去的。\n\n你自由了。你永远也不会自由了。'},
+ haitang:{cat:'love',t:'海棠依旧',seal:'棠',hint:'七夕那夜握住的手，没有再松开',d:'京郊渡口，两个戴斗笠的女子上了一条船。\n\n后来，苏州城外的一条小巷里，多了一户人家。院子里种着一棵海棠，两个女人在树下绣花、弹琵琶、吵嘴，邻居都说她们是一对姐妹。\n\n采薇常常在桌上蘸着水写字。写的是：岁岁平安。这一次，你们真的平安了。'},
+ shuangdeng:{cat:'love',t:'西山双灯',seal:'灯',hint:'那坛七夕的酒，她记得',d:'皇帝准了。两个失了宠的妃子，去西山行宫“养病”，没有人在意。\n\n行宫很旧，很冷，也很安静。宁婉学会了做饭，做得很难吃。你们每天夜里点两盏灯，后来，只点一盏了。\n\n她说：“早知道是这样，我当初就不跟你斗了。”你说：“不斗，你怎么会看见我。”'},
+ nun:{cat:'love',t:'青灯古佛',seal:'寂',hint:'太后留下的那扇门',d:'静慈庵在半山腰，晨钟暮鼓，香火清淡。\n\n你剃了发，法号“了尘”。有时候扫完落叶，你会对着京城的方向站一会儿。\n\n宫里的事，渐渐想不起来了。只有一句话你一直记得：岁岁平安。'},
+ home:{cat:'love',t:'归府',seal:'府',hint:'县主专属：母家还肯接你回去',d:'马车驶出神武门的时候，你掀开帘子回头看了一眼。宫墙很高，比你进来那天还高。\n\n你回到平阳侯府，住回从前的闺房。母亲每天陪着你，什么也不问。\n\n宫里再没有人提起顾{字}。顾家用你的体面，换回了你的命。'},
+ zhen:{cat:'love',t:'鸩酒',seal:'鸩',hint:'他的猜忌，比宠爱长久',d:'高怀恩端着托盘进来的时候，你正在给海棠浇水。\n\n托盘上是一壶酒。高怀恩说：“皇上说，娘娘这些年辛苦了。”\n\n你放下水壶，擦了擦手。原来他从来没信过你，一天也没有。'},
+ hongyan:{cat:'love',t:'红颜薄命',seal:'殒',hint:'那时种下的因，如今结了果',d:'走的那天，窗外在下雪。\n\n你想起很多事：碎了的茶盏，断了的舞衣，除夕的饺子，七夕的银河。你不后悔。只是有点遗憾，那棵海棠今年开花，你看不到了。\n\n宫里很快就有了新人，没有人再提起长春宫的{名}。'},
+ changmen:{cat:'love',t:'长门',seal:'门',hint:'不争，不走，也不死',d:'你仍住在长春宫。皇帝偶尔来，更多的时候不来。\n\n日子一天一天过去，新人一批一批进来。你看着她们，像看着从前的自己。\n\n有时候会有小宫女偷偷问你，在这宫里怎么才能活下去。你说：“别把心丢了。”她们听不懂。你也不指望她们懂。'}
+});
+})();
+
+// ———— 第二部新增行动与成就 ————
+(() => {
+const A = window.ACTIONS;
+A.find(a=>a.id==='wei').need = s=>!s.f.wei_dead&&!s.f.wei_away;
+A.push(
+ {id:'shili',t:'培植势力',d:'花 20 两 · 势力',need:s=>s.f.route==='dark'&&s.st.money>=20,s:{money:-20,power:1},fx:s=>{if(Math.random()<.15)s.st.sus++},r:[
+  '你让人给内务府的几个管事送了礼。往后各宫的份例怎么分，你说了算一半。',
+  '你给母家写信，举荐了一个寒门出身的举子。他会记得是谁给了他前程。',
+  '你提拔了一个浣衣局的宫女做掌事。她跪下来磕头，说这条命是娘娘的。',
+  '你在御膳房、敬事房、慎刑司，各安插了一个自己的人。']},
+ {id:'banjia',t:'陪伴圣驾',d:'圣宠 · 有风险',need:s=>s.f.route&&s.f.met,fx:s=>{if(Math.random()<.5)s.st.fav++;else if(Math.random()<.2)s.st.sus++},r:[
+  '你在养心殿给皇帝研了一下午的墨。他一句话也没跟你说，走的时候说：“明天再来。”',
+  '皇帝在看折子，你在一旁剥橘子。他吃了一瓣，皱了皱眉：“酸。”',
+  '皇帝问你，某位大臣的折子写得如何。你说臣妾不懂。他看了你一眼，像是满意，又像是失望。',
+  '你陪皇帝下了一盘棋，故意输了半目。他笑了：“你倒是会让。”']},
+ {id:'chao',t:'佛堂抄经',d:'猜忌 ↓ · 本心',need:s=>s.f.route,s:{sus:-1,heart:1},r:[
+  '你在佛堂里抄了一整天的经。高怀恩来过一趟，看了看你抄的字，什么也没说就走了。',
+  '你替皇帝抄了一卷《药师经》，说是为龙体祈福。他收下了，放在案头最显眼的地方。',
+  '佛堂里很静。你抄着抄着，忽然想起太后说过的话：心一死，人就跟着死了。']},
+ {id:'ning',t:'去承乾宫坐坐',d:'宁婉',need:s=>s.f.ning_ally&&!s.f.ning_dead,rel:{ning:1},r:[
+  '宁婉在院子里练字，写来写去都是同一个字。你问她是什么，她把纸揉了。',
+  '宁婉给你煮了一壶茶，煮糊了。她嘴硬说本来就该是这个味道。',
+  '你和宁婉坐在廊下，说起刚进宫时斗得你死我活的那些事，两个人都笑了。']},
+ {id:'nian',t:'陪伴念儿',d:'本心',need:s=>s.f.child&&!s.f.child_taken,s:{heart:1},r:[
+  '你教念儿念“床前明月光”，他念成了“床前明月饼”。',
+  '念儿趴在你膝上睡着了，手里还攥着你给他做的布老虎。',
+  '念儿问你，宫墙外面是什么。你说，是很大很大的天。']},
+ {id:'qishe',t:'与裴明姝骑射',d:'裴明姝 · 体魄',need:s=>s.f.route&&s.rel.pei>=2,s:{hp:1},rel:{pei:1},r:[
+  '你在西苑跟裴明姝学骑马。她教得很凶，可你摔下来的时候，她第一个冲过来。',
+  '裴明姝拉弓的时候，整个人像一把绷紧的刀。她射中靶心，回头冲你扬了扬下巴。',
+  '你们骑着马在西苑跑了一圈又一圈，跑到最后，谁也不说宫里的事了。']}
+);
+Object.assign(window.ACHS, {
+ yuri:{t:'执子之手',d:'与她一起，走到了最后',c:(s,e)=>['haitang','shuangdeng','shuangfeng'].includes(e)},
+ nvdi:{t:'无字碑',d:'登上了那把龙椅',c:(s,e)=>e==='nvdi'},
+ cup:{t:'一杯酒',d:'亲手送走了废后',c:s=>s.f.killed_queen},
+ bird:{t:'鸟尽弓藏',d:'他一直都记得',c:(s,e)=>e==='bird'},
+ noregret:{t:'不悔',d:'照顾染疫的宫女，代价是自己',c:(s,e)=>e==='hongyan'&&s.f.infected},
+ oriole:{t:'护得一莺',d:'救下了柳答应',c:s=>s.f.liu_safe},
+ moon:{t:'月亮的背面',d:'秋月向你坦白，你原谅了她',c:s=>s.f.qiu_loyal}
+});
+delete window.ACHS.all;
+window.ACHS.all = {t:'阅尽宫墙',d:'见过全部命运',c:(s,e,g)=>g>=Object.keys(window.ENDINGS).length};
+})();
+
+</script>
+<script>
+// 宫灯一盏 · 去俗套改写（最后加载）
+// 换掉：麝香/安神汤、粽子下药、台阶抹油、巫蛊布偶、舞衣被剪、御花园偶遇、假死药、替身
+// 化用：冯媛当熊、班婕妤辞辇、亲蚕礼、彤史、子贵母死（钩弋故事）、上阳白发人、红叶题诗、对食
+(() => {
+const ST = window.STORY, EVS = window.EVENTS;
+const ch = (id, p) => { const n = ST[id] || (EVS[id] && EVS[id].node); return n.c.find(x => (typeof x.t === 'string' ? x.t : '').startsWith(p)); };
+
+Object.assign(window.EV_NAMES, {ev_med:'誊抄的脉案',ev_sachet:'采薇抄的《女诫》',ev_cake:'告密宫女的口供',ev_fei:'白头宫女的证词'});
+
+Object.assign(ST, {
+ // —— 请安风波：越制的缎子（替换巫蛊）——
+ n4b:{ch:'请安',sp:'皇后',t:'当夜，内务府来人，从你的箱笼里翻出一匹海棠红的蜀锦。按宫规，这是贵妃的份例，答应私用，是越制。\n\n就在你百口莫辩时，皇后到了。她摸了摸那匹缎子：“这批料子，内务府是三日前发往翊坤宫的。怎么到了长春宫？”\n\n萧贵妃的脸，一下子白了。你逃过一劫。走出景仁宫时你回头看了一眼，皇后在笑。你忽然明白，你只是她用来敲打萧贵妃的一块石头。',c:[{t:'继续',rel:{hou:1,xiao:-1},go:'@'}]},
+ fail1:{ch:'请安',sp:'旁白',t:'当夜，内务府从你的箱笼里翻出一匹海棠红的蜀锦。按宫规，这是贵妃的份例，答应私用，是越制。\n\n没有人替你说话。皇帝连问都没问，只说了一句：“后宫的事，皇后看着办。”\n\n一道旨意，顾答应迁居北三所。',end:'fail'},
+
+ // —— 晒书（替换御花园偶遇）——
+ n5:{ch:'晒书',sp:'旁白',t:'六月初六，宫里晒书。各宫派人去文渊阁帮着翻晒，你也去了。\n\n你翻到一册旧的起居注，发现有一页的日子抄错了：腊月写成了冬月，前后差了一个月。你正拿着笔犹豫，身后有人说：“看出来了，为什么不改？”\n\n是个穿常服的男人。你认得那双靴子上的龙纹。',c:[
+  {t:'“错了就该改。可这不是臣妾能改的。”',r:'他从你手里拿过笔，自己改了。走之前他看了你一眼：“你识字，也懂分寸。”\n\n当晚，敬事房的绿头牌上，多了你的名字。他看中的不是你的脸，是你有用。',s:{fav:2,wit:1},cnt:{sleep:1},f:{met:1},go:'@'},
+  {t:'跪下请罪，借口退走',r:'他没有留你。走出很远，你还能感觉到那道目光落在背上。',s:{heart:1,fav:1},f:{met:1},go:'@'},
+  {t:'“是温答应先看出来的。”',r:'三日后，采薇被召去养心殿抄书。她回来时抱着你哭：“妹妹，我都知道。”',s:{fav:1},rel:{wei:3},f:{met:1},go:'@'}]},
+
+ // —— 虎圈（化用冯媛当熊，替换舞衣被剪）——
+ n6:{ch:'虎圈',sp:'旁白',promote:1,t:'八月，皇帝驾临上林苑虎圈观兽，后宫妃嫔都随驾在侧。\n\n一头黑熊忽然撞断了木栏，攀着看台往上爬。满座尖叫，萧贵妃第一个提着裙子往后跑，宫人们乱成一团。\n\n那头熊，离御座只有十几步了。',c:[
+  {t:'挡在御座前面',r:'你挡在那里，腿在发抖，一步也没退。侍卫冲上来格杀了熊。\n\n皇帝问你：“人人都跑，你为什么不跑？”你说：“臣妾听说，猛兽抓到一个人就会停下。臣妾怕它到御座前。”\n\n他看了你很久，什么都没说。可第二天，赏赐抬满了长春宫的院子。',s:{fav:3,name:2,hp:-1},rel:{xiao:-2},cnt:{edge:1},f:{bear:1},go:'@'},
+  {t:'拉着采薇往后躲',r:'你拽着采薇躲到柱子后面，两个人缩成一团，听着熊被格杀时的惨叫。采薇的手一直攥着你，攥出了血印子。',s:{heart:1},rel:{wei:2},go:'@'},
+  {t:'趁乱，把萧贵妃往前推了一把',r:'萧贵妃跌倒在看台边上，离熊只有几步。侍卫及时格杀了熊。她被人扶起来的时候，第一眼看的是你。\n\n没有人看见。可她知道。',s:{dark:2,wit:1},rel:{xiao:-4},go:'@'},
+  {t:'跟着众人往后退',r:'熊被格杀了。没人记得那天谁跑得快、谁跑得慢——除了皇帝。',go:'@'}]},
+
+ // —— 亲蚕礼（替换春猎惊马）——
+ c1:{ch:'亲蚕',sp:'旁白',t:'四月，皇后率六宫行亲蚕礼，在先蚕坛采桑喂蚕，为天下妇人做个样子。你被分到第三排的蚕箔。\n\n礼行到一半，你发现自己筐里的桑叶是湿的。湿叶喂蚕，蚕会死。蚕死在亲蚕礼上，是不祥。\n\n宁贵人站在你旁边的蚕箔前，低着头，嘴角有一点笑。',c:[
+  {t:'不动声色，用帕子把叶子一片片擦干',need:s=>s.st.wit>=3,lock:'你还看不透这一层',r:'你擦了整整半个时辰，手都僵了。礼毕时，你的蚕箔里一条蚕都没死。宁贵人看了你一眼，不笑了。',s:{wit:1},rel:{ning:-1},go:'@'},
+  {t:'当众禀告皇后：叶子被人浸了水',r:'皇后让人一查，筐是承乾宫的宫女经手的。那宫女被罚去了浣衣局。宁贵人跪着说自己毫不知情，皇后没有深究。',s:{name:1},rel:{ning:-2,hou:1},cnt:{edge:1},go:'@'},
+  {t:'把湿叶和宁贵人的筐悄悄换了',r:'礼毕时，宁贵人的蚕箔里死了一片。钦天监说是不祥，宁贵人被罚抄经一月。\n\n她到最后也没想明白，是哪里出了错。',s:{dark:2},rel:{ning:-2},go:'@'}]},
+
+ // —— 脉案（替换安神汤）——
+ n8_s:{ch:'脉案',sp:'陆太医',t:'开春你染了风寒，太医院派来一位年轻的陆太医，叫陆衡。他诊完脉，迟迟不开方子，最后压低声音说：\n\n“小主的脉案，每个月都有人从太医院誊抄一份送出去。月信的日子，记得比微臣还清楚。”\n\n有人在等，等你什么时候能有孕。',c:[
+  {t:'请他把那份誊本偷出来',r:'陆衡犹豫良久，三天后，他把一页纸夹在药方里递给你。纸上是你的脉案，字迹是景仁宫一个嬷嬷的。',s:{wit:1},rel:{lu:2},f:{ev_med:1,lu:1},go:'@'},
+  {t:'当夜就告诉皇帝',r:'皇帝听完，只问了一句：“你怎么知道的？”\n\n你说是太医告诉你的。第二天，太医院誊抄脉案的那个小吏就不见了。线索断了，皇帝看你的眼神，却多了一分探究。',s:{fav:1,sus:2},rel:{hou:-1},f:{lu:1},go:'@'},
+  {t:'“多谢陆太医。此事你知我知。”',r:'你照常请安，照常吃药。只是从那以后，你的月信日子，再也没有对过。',s:{wit:1,heart:1},rel:{lu:1},f:{lu:1},go:'@'},
+  {t:'不信这个面生的太医',r:'你把他打发走了。景仁宫继续知道你的每一个日子。',rel:{lu:-1},f:{lu:1,watched:1},go:'@'}]},
+ n8_z:{ch:'脉案',sp:'陆太医',t:'开春你染了风寒，太医院派来一位年轻的陆太医，叫陆衡。他诊完脉，压低声音说：\n\n“贵人的脉案，每个月都有人誊抄一份，送去景仁宫。”\n\n是姨母。她要第一个知道，你什么时候有孕。',c:[
+  {t:'请他把那份誊本偷出来',r:'陆衡把那页纸夹在药方里递给你。字迹是姨母身边的嬷嬷的。你看了很久，手一直在抖。',s:{wit:1},rel:{lu:2},f:{ev_med:1,lu:1,aunt_know:1},go:'@'},
+  {t:'当夜就告诉皇帝',r:'皇帝听完，笑了一下：“你姨母关心你，不好吗？”\n\n你忽然明白，他早就知道。他什么都知道，只是不在乎。',s:{sus:1},f:{lu:1,emp_cold:1},go:'@'},
+  {t:'“多谢陆太医。此事你知我知。”',r:'从那以后，送去景仁宫的脉案，都是陆衡替你写的。',s:{wit:1},rel:{lu:1},f:{lu:1,aunt_know:1},go:'@'},
+  {t:'“姨母关心我罢了。”',r:'你把陆衡打发走了。姨母继续知道你的每一个日子。',rel:{lu:-1,hou:1},f:{lu:1,watched:1},go:'@'}]},
+
+ // —— 端午：规矩杀人（替换粽子下药）——
+ w2g:{ch:'折子',sp:'皇后',t:'端午前一天，皇后把你叫到景仁宫，推过来一页纸：\n\n“温答应的宫女穿了一件石榴红的衫子，那是嫔位以上才能用的颜色。你是长春宫主位，按规矩，该你来报。”\n\n采薇有孕三个月。按宫规，失仪要罚跪抄经。端午的日头，毒得很。',c:[
+  {t:'照姨母说的，递上折子',r:'你在折子上签了名字。手很稳，心却一直往下沉。',s:{heart:-2,dark:1},rel:{hou:1},f:{gave:1},go:'w2_x'},
+  {t:'推说宫女是新来的，不懂规矩',r:'皇后看了你一眼，没说什么。折子最后还是递上去了，签的是别人的名字。',rel:{hou:-1},go:'w2_x'},
+  {t:'连夜让人把那件衫子烧了',need:s=>s.st.wit>=4||s.cnt.info>=2,lock:'你还看不透这一层',r:'第二天，内务府来查，什么也没查到。皇后的人空手而回。\n\n你保住了采薇这一次。可皇后看你的眼神，从那天起变了。',s:{wit:1},rel:{wei:1,hou:-2},f:{swap:1},go:'w2_x'}]},
+ w2_x:{ch:'端午',sp:'旁白',t:s=>s.f.swap?'端午那天，采薇还是出事了——有人报她请安时迟了半刻。皇后罚她在景仁宫外跪着抄《女诫》，抄满十遍才许起来。\n\n日头底下，她跪了两个时辰，抄到第七遍，人倒了下去。':'端午那天，采薇因宫女失仪被罚，在景仁宫外跪着抄《女诫》，抄满十遍才许起来。\n\n日头底下，她跪了两个时辰。抄到第七遍，人倒了下去，裙子底下洇开一片红。',c:[
+  {t:'冲过去替她跪',r:'你跪在她旁边，把她揽在怀里，一笔一笔替她抄完了剩下的三遍。抄完的时候，她已经认不出你了。',s:{heart:1,hp:-2},rel:{wei:2},f:{stay:1},go:'@'},
+  {t:'跑去慈宁宫求太后',need:s=>s.f.taihou&&s.rel.tai>=2,lock:'没有人能压得住景仁宫',r:'太后只说了一句：“哀家要见温答应。”景仁宫的人这才把采薇抬了回去，院判已经候在长春宫了。',s:{sus:1},rel:{wei:2,tai:1,hou:-1},f:{doc:1},go:'@'},
+  {t:'去查是谁报的“失仪”',need:s=>s.cnt.info>=2,lock:'你在宫里的耳目还不够（多打点宫人）',r:'打点过的小太监带来了消息：报信的是景仁宫的一个洒扫宫女。你找到她，让她按了手印。',s:{wit:2},f:{ev_cake:1},go:'@'}]},
+ w3a:{ch:'秋凉',sp:'温采薇',t:'孩子没能留住。采薇活了下来，太医说，往后再也不能有孕了。\n\n她瘦得脱了形，整日坐在窗边，看着院里那棵枯了的海棠。\n\n“妹妹，”她忽然开口，“这宫里吃人。不用刀，不用药，用规矩就够了。”',c:[
+  {t:'在她身边坐下，陪她看那棵树',r:'你们坐到了天黑。临走时，她把那叠抄了七遍的《女诫》交给你，最后一页的页脚，有景仁宫嬷嬷写的“再加五遍”。\n\n“我信你。”她说。',s:{heart:1},rel:{wei:2},f:{wei_alive:1,ev_sachet:1},go:'@'},
+  {t:'“姐姐，我会替你讨回来。”',r:'采薇看着你，眼里第一次有了点光：“别为我把自己搭进去。”',s:{wit:1},cnt:{revenge:1},rel:{wei:1},f:{wei_alive:1},go:'@'}]},
+ w3b:{ch:'秋凉',sp:'温采薇',t:'采薇没能熬过这个秋天。\n\n最后那晚，她已经认不清人了，却还死死抓着你的手：“妹妹，别信……别信规矩……”\n\n她枕头底下压着一叠纸，是那天抄的《女诫》。七遍，一个字也没错。',c:[
+  {t:'抱着她，哭到天亮',r:'第二天，东配殿就被内务府封了。那叠《女诫》，你一直收着。最后一页的页脚，有人用朱笔写着：“再加五遍。”',s:{heart:1,hp:-2},f:{wei_dead:1,ev_sachet:1},go:'@'},
+  {t:'擦干眼泪，在她灵前发誓',r:'“姐姐，害你的人，我一个都不会放过。”那叠《女诫》的最后一页，有人用朱笔写着：“再加五遍。”',s:{wit:2,heart:-1,dark:2},cnt:{revenge:1},f:{wei_dead:1,ev_sachet:1},go:'@'}]},
+
+ // —— 星象（替换台阶抹油）——
+ q1a:{ch:'星象',sp:'旁白',t:'钦天监上了一道折子：长春宫方位与皇嗣星相冲，孕妇宜迁居别处避煞。\n\n皇帝准了。迁去的地方，是北边废弃多年的咸福宫，四面漏风，正是倒春寒的时候。\n\n青杏咬着牙说：“小主，那折子是承乾宫的人托钦天监递的。”',c:[
+  {t:'让青杏带着银子去钦天监',need:s=>s.rel.xing>=3&&s.st.money>=30,lock:'需要一个肯跑这一趟的人，和 30 两银子',r:'三天后，钦天监又上了一道折子：前番推算有误，长春宫大吉。皇帝没有多问，你也没有多说。',s:{money:-30},rel:{xing:1},go:'@'},
+  {t:'请陆太医证明胎象不稳，不宜挪动',need:s=>s.rel.lu>=2,lock:'需要陆太医愿意站出来',r:'陆衡跪在养心殿，说娘娘胎象不稳，挪动必伤皇嗣。皇帝想了想：“那就等生了再说。”',rel:{lu:1},go:'@'},
+  {t:'搬过去',r:s=>s.st.hp>=7?'咸福宫的风夜夜往骨头里钻。你裹着三层棉被，熬过了一个月。孩子还在。':'咸福宫的风夜夜往骨头里钻。第十天夜里，你发起高热，醒来时，孩子没了。皇帝来看过一次，坐了一盏茶的工夫就走了。',fx:s=>{if(s.st.hp>=7){s.st.hp-=2}else{s.st.hp-=3;s.st.heart-=1;s.st.fav-=2;s.f.lost=1}},go:'@'}]},
+
+ // —— 退路：病亡名册（替换假死药）——
+ n12:{ch:'退路',sp:'陆太医',t:'陆衡最后一次来请脉，脉枕下压着一张纸条：\n\n“太医院掌着宫中病亡人等的名册。名册上的人，抬出西华门，没有人会掀开看。”\n\n“娘娘若有一日想走，名册上，可以多一个名字。”\n\n他没有抬头。窗外的宫墙上，落满了雪。',c:[
+  {t:'把纸条烧了，点了点头',need:s=>s.rel.lu>=3&&s.st.heart>=5,lock:'他还不够信你，你也还没想清楚（陆太医关系 3、本心 5）',r:'纸条烧成了灰。你们谁也没有再提，可你们都记住了。',f:{escape:1},rel:{lu:1},go:'@'},
+  {t:'把纸条还给他：“我不走。”',r:'他沉默地收拾药箱：“臣明白了。”走到门口，他又停了一下，终究没有回头。',go:'@'}]}
+});
+
+// —— 引用到旧物的文字一并改掉 ——
+ch('n11','听她说完').r = '她递给你一封信，是皇后的亲笔：命人每月誊抄你的脉案，又命人端午那天找个由头，罚温采薇跪着抄经。\n\n“本宫斗了一辈子，到头来替人背锅。这个，送你。”';
+ST.n10_s.t = ST.n10_s.t.replace('想起了那碗安神汤，和端午的那盘粽子','想起了那份被誊抄的脉案，和端午那天跪在日头底下的采薇');
+ST.n10_z.t = ST.n10_z.t.replace('你想起了那碗安神汤','你想起了那份被誊抄的脉案');
+const cf = ch('n10_z','“姨母，那碗安神汤');
+cf.t = '“姨母，我的脉案，为什么会在景仁宫？”';
+cf.r = '皇后的手顿住了。良久，她叹了口气：“傻孩子，姨母只是想第一个知道。你若有了孩子，姨母替你养，这孩子就是顾家的，谁也抢不走。”\n\n你第一次觉得，她的手很冷。';
+cf.lock = '你还不知道脉案的事';
+ST.fin.t = '承熙六年正月，皇后在御前跪奏：长春宫{名}，私窥帝踪，交结外臣，人证物证俱在。\n\n皇帝坐在上首，脸上看不出喜怒。他不在乎谁是真凶，他只想知道，今天谁会输。\n\n满殿的人都在看你。';
+ch('fin','呈上所有证据').r = '凤钗、脉案、密信、那叠抄了七遍的《女诫》……一件件摆上御案。\n\n皇帝一件件看完，面无表情：“皇后失德，废居冷宫。”他看了你一眼：“你很会收集东西。”\n\n你忽然明白，他早就想废后了，只缺一个由头。你就是那个由头。';
+ch('p1a','只告诉陆衡').need = s => s.f.lu && !s.f.watched;
+ch('p1a','只告诉陆衡').lock = '景仁宫早就知道你的日子，瞒不住';
+
+// —— 随机事件：替换与新增 ——
+EVS.e_feifei.node = {ch:'白头',sp:'老宫女',t:'你走错了路，到了西北角一处荒了的小院。院里有个头发全白的老宫女在晒被子。\n\n她说她十六岁进宫，一进来就被分到这里，四十多年了，一次也没见过皇上。“宫里的事，我都看着呢。先皇后的事，我也看着呢。”',c:[
+  {t:'坐下来，听她说',r:'她说了一下午。说到先皇后最后那个月，景仁宫的人天天往这边跑，她都记得。你一字一句记了下来。临走她说：“四十年了，你是头一个问我话的人。”',s:{heart:1,dark:-1},f:{ev_fei:1},go:'@'},
+  {t:'留下些银子，转身离开',r:'你走出很远，回头看，她还站在院子里，看着你走的方向。',s:{wit:1,money:-5},go:'@'}]};
+EVS.e_sachet.node = {ch:'团扇',sp:'青杏',t:'端午，皇后给各宫赏了团扇。别人的扇面画的是牡丹、蝴蝶，你的扇面上只题了一行字，讲的是秋天一到，扇子就被收进箱底。\n\n青杏不识字，问你写的是什么。',c:[
+  {t:'“写的是夏天。”',r:'你把扇子收进了箱子里。整个夏天，你都没有再拿出来。',s:{wit:1},go:'@'},
+  {t:'回赠皇后一柄扇子，题同一首诗',need:s=>s.st.art>=4,lock:'你的才情还撑不起这个场面',r:'第二天，皇后在请安时用着你送的扇子，笑着对众人说：“顾妹妹的字，真是越发好了。”你也笑。你们都知道这是在说什么。',s:{name:1},rel:{hou:-1},cnt:{edge:1},go:'@'},
+  {t:'当众扇着它去请安',r:'满殿的人都看着你的扇面，有人掩着嘴笑。你扇得很慢，一直扇到请安结束。',s:{name:-1,heart:1},go:'@'}]};
+Object.assign(EVS, {
+ e_nian:{once:1,w:s=>s.f.met&&[3,4,9].includes(s.m)?3:0,node:{ch:'同辇',sp:'皇帝',t:'皇帝要去西苑看花，命人造了一辆宽大的辇车，招手让你上去同坐。\n\n后宫众人都看着。萧贵妃的脸色，比辇车上的金漆还亮。',c:[
+  {t:'坐上去',r:'辇车摇摇晃晃地走过长街。你看见路边跪着的宫人，看见她们低垂的脖子。一路上，皇帝都在说话，你一句也没听进去。',s:{fav:2,name:-1},rel:{xiao:-2,ning:-1},go:'@'},
+  {t:'“古画里的圣君，身边坐的都是名臣。只有亡国之君，才与宠妃同辇。”',need:s=>s.st.wit>=3||s.st.art>=3,lock:'你还看不透这一层',r:'皇帝愣了一下，笑着挥挥手，让辇车走了。\n\n这句话第二天传到了慈宁宫。太后对身边人说：“这孩子，比她们都明白。”皇帝那之后半个月没来长春宫。',s:{name:3,fav:-1},rel:{tai:2},go:'@'}]}},
+ e_leaf:{once:1,w:s=>!s.f.xing_dead&&!s.f.xing_gone?2:0,when:s=>s.y>=4,node:{ch:'红叶',sp:'旁白',t:'秋天，你在御沟边看见青杏蹲在水边，把一片红叶放进水里。叶子顺着御沟往宫墙外漂。\n\n你认得几个字的形状——那是你教她写的。叶子上写着两句：宫里的春天，一年也见不着一回。',c:[
+  {t:'假装没看见',r:'叶子漂远了。你转身走开，没有叫她。那天晚上，青杏眼睛红红的，你什么也没问。',s:{heart:1},rel:{xing:1},go:'@'},
+  {t:'蹲下来，也放一片',r:'你写了什么，青杏不认得。她只看见你写完，把叶子放进水里，看了很久很久。',s:{heart:2},rel:{xing:2},go:'@'},
+  {t:'“私传字迹出宫，是大罪。”',r:'青杏吓得跪在泥里。你把那片叶子从水里捞起来，撕碎了。',s:{dark:1},rel:{xing:-2},go:'@'}]}},
+ e_duishi:{once:1,w:s=>!s.f.xing_dead&&!s.f.xing_gone&&s.rel.xing>=2?2:0,when:s=>s.y>=4,node:{ch:'对食',sp:'青杏',t:'青杏红着脸跪在你面前：御膳房有个小太监，叫小禄子，每天给长春宫送饭，总多给她留一个热馒头。\n\n“他说……想跟奴婢结对食。小主若不许，奴婢就不应他。”',c:[
+  {t:'“好好过。”',r:'青杏和小禄子在长春宫的小厨房里摆了一桌菜，算是成了亲。小禄子给你磕了三个头：“往后小主的事，就是奴才的事。”',s:{heart:1},rel:{xing:2},f:{duishi:1},cnt:{info:1},go:'@'},
+  {t:'“宫里人多眼杂，别让人拿住把柄。”',r:'青杏点点头，眼里的光暗了一点。她到底没有应小禄子。',s:{wit:1},go:'@'}]}}
+});
+// 慎刑司：小禄子可以救青杏
+ST.g1.c.splice(ST.g1.c.length-1, 0, {t:'让小禄子想办法',need:s=>s.f.duishi,lock:'',r:'小禄子在慎刑司有个同乡。第三天夜里，青杏被换了出来，替她进去的，是一具从乱葬岗拖来的无名尸。\n\n小禄子背着青杏回来，两个人在长春宫门口哭成一团。',rel:{xing:3},f:{xing_saved:1},go:'@'});
+
+// —— 海棠线：许瑶改为被迫封妃的彤史女官（替换“替身”）——
+Object.assign(ST, {
+ l2:{ch:'海棠 · 女史',sp:'旁白',t:'尚宫局有个女史叫许瑶，十九岁，掌彤史——记录帝王起居、妃嫔侍寝的日子。宫里的每一夜，都要过她的笔。\n\n皇帝看了她写的一页字，当晚就把她封了贵人。她跪着求了三次，说只想回尚宫局写字，没有准。\n\n宫里人都说她不识抬举。只有你知道，她要的东西，和她们都不一样。',c:[
+  {t:'去看她，陪她说说话',r:'许瑶的屋里堆满了书。她说她娘是教书先生的女儿，从小教她“女子也该有一支笔”。她握着你的手：“姐姐，这里没有一个人问过我想要什么。”',s:{heart:1},rel:{yao:3},go:'@'},
+  {t:'离她远一点',r:'你没有去看她。一个掌过彤史的人，知道的太多了。',s:{wit:1},go:'@'},
+  {t:'请她在旧彤史上，替你改几个日子',r:'许瑶看了你很久，最后还是改了。她改的时候手很稳，改完把笔一扔：“姐姐，我们都脏了。”',s:{wit:1,dark:1},rel:{yao:1},f:{yao_used:1},go:'@'}]},
+ l6a:{ch:'海棠 · 彤史',sp:'许瑶',t:'许瑶半夜偷偷跑来长春宫，脸色煞白：\n\n“裴贵妃逼我作证，说彤史上记着，你去年八月根本没有侍寝——那你说的承宠，就是欺君。”\n\n“她拿我娘的命逼我。姐姐，我不想害你。”',c:[
+  {t:'抱住她：“别怕，我们一起想办法。”',r:'你们对着旧彤史熬了一夜，找出了裴明姝自己的一处漏洞。第二天，你先一步把那一页递到了御前。\n\n许瑶从此成了你的人。',rel:{yao:3,pei:-2},f:{yao_ally:1},go:'@'},
+  {t:'让她照说，你将计就计',need:s=>s.st.wit>=6,lock:'你还想不出这样的局',r:'许瑶照说了。你当殿请皇帝调来彤史原本——那一页的墨色，比前后都新。\n\n是裴明姝改的。许瑶跪在一边，长长出了一口气。',s:{name:2,wit:1},rel:{pei:-3,yao:1},go:'@'}]},
+ l6b:{ch:'海棠 · 彤史',sp:'旁白',t:'许瑶跪在御前，捧着一册彤史：去年八月某夜，长春宫并无侍寝。{名}所言承宠，是欺君。\n\n皇帝翻着那册彤史，脸色铁青。他可以不在乎你，但不能容忍被骗。',c:[
+  {t:'请高怀恩查彤史的墨迹',need:s=>s.rel.gao>=3,lock:'御前没有人肯替你查',r:'高怀恩拿着那一页对着光看了半天：“回皇上，这一页的墨，是新的。”\n\n许瑶被降为常在。裴明姝被罚禁足。',rel:{pei:-2},go:'@'},
+  {t:'当众拆穿许瑶',r:'你一句一句问，问得许瑶前言不搭后语，最后伏在地上大哭。皇帝下令杖责二十，发回尚宫局做粗使。\n\n她被拖下去的时候看着你。那眼神你记了很久。',s:{name:1},rel:{yao:-6},f:{yao_hate:1},go:'@'},
+  {t:'不辩，认罚',r:'皇帝罚你禁足两月，收回了协理六宫的对牌。你跪着谢恩，膝盖磕在金砖上，一点也不疼。',s:{sus:2,fav:-2},f:{grounded:2,xieli:0},go:'@'}]},
+ l11a:{ch:'海棠 · 名册',sp:'陆太医',t:'陆衡来请脉，脉枕下压着一页名册的草稿。上面是这个月病亡宫人的名字，最后空着两行。\n\n“上次臣说，名册上可以多一个名字。”他没有抬头，“这一次，可以多两个。”',c:[
+  {t:'在空行上，写下两个名字',need:s=>s.f.wei_vow||s.f.ning_vow,lock:'你没有想带走的人',r:'你写得很慢。写完，陆衡把草稿收进袖子里：“船在京郊渡口，每月十五等一夜。”',f:{escape:1,escape2:1},go:'@'},
+  {t:'只写一个',r:'你只写了自己的名字。陆衡看了一眼，什么也没说。',f:{escape:1},go:'@'},
+  {t:'把名册推回去',r:'陆衡沉默了很久，把那页纸烧了：“臣明白了。”',go:'@'}]},
+ l11x:{ch:'海棠 · 名册',sp:'旁白',t:'你收到一封从南边寄来的信，没有署名，只有一句话：“名册上的空行，还在。每月十五，京郊渡口。”',c:[{t:'把信烧了',f:{escape:1},r:'灰烬落进炭盆里。你记住了那个日子。',go:'@'}]}
+});
+ST.l12.t = s => (s.f.yao_hate ? '许瑶从尚宫局回来了。她又掌了彤史，见了你，规规矩矩地行礼，叫你“娘娘”。\n\n你知道，从今往后，你在这宫里的每一夜，都会过她的笔。\n\n与此同时，' : '') + '裴家在前朝发难，弹劾你父亲勾结外臣。折子递到了御前，皇帝把它压了三天，然后召你去养心殿。\n\n“朕不在乎是真是假，”他说，“朕只在乎，你能不能给朕一个交代。”';
+ST.lfin.t = s => '承熙八年正月初一，雪停了。' + (s.f.yao_hate ? '\n\n你听说，彤史上你的那几页，被人誊抄了一份，送去了养心殿。' : '') + '\n\n你坐在长春宫里，看着院子里那棵海棠。它熬过了一个冬天，枝头冒出了一点点绿。\n\n这一年，你想怎么过？';
+ch('lfin','和采薇一起服下').t = '和采薇一起，走进那两行空着的名册';
+ch('lfin','和采薇一起').lock = '需要名册上的两行，和一个要一起走的人';
+const fr = ch('lfin','服下袖中');
+fr.t = '让名册上，多一个名字'; fr.lock = '名册上没有你的空行，或者有人正盯着你';
+ch('lfin','什么也不做').go = s => s.f.yao_hate && !s.f.qiu_double ? 'E:zhen' : s.st.hp <= 2 ? 'E:hongyan' : 'E:changmen';
+
+// —— 凤翎线：子贵母死（化用钩弋故事）——
+ST.d11_a = ST.d11;
+ST.d11 = {route: s => s.f.son_heir ? 'd11s' : 'd11_a'};
+ST.d11s = {ch:'凤翎 · 钩弋',sp:'高怀恩',t:'十月，皇帝病了。高怀恩深夜来到长春宫，从袖子里摸出一张纸，是一道诏书的草稿。\n\n“立皇子念为太子。”下面还有一行：“仿汉武故事，太子生母顾氏，赐死。”\n\n“皇上说，”高怀恩低着头，“主少母壮，是乱国之源。”',c:[
+  {t:'先下手，封锁养心殿',need:s=>s.st.power>=5&&s.rel.gao>=3,lock:'你还没有封住养心殿的人手',r:'你看着高怀恩：“这道诏书，永远不会发出去。”\n\n高怀恩把草稿凑到烛火上，烧了。当夜，御前侍卫换成了你的人。',s:{dark:3},f:{lock:1},go:'@'},
+  {t:'请裴明姝调兵',need:s=>s.f.pei_ally,lock:'你和裴家没有盟约',r:'裴明姝看完草稿，冷笑了一声：“好一个长久之计。”当夜，镇北军的旗子插上了午门。',rel:{pei:2},f:{pei_army:1},go:'@'},
+  {t:'把念儿过继给惠嫔，换自己一命',r:'第二天，你亲手把念儿送到了惠嫔宫里。念儿哭着拽你的袖子，你一根一根掰开了他的手指。\n\n太子的生母，从此是方氏。诏书上的那一行，划掉了。',s:{heart:-2},rel:{hui:4},f:{son_heir:0,child_taken:1},go:'@'},
+  {t:'装作不知道',r:'你让高怀恩退下了。那一夜，你抱着念儿坐到天亮。',go:'@'}]};
+const dg = ST.dfin.c[0].go;
+ST.dfin.c[0].go = s => (s.f.son_heir && !s.f.lock && !s.f.pei_army && !s.f.end_throne) ? 'E:gouyi' : dg(s);
+
+Object.assign(window.ENDINGS, {
+ gouyi:{cat:'dark',t:'钩弋',seal:'弋',hint:'子贵，母死',d:'立太子的诏书和赐死的诏书，是同一天下的。\n\n高怀恩端来的是一条白绫。你问他，念儿知道吗。他说，太子殿下在读书。\n\n你争了一辈子，给他争来了天下。你只是没想到，这天下容不下你。'},
+ free:{...window.ENDINGS.free,hint:'病亡名册上，多了一个名字',d:'太医院的病亡名册上，多了一行字：长春宫{名}，疫，殁。\n\n那天清早，一辆运尸的板车出了西华门，没有人掀开草席看一眼。京郊渡口，撑船的人摘下斗笠，是陆衡。\n\n船往南走。风很大，你第一次觉得天这么宽。'},
+ free2:{...window.ENDINGS.free2,hint:'名册上有你，没有念儿',d:'你走了，念儿留在了宫里。\n\n你在江南的小院里种了一棵海棠。每年花开，你都会想：他该长这么高了，该会背诗了……会不会也有人告诉他，他的娘亲是染疫去的。\n\n你自由了。你永远也不会自由了。'},
+ haitang:{...window.ENDINGS.haitang,hint:'名册上的两行，七夕那夜握住的手',d:'病亡名册上多了两行字。两辆板车一前一后出了西华门。\n\n后来，苏州城外的一条小巷里多了一户人家。院子里种着一棵海棠，两个女人在树下绣花、弹琵琶、吵嘴，邻居都说她们是一对姐妹。\n\n采薇常常在桌上蘸着水写字。写的是：岁岁平安。这一次，你们真的平安了。'},
+ hongyan:{...window.ENDINGS.hongyan,d:'走的那天，窗外在下雪。\n\n你想起很多事：碎了的茶盏，虎圈里那头熊，除夕的饺子，七夕的银河。你不后悔。只是有点遗憾，那棵海棠今年开花，你看不到了。\n\n宫里很快就有了新人，没有人再提起长春宫的{名}。'},
+ changmen:{...window.ENDINGS.changmen,d:'你仍住在长春宫。皇帝偶尔来，更多的时候不来。\n\n入秋了，你把夏天用的团扇收进了箱底。新人一批一批进来，你看着她们，像看着从前的自己。\n\n有时候会有小宫女偷偷问你，在这宫里怎么才能活下去。你说：“别把心丢了。”她们听不懂。你也不指望她们懂。'}
+});
+Object.assign(window.ACHS.gave, {d:'那份告发采薇失仪的折子，是你签的名'});
+Object.assign(window.ACHS.swap, {t:'一把火',d:'连夜烧掉了那件石榴红的衫子'});
+Object.assign(window.ACHS, {
+ bear:{t:'当熊而立',d:'虎圈里，你没有跑',c:s=>s.f.bear},
+ gouyi:{t:'长久之计',d:'子贵，母死',c:(s,e)=>e==='gouyi'},
+ leaf:{t:'御沟红叶',d:'和青杏一起，往宫墙外放了一片叶子',c:s=>s.rel.xing>=6&&s.f.duishi}
+});
+const all = window.ACHS.all; delete window.ACHS.all; window.ACHS.all = all;
+const ep = window.EPILOGUE;
+window.EPILOGUE = (s, e) => {
+ const L = ep(s, e).map(l => l.replace('那盒粽子的事', '那份折子的事'));
+ if (s.f.duishi && !s.f.xing_dead) L.unshift('青杏和小禄子在宫里过了很多年。每年端午，小禄子都会给长春宫多送一个热馒头。');
+ if (s.f.ev_fei && L.length < 5) L.push('西北角那个白头宫女，后来死在了一个冬天。没有人给她立碑。你让人在她院子里种了一棵树。');
+ return L.slice(0, 5);
+};
+})();
+
+</script>
+<script>
+// 宫灯一盏 · 第二部扩写（宫斗向）：旁人视角番外、宫务权谋、皇帝制衡、配角翻案
+(() => {
+const ST = window.STORY;
+const alive = (s, k) => ({wei: s.f.wei_alive && !s.f.wei_away, xing: !s.f.xing_dead && !s.f.xing_gone && !s.f.xing_free, qiu: s.f.qiu && !s.f.qiu_dead && !s.f.qiu_gone, liu: !s.f.liu_dead})[k];
+Object.assign(window.SCHED2.dark, {'6-3':'dx1','6-5':'dx2','6-7':'dx3','6-9':'dx4','6-11':'dx5','7-1':'dx6','7-3':'dx7','7-5':'dx8','7-7':'dx9','7-9':'dx10','7-11':'dx11'});
+Object.assign(window.SCHED2.love, {'6-3':'lx1','6-6':'lx2','6-8':'lx3','6-10':'lx4','6-12':'lx5','7-2':'lx6','7-4':'lx7','7-6':'lx8','7-8':'lx9','7-10':'lx10','7-12':'lx11'});
+
+Object.assign(ST, {
+ // ================= 凤翎线 =================
+ dx1:{ch:'番外 · 高怀恩',sp:'高怀恩',t:'【番外：这一章，你是高怀恩。】\n\n奴才进宫三十一年，伺候过两位皇上。先帝爱听实话，当今皇上只爱听有用的话。\n\n昨夜皇上批完折子，忽然问奴才：“长春宫最近在做什么？”奴才知道，皇上要的不是答案，是要看奴才站在哪边。\n\n奴才该怎么回？',c:[
+  {t:'一五一十，全都说',r:'奴才说完，皇上点点头：“你是个老实人。”\n\n第二天，长春宫换了两个洒扫太监。顾娘娘见了奴才，笑得和往常一样。奴才后背出了一身冷汗。',s:{sus:2},rel:{gao:-1},go:'@'},
+  {t:'挑无关紧要的说，替她遮一遮',need:s=>s.rel.gao>=3,lock:'高怀恩还不欠你什么',r:'奴才说，顾娘娘近来在抄经，在陪大皇子读书。皇上“嗯”了一声，翻了一页折子。\n\n奴才退出来，在廊下站了很久。这一步迈出去，就收不回来了。',s:{sus:-1},rel:{gao:2},f:{gao_cover:1},go:'@'},
+  {t:'说一半，留一半，看皇上的脸色',r:'皇上听完，沉默了一会儿：“让她们斗。只是别让任何一个，斗赢了。”\n\n奴才终于明白，这宫里所有的女人，不过是皇上手里的几颗棋子。他不在乎谁赢，他在乎的是，永远没有人赢。',s:{wit:1},f:{emp_balance:1},go:'@'}]},
+ dx2:{ch:'凤翎 · 份例',sp:'旁白',t:'惠嫔代掌凤印后，长春宫的份例一个月比一个月少。炭是潮的，绸缎是去年的旧货，连给大皇子的笔墨都短了。\n\n惠嫔见了你，还是笑眯眯的：“内务府说今年开销大，各宫都减了。妹妹体谅。”\n\n可承乾宫的份例，一两都没少。',c:[
+  {t:'调出内务府的账，一笔一笔对',need:s=>s.st.wit>=5,lock:'你还看不透这一层',r:'你对了三天三夜。账面上，长春宫减下来的份例，有一半进了惠嫔娘家的绸缎庄。\n\n你没有声张，只把那几页账抄了一份，收进了妆奁。',s:{power:1},f:{hui_leash:1},go:'@'},
+  {t:'拿自己的银子，买通内务府总管',need:s=>s.st.money>=50,lock:'囊中羞涩',r:'银子递过去，第二个月，长春宫的份例比从前还多。内务府总管跪着说：“往后娘娘这边，奴才亲自盯着。”',s:{money:-50,power:1},go:'@'},
+  {t:'忍着',r:'你让青杏把旧绸缎改成了大皇子的夹袄。宫里都说顾娘娘好性子。只有你知道，这笔账，你记下了。',s:{heart:1},cnt:{revenge:1},go:'@'}]},
+ dx3:{ch:'凤翎 · 萧氏',sp:'萧氏',t:'萧氏被废后，一直幽居在冷宫。你去看她的那天，她正在院子里劈柴，手上全是口子。\n\n她没有行礼，只是看着你：“你来，是想要我身上剩下的那点东西吧。”\n\n“我哥哥流放了，可萧家在禁军里还有旧部。他们认我这张脸。”',c:[
+  {t:'“我要。你要什么？”',need:s=>s.rel.xiao>=0,lock:'她恨你入骨，不会把这点东西给你',r:'萧氏放下斧头：“我要我哥哥活着回京。还有——”她顿了顿，“我要景仁宫那个人，死在我前头。”\n\n你点了头。你们都知道，这不是盟约，是交易。',s:{power:1},rel:{xiao:2},f:{xiao_blade:1},go:'@'},
+  {t:'留着她，迟早是祸患',r:'一个月后，冷宫报上来：萧氏染了风寒，没熬过去。\n\n没有人追问。冷宫里死个人，比御花园里落片叶子还平常。',s:{dark:3,power:1},f:{xiao_dead:1},go:'@'},
+  {t:'给她留些伤药，转身离开',r:'你走到门口，她在身后说：“你会回来的。这宫里的人，最后都会回来找我。”',s:{heart:1},rel:{xiao:1},go:'@'}]},
+ dx4:{ch:'番外 · 秋月',sp:'秋月',route:s=>alive(s,'qiu')?'dx4a':'dx4b'},
+ dx4a:{ch:'番外 · 秋月',sp:'秋月',t:'【番外：这一章，你是秋月。】\n\n奴婢每个月初五要去一趟养心殿后头的小屋，把长春宫的事说给高公公听。说了三年了。\n\n这个月，娘娘让奴婢带一句话过去：娘娘近来身子不好，夜夜咳嗽。可奴婢知道，娘娘昨夜见了镇北侯府的人。\n\n高公公看着奴婢，等奴婢开口。',c:[
+  {t:'说娘娘教的那句',r:'高公公点点头，赏了奴婢一块碎银。奴婢走回长春宫的路上，手心里全是汗。\n\n娘娘在门口等奴婢，只问了一句：“说了？”奴婢说：“说了。”娘娘拍了拍奴婢的手。',rel:{qiu:2},f:{qiu_double:1},go:'@'},
+  {t:'说实话',r:'高公公听完，眯起眼睛：“好丫头。”\n\n奴婢回到长春宫，娘娘什么都没问。可那天晚上，奴婢的被褥被人换成了湿的。奴婢知道，娘娘什么都知道。',s:{sus:3},rel:{qiu:-3},go:'@'},
+  {t:'什么也不说，只磕头',r:'高公公看了奴婢很久：“你这是两边都不想得罪。”他挥挥手让奴婢走了。\n\n奴婢走出那间小屋，才发现自己哭了。',rel:{qiu:1},go:'@'}]},
+ dx4b:{ch:'番外 · 小宫女',sp:'春桃',t:'【番外：这一章，你是长春宫的小宫女春桃。】\n\n奴婢十四岁，进宫才一年。奴婢不懂娘娘们斗来斗去为什么，奴婢只知道，长春宫的人走路都不出声。\n\n今天，承乾宫的嬷嬷塞给奴婢一包银子，让奴婢把娘娘书案上的信，抄一份出来。',c:[
+  {t:'把银子交给娘娘',r:'娘娘看着那包银子，笑了一下，又塞回奴婢手里：“拿着。明天照她说的抄，抄本给我看过再送。”\n\n奴婢不懂。后来奴婢懂了，那份抄本，害了承乾宫的人。',s:{power:1},go:'@'},
+  {t:'收下银子，抄了',r:'三天后，奴婢被发去了浣衣局。娘娘没有罚奴婢，只是让人把奴婢送走了。临走时，掌事姑姑说：“你还小，不懂。在这宫里，背主的人活不长。”',s:{sus:1},go:'@'}]},
+ dx5:{ch:'凤翎 · 选秀',sp:'旁白',t:'又到三年一度的选秀。这一回，皇帝把初选的名册交给了你和裴明姝、惠嫔三人共看。\n\n裴明姝想让她的表妹进来，惠嫔看中了一个老实本分的小官之女。你知道，今天进来的每一个人，往后都是谁的人。',c:[
+  {t:'暗中塞进一个自己挑的姑娘',need:s=>s.st.power>=3,lock:'你手里的人还不够',r:'你挑中的是一个翰林家的庶女，读书多，话少，眼神很静。她入宫那天来给你磕头，你只说了一句：“往后，你听我的。”',s:{power:2,sus:1},f:{own_girl:1},go:'@'},
+  {t:'卖裴明姝一个人情，让她表妹进来',r:'裴明姝的表妹封了常在。裴明姝在宴上举杯，冲你遥遥一敬。',rel:{pei:2},go:'@'},
+  {t:'把三人看中的都撂了牌子',r:'皇帝看着那份几乎空了的名册，笑了：“你倒是不怕得罪人。”他没有怪你，可他看你的眼神，又深了一层。',s:{sus:2,name:1},rel:{pei:-1,hui:-1},go:'@'}]},
+ dx6:{ch:'凤翎 · 命妇',sp:'旁白',t:s=>'正月十五，命妇入宫朝贺。镇北侯夫人坐在最前面，满头珠翠。\n\n'+(s.f.zhu?'你的母亲平阳侯夫人坐在第三排。她看着你，眼里有骄傲，也有担忧。':'你的母亲是七品县令的夫人，按品级，坐在最末一排，几乎看不见。')+'\n\n这些命妇的丈夫，是前朝的半壁江山。',c:[
+  {t:'亲自下座，扶母亲坐到前排',r:s=>s.f.zhu?'满殿命妇都看着。镇北侯夫人的笑容淡了一点。母亲握着你的手，小声说：“别太扎眼。”':'满殿命妇都愣住了。你扶着母亲走过整个大殿，坐到了你身边。有人在背后议论你不懂规矩。你不在乎。',s:{heart:1,name:-1},cnt:{edge:1},go:'@'},
+  {t:'挨个与命妇们敬酒，记住每一张脸',need:s=>s.st.wit>=6,lock:'你还看不透这一层',r:'一圈下来，你记住了谁家的儿子在兵部，谁家的女婿在户部，谁家与裴家不和。宴散时，有三位夫人悄悄托人递了话：往后，愿为娘娘效劳。',s:{power:2},go:'@'},
+  {t:'端坐不动，只在宴后单独召见镇北侯夫人',need:s=>s.f.pei_ally,lock:'你和裴家没有交情',r:'镇北侯夫人跪着给你磕了个头：“小女在宫里，全仰仗娘娘了。”你知道，从今天起，镇北军也有了你的一份。',s:{power:1},rel:{pei:1},go:'@'}]},
+ dx7:{ch:'番外 · 裴明姝',sp:'裴明姝',t:'【番外：这一章，你是裴明姝。】\n\n我十五岁就能拉开三石的弓。父亲说，可惜你是个女儿。\n\n十八岁那年，皇上要镇北侯府表一个忠心。父亲把我送进了宫。临走那天，他没有出来送。\n\n如今我坐在承乾宫里，看着长春宫的灯。那个顾氏，和我一样，都是被送进来的。我该把她当成什么？',c:[
+  {t:'当成对手。这宫里只能赢一个',r:'我把那张写着长春宫人名的纸，钉在了箭靶上。',rel:{pei:-2},go:'@'},
+  {t:'当成同类。也许可以一起赢',r:'那天夜里，我给长春宫送去了一张弓。没有附信。她会懂的。',rel:{pei:3},go:'@'},
+  {t:'当成一把刀。用完就扔',r:'我笑了。父亲教过我，刀要磨快了才好用，用钝了就该换。',rel:{pei:-1},f:{pei_guard:1},go:'@'}]},
+ dx8:{ch:'凤翎 · 旧人',sp:'旁白',route:s=>alive(s,'wei')?'dx8w':alive(s,'xing')?'dx8x':'dx8n'},
+ dx8w:{ch:'凤翎 · 旧人',sp:'温采薇',t:'采薇来长春宫找你，在门口等了很久才被放进来。\n\n她看着满屋子跪着回事的太监宫女，看着案上堆成山的名帖，最后看着你：\n\n“妹妹，你还记得除夕那锅饺子吗？”',c:[
+  {t:'屏退所有人，陪她坐一会儿',r:'你们坐在空荡荡的大殿里，谁也没说话。临走时她说：“你累了就来东配殿。我给你留着门。”',s:{heart:2,dark:-1},rel:{wei:2},go:'@'},
+  {t:'“姐姐，我很忙。”',r:'采薇点点头，什么也没说，走了。你继续看名帖，看到第三张，才发现自己一个字都没看进去。',s:{dark:1},rel:{wei:-2},go:'@'}]},
+ dx8x:{ch:'凤翎 · 旧人',sp:'青杏',t:'青杏给你梳头，梳着梳着，手停了。\n\n“小主，”她还是叫你小主，“奴婢有时候夜里醒过来，想起咱们刚进宫那会儿。您替奴婢担了那个茶盏。”\n\n“那时候的小主，和现在的娘娘，还是一个人吗？”',c:[
+  {t:'握住她的手：“是。”',r:'青杏的眼泪掉在你的头发上。她低下头，继续梳，梳得很慢很慢。',s:{heart:2,dark:-1},rel:{xing:2},go:'@'},
+  {t:'“梳你的头。”',r:'青杏不再说话。那天之后，她再也没问过。',s:{dark:1},rel:{xing:-1},go:'@'}]},
+ dx8n:{ch:'凤翎 · 旧人',sp:'旁白',t:'你一个人在长春宫的东配殿里坐了一下午。这里曾经住过一个会写“岁岁平安”的人。\n\n现在，这里堆满了你收的礼，和别人求你办的事。',c:[
+  {t:'让人把东配殿收拾出来，空着',r:'东配殿空了。每次路过，你都会看一眼。',s:{heart:1},go:'@'},
+  {t:'改成议事的地方',r:'第二天，东配殿挂上了新的帘子。来回事的人进进出出，没有人知道这里从前住过谁。',s:{power:1,dark:1},go:'@'}]},
+ dx9:{ch:'凤翎 · 制衡',sp:'皇帝',t:'皇帝忽然晋了你挑进宫的那个翰林庶女，又晋了裴明姝的表妹，一个月里，两人都成了嫔。\n\n他来长春宫用膳，吃到一半，说：“朕的后宫，不能只有一个声音。”\n\n他说得很平淡，像在说今天的菜咸了。',c:[
+  {t:'退一步：“皇上说得是。”',r:'你交出了一半宫务，让新晋的两位嫔妃分管。皇帝满意地走了。你的势力少了，可他看你的眼神，松了一点。',s:{sus:-3,power:-1},go:'@'},
+  {t:'让新人自己出错',need:s=>s.st.power>=4,lock:'你手里的人还不够',r:'一个月里，一位嫔在太后忌日穿了红，一位嫔的宫女偷了御赐的玉。两人都被降了位。\n\n皇帝什么也没说。他只是又来长春宫用了一次膳，一口菜都没动。',s:{dark:2,power:1,sus:2},go:'@'},
+  {t:'借母家在前朝施压',r:'三天后，前朝有人上折子，说后宫宠幸不均，有违祖制。皇帝把折子摔在你面前：“这是你的意思？”',s:{sus:2,power:2},go:'@'}]},
+ dx10:{ch:'凤翎 · 开蒙',sp:'旁白',route:s=>(s.f.son_heir||s.f.adopt_prince||s.f.hui_ally)?'dx10a':'dx10b'},
+ dx10a:{ch:'凤翎 · 开蒙',sp:'旁白',t:'皇子到了开蒙的年纪，要选一位师傅。\n\n候选的有三个人：一位是翰林院掌院，满腹经纶，是你母家的门生；一位是裴家举荐的武将，教骑射；还有一位，是告老在家的前朝帝师，脾气古怪，谁的面子都不给。',c:[
+  {t:'选母家的门生',r:'师傅每天把皇子学了什么，一字不漏地报给你。皇子背书背得很熟，就是不太爱笑。',s:{power:1},f:{tutor:1},go:'@'},
+  {t:'请那位脾气古怪的帝师',need:s=>s.st.name>=4,lock:'你的名声还请不动他',r:'老帝师来了，第一课就问皇子：“你知道你母亲为你做过什么吗？”\n\n你在帘子后面，攥紧了手里的帕子。',s:{name:2,heart:1},f:{tutor:2},go:'@'},
+  {t:'选裴家的武将',r:'皇子学会了拉弓，晒得黑黑的。裴明姝来看过一次，夸他拉弓的架势像她。',rel:{pei:2},f:{tutor:3},go:'@'}]},
+ dx10b:{ch:'凤翎 · 开蒙',sp:'旁白',t:'大皇子开蒙，惠嫔请了她看中的师傅。你没有插手的份。\n\n你站在上书房外，听着里面传出的读书声，想起了自己小时候。',c:[
+  {t:'送一套文房四宝过去',r:'大皇子收下了，规规矩矩地写了一封谢帖。字写得很工整，一笔一划都像是被人捏着手写的。',rel:{hui:1},go:'@'},
+  {t:'转身离开',r:'读书声在身后渐渐远了。',s:{wit:1},go:'@'}]},
+ dx11:{ch:'凤翎 · 菩萨',sp:'旁白',t:'冷宫那个白头宫女临死前，托人给你带了一句话：\n\n“大皇子的生母柔妃，不是病死的。那年给柔妃送药的，是如今的惠嫔。”\n\n那个从不与人争的菩萨，抱走了一个孩子，也抱走了一条命。',c:[
+  {t:'当殿揭发',need:s=>s.st.power>=4||s.f.hui_leash,lock:'你手里还没有能扳倒她的东西',r:'惠嫔跪在殿上，一句也没辩。只在被拖下去的时候，回头看了大皇子一眼。\n\n大皇子被送到了长春宫。他站在门口，不肯进来。',s:{power:2,dark:1},rel:{hui:-9},f:{adopt_prince:1,hui_down:1},go:'@'},
+  {t:'握在手里，让她从此听你的',r:'你单独召见了惠嫔，只说了“柔妃”两个字。她的脸一下子白了，跪在你脚边，很久没有起来。\n\n从那天起，大皇子的事，你说了算。',s:{dark:2,power:1},f:{hui_leash:1},go:'@'},
+  {t:'这件事，就让它烂在冷宫里',r:'你烧了那张纸条。有些事，知道了也不能说。惠嫔依旧笑眯眯的，你依旧叫她姐姐。',s:{heart:1},go:'@'}]},
+
+ // ================= 海棠线 =================
+ lx1:{ch:'番外 · 宫女',sp:'旁白',route:s=>alive(s,'xing')?'lx1x':alive(s,'qiu')?'lx1q':'lx1c'},
+ lx1x:{ch:'番外 · 青杏',sp:'青杏',t:'【番外：这一章，你是青杏。】\n\n奴婢寅时起，先给娘娘烧水，再去御膳房领早膳。小禄子总在膳盒底下多塞一个热馒头。\n\n今天去领膳的时候，奴婢在夹道里听见两个承乾宫的嬷嬷说话：“……下个月，彤史上的事，就该发作了。”\n\n奴婢手里的膳盒差点掉了。',c:[
+  {t:'跑回去，一字不漏告诉娘娘',r:'娘娘听完，让奴婢再说了一遍，然后摸了摸奴婢的头：“你做得好。”\n\n那天晚上，长春宫的灯亮到了很晚。',rel:{xing:2},f:{warned:1},go:'@'},
+  {t:'先去找小禄子，让他打听清楚',need:s=>s.f.duishi,lock:'',r:'小禄子在承乾宫有个同乡。到了晚上，奴婢把打听来的事，连名字带日子，都告诉了娘娘。',rel:{xing:2},f:{warned:1},cnt:{info:1},go:'@'},
+  {t:'不敢多事，当作没听见',r:'奴婢把膳盒送到娘娘跟前，什么也没说。夜里奴婢睡不着，翻来覆去，听见娘娘在里间咳嗽。',go:'@'}]},
+ lx1q:{ch:'番外 · 秋月',sp:'秋月',t:'【番外：这一章，你是秋月。】\n\n奴婢是养心殿派来的眼睛。这件事，娘娘或许知道，或许不知道。\n\n今天高公公问奴婢：“长春宫最近和谁走得近？”奴婢想了想娘娘这些日子待奴婢的好，又想了想养心殿后头那间小屋。',c:[
+  {t:'替娘娘遮掩过去',r:'奴婢说，娘娘每日只是抄经。高公公看了奴婢很久，没说什么。回去的路上，奴婢觉得脚底下轻飘飘的。',rel:{qiu:2},f:{warned:1},go:'@'},
+  {t:'照实说',r:'奴婢说了。回到长春宫，娘娘正在窗下绣花，抬头冲奴婢笑了一下。奴婢跪下来，哭得说不出话。',s:{sus:2},rel:{qiu:-1},go:'@'}]},
+ lx1c:{ch:'番外 · 宫女',sp:'春桃',t:'【番外：这一章，你是长春宫的小宫女春桃。】\n\n奴婢十四岁，进宫一年。奴婢不懂娘娘们斗什么，只知道长春宫的人走路都不出声。\n\n今天，承乾宫的嬷嬷塞给奴婢一包银子，让奴婢留意娘娘夜里几时睡、跟谁说话。',c:[
+  {t:'把银子交给娘娘',r:'娘娘看着那包银子，笑了一下：“收着吧。她问什么，你就照我教的说。”',f:{warned:1},go:'@'},
+  {t:'收下银子',r:'三天后，奴婢被发去了浣衣局。娘娘没有罚奴婢，只是让人把奴婢送走了。',s:{sus:1},go:'@'}]},
+ lx2:{ch:'海棠 · 座次',sp:'旁白',t:'端午观龙舟，各宫妃嫔在太液池边设座。往年座次是皇后定，今年皇后的位子空着，内务府把排座次的单子送到了你这里。\n\n裴明姝要坐在皇帝左手边，惠嫔说按资历该是她。两边的人都在等你落笔。',c:[
+  {t:'按祖制品级排，谁也不偏',need:s=>s.st.wit>=4,lock:'你还看不透这一层',r:'你翻出了先朝的旧例，一条条写清楚。裴明姝看完单子，冷笑一声，可也挑不出错。惠嫔笑眯眯地谢了你。',s:{name:2},go:'@'},
+  {t:'让裴明姝坐左手边',r:'裴明姝很满意。惠嫔在宴上一直笑着，散席时“不小心”把一杯酒泼在了你的裙子上。',rel:{pei:2,hui:-2},go:'@'},
+  {t:'把单子原样送回内务府：“请皇上定夺”',r:'皇帝看都没看，随手指了一个排法。两边都没得罪，两边也都看轻了你。',s:{sus:-1,name:-1},go:'@'}]},
+ lx3:{ch:'海棠 · 冷宫',sp:'萧氏',t:'你奉旨去冷宫清点废人名册，在最里面那间屋子里，看见了萧氏。\n\n她瘦得几乎认不出来，却还坐得笔直。看见你，她笑了一下：“你来看我笑话？”\n\n“看完了，就听我说一句——裴家那个丫头，比我狠十倍。”',c:[
+  {t:'坐下来，听她说',r:'萧氏说了很多。裴家这些年在北疆虚报军饷，镇北侯在兵部有个女婿，专门替他平账。\n\n“我斗了一辈子，就剩这点东西了。”她说，“你拿去，别让她笑到最后。”',rel:{xiao:2},f:{xiao_hint:1},go:'@'},
+  {t:'让人给她换一床厚被子',r:'你走的时候，萧氏在身后说：“你还是那个心软的人。在这宫里，心软的人都活不长。”',s:{heart:1},rel:{xiao:2},go:'@'},
+  {t:'清点完名册就走',r:'萧氏看着你的背影，没有再开口。',s:{wit:1},go:'@'}]},
+ lx4:{ch:'海棠 · 柳莺',sp:'旁白',route:s=>alive(s,'liu')?'lx4a':'lx4b'},
+ lx4a:{ch:'海棠 · 柳莺',sp:'柳答应',t:'柳莺跪在你面前，求你一件事：\n\n“姐姐，我不想做答应了。教坊司缺一个教曲子的女官，我想去。在那里，唱曲不丢人。”\n\n妃嫔自请降为女官，本朝从未有过。',c:[
+  {t:'替她去求这道恩典',need:s=>s.st.fav>=6||s.st.name>=5,lock:'你在皇上面前，还说不上这句话',r:'皇帝听完，竟笑了：“一个答应，想去教坊？准了。”\n\n柳莺走的那天，换了一身女官的青衣，给你磕了三个头。后来你常听见教坊司那边传来曲子，唱得很好听。',s:{heart:2},rel:{liu:3},f:{liu_free:1},go:'@'},
+  {t:'“傻丫头，这宫里没有回头路。”',r:'柳莺低着头，很久没有说话。她站起来的时候，眼睛是干的。',rel:{liu:-1},go:'@'}]},
+ lx4b:{ch:'海棠 · 柳家',sp:'旁白',t:'神武门外跪着一个瞎眼的老妇人，说要找她的女儿柳莺。侍卫赶了她三次，她跪了三天。\n\n没有人告诉她，柳莺已经死了一年多。',c:[
+  {t:'让人把她扶进来，亲口告诉她',r:'老妇人摸着你的手，听你讲完，没有哭。她说：“莺儿小时候就爱唱，她在宫里，唱过吗？”\n\n你说唱过，唱得很好。',s:{heart:2},go:'@'},
+  {t:'让人送些银子出去，就说柳答应一切都好',r:'老妇人收下银子，在宫门口磕了三个头，摸索着走了。',s:{wit:1},go:'@'}]},
+ lx5:{ch:'番外 · 许瑶',sp:'许瑶',t:'【番外：这一章，你是许瑶。】\n\n我掌彤史三年，又被封了贵人。我写下的每一个日子，都可能要一个人的命。\n\n今夜，裴贵妃又派人来了，让我在长春宫去年的那几页上，“添一笔”。\n\n我研好了墨，笔悬在纸上。',c:[
+  {t:'一笔不添',need:s=>s.rel.yao>=2,lock:'她还没有理由为你冒险',r:'我把笔放下了。裴贵妃的人走的时候说，你会后悔的。\n\n也许吧。可我娘说过，女子也该有一支笔。我不想用它杀人。',rel:{yao:3},f:{yao_ally:1},go:'@'},
+  {t:'添了',r:'我写得很工整。写完，我把那支笔折断了，扔进了炭盆。',rel:{yao:-1},f:{yao_forged:1},go:'@'}]},
+ lx6:{ch:'海棠 · 元宵',sp:'皇帝',t:s=>'元宵夜，皇帝来长春宫坐了一会儿。\n\n'+(s.f.child&&!s.f.child_taken?'他看了看念儿，说：“念儿又长高了。”你说是。':'他看了看窗外的灯，说：“今年的灯不错。”你说是。')+'\n\n然后就没有话了。烛火噼啪响了一声。你们就这样坐着，像两个陌生人。',c:[
+  {t:'说一句真心话',r:'你说：“皇上，臣妾刚进宫那年，在文渊阁替您改过一个错字。”\n\n他想了很久，摇摇头：“朕不记得了。”',s:{heart:1,fav:-1},go:'@'},
+  {t:'说些他爱听的',r:'你说起前朝的捷报，说起太后的忌日该如何操办。他点点头，坐了半个时辰，起身走了。临走时说：“你很懂事。”',s:{fav:1,heart:-1},go:'@'},
+  {t:'什么也不说，陪他坐着',r:'他坐了一盏茶的工夫，起身走了。你吹灭了蜡烛，在黑暗里坐了很久。',s:{wit:1},go:'@'}]},
+ lx7:{ch:'海棠 · 亏空',sp:'旁白',t:s=>(s.f.xieli?'你协理六宫的第二年，账上':'惠嫔协理六宫的账上')+'出了一个窟窿：三千两。\n\n内务府说是去年修缮咸福宫用掉的，可咸福宫的屋顶，至今还漏雨。\n\n账是惠嫔经手的。',c:[
+  {t:'把账呈到御前',need:s=>s.st.wit>=5,lock:'你还看不透这一层',r:'皇帝看完账，只说了一句：“惠嫔年纪大了，歇着吧。”\n\n惠嫔交出了对牌。她来长春宫谢恩，笑得和从前一样：“妹妹好本事。”你后背一阵发凉。',s:{name:2},rel:{hui:-4},go:'@'},
+  {t:'私下找惠嫔，让她自己补上',r:'惠嫔补齐了三千两，拉着你的手说：“妹妹的情，姐姐记下了。”\n\n你不知道她记下的是情，还是仇。',rel:{hui:2},f:{hui_leash:1},go:'@'},
+  {t:'不碰这本账',r:'窟窿一直没有补上。半年后，账上又多了一个。',s:{heart:1},go:'@'}]},
+ lx8:{ch:'番外 · 陆衡',sp:'陆衡',t:'【番外：这一章，你是陆衡。】\n\n我进宫，是为了查师父的死。查到后来，我发现我更想做的，是让长春宫那个人好好活着。\n\n太医院的病亡名册锁在我的柜子里。每个月月底，我都会打开它，看着最后那几行空白。\n\n今夜，院判忽然问我：“陆太医，你最近往长春宫跑得勤啊。”',c:[
+  {t:'“娘娘体弱，微臣分内之事。”',r:'院判笑了笑，没有再问。可第二天，名册柜的锁换了。\n\n我在灯下坐了一夜，把新锁的模子，按在了一块蜡上。',rel:{lu:2},go:'@'},
+  {t:'从此少去长春宫',r:'我开始让别的太医去长春宫请脉。可每次他们回来，我都要问一句：娘娘的咳嗽，好些了吗？',rel:{lu:-1},go:'@'}]},
+ lx9:{ch:'海棠 · 放出',sp:'旁白',route:s=>alive(s,'xing')?'lx9x':alive(s,'qiu')?'lx9q':'lx9n'},
+ lx9x:{ch:'海棠 · 放出',sp:'青杏',t:'按宫规，宫女年满二十五可放出宫去。青杏今年二十五了。\n\n可内务府的放出名册上，没有她的名字。管事太监说：“是惠嫔娘娘的意思，长春宫用惯了的人，不好换。”\n\n你知道，惠嫔是要把你身边的人，攥在她手里。',c:[
+  {t:'拿惠嫔的把柄，换青杏的名字',need:s=>s.f.hui_leash,lock:'你手里没有能让惠嫔松口的东西',r:'第二天，青杏的名字出现在了名册上。她跪在你面前哭：“奴婢不走。”你说：“走。替我看看宫外头。”',s:{heart:2},f:{xing_free:1},go:'@'},
+  {t:'让她自己选',r:'青杏想了一夜，第二天来说：“奴婢不走了。名册上有没有名字，奴婢都不走。”',rel:{xing:2},go:'@'},
+  {t:'算了，留在身边也好',r:'青杏什么也没说。那天晚上，你看见她在御沟边，又放了一片叶子。',s:{wit:1},go:'@'}]},
+ lx9q:{ch:'海棠 · 放出',sp:'秋月',t:'秋月年满二十五，可以放出宫了。可她是养心殿派来的人，放不放，要高怀恩点头。\n\n她跪在你面前：“娘娘，奴婢想出宫。奴婢想给娘修座坟。”',c:[
+  {t:'去求高怀恩',need:s=>s.rel.gao>=2,lock:'高怀恩不会为你开这个口',r:'高怀恩收了你的银子，在名册上添了秋月的名字。秋月走的那天，把一只缝好的布老虎留在了你的枕边。',s:{money:-30,heart:1},f:{qiu_gone:1},go:'@'},
+  {t:'“再等等。”',r:'秋月磕了个头，起身回去干活了。她什么也没说，你却觉得她走路的样子，一下子老了。',go:'@'}]},
+ lx9n:{ch:'海棠 · 放出',sp:'旁白',t:'又一批宫女年满放出。你站在神武门的城楼上，看着她们挎着小包袱，一个个走出去。\n\n有人回头，有人不回头。',c:[{t:'看着她们走远',r:'你想起很多年前的自己，也是挎着一个小包袱，从这扇门走进来的。',s:{heart:1},go:'@'}]},
+ lx10:{ch:'海棠 · 冷宫',sp:'旁白',t:s=>'冷宫报上来：萧氏病重。\n\n'+(s.rel.xiao>=3?'她托人给你带了一句话：“我有东西给你。来晚了，就没了。”':'冷宫的人说，她这几天总是在念叨你的名字。'),c:[
+  {t:'去冷宫见她最后一面',r:s=>s.rel.xiao>=3?'萧氏从枕头底下摸出一叠纸，是她这些年让人偷偷抄下的裴家账目。“我斗不过她了，你替我斗。”\n\n她说完就闭上了眼睛。手里还攥着那件你多年前给她的披风。':'萧氏已经认不清人了。她拉着你的手，叫你“哥哥”。',fx:s=>{if(s.rel.xiao>=3)s.f.xiao_ev=1},s:{heart:1},f:{xiao_dead:1},go:'@'},
+  {t:'替她求一道恩旨，迁出冷宫养病',need:s=>s.st.fav>=7,lock:'你在皇上面前，还说不上这句话',r:'皇帝准了。萧氏被抬出冷宫那天，阳光很好。她眯着眼睛看了很久的天，说：“原来外头是这个样子。”\n\n她又活了一年。',s:{sus:1},rel:{xiao:3},f:{xiao_ev:1},go:'@'},
+  {t:'不去',r:'三天后，萧氏没了。冷宫的人说，她走的时候，一直看着门口。',f:{xiao_dead:1},go:'@'}]},
+ lx11:{ch:'海棠 · 除夕',sp:'旁白',t:s=>{
+   const who=[];if(alive(s,'wei'))who.push('采薇');if(alive(s,'xing'))who.push('青杏');if(alive(s,'qiu'))who.push('秋月');if(s.f.yao_ally)who.push('许瑶');if(s.f.ning_ally&&!s.f.ning_dead)who.push('宁婉');
+   return '又是除夕。长春宫的小厨房里，又支起了一口锅。\n\n'+(who.length?'围在锅边的，有'+who.join('、')+'。人比从前少了，饺子却包得比从前多。':'锅边只有你一个人。你包了一盘饺子，煮好了，摆在桌上，对面放着几双筷子。')+'\n\n窗外落着雪。你想起进宫的第一个除夕。'},c:[
+  {t:'蘸着水，在桌上写“岁岁平安”',r:'写完，水渍很快就干了。可你知道，写过的东西，总会留下点什么。',s:{heart:2},go:'@'},
+  {t:'举起酒杯，敬还活着的人',r:'酒很辣。你一口喝完，没有让任何人看见你的眼睛。',s:{heart:1,wit:1},go:'@'}]}
+});
+
+// —— 新剧情对旧节点的影响 ——
+ST.d11_a.c.splice(1, 0, {t:'让萧氏联络萧家在禁军的旧部',need:s=>s.f.xiao_blade&&!s.f.xiao_dead,lock:'',r:'萧氏只写了一张纸条。当夜，养心殿外换防的禁军，都是认得萧家旗号的老兵。',rel:{xiao:2},f:{lock:1},go:'@'});
+ST.d11s.c.splice(1, 0, {t:'让萧氏联络萧家在禁军的旧部',need:s=>s.f.xiao_blade&&!s.f.xiao_dead,lock:'',r:'萧氏看完那份草稿，笑了：“他连你也要杀？好，我帮你。”当夜，养心殿外换防的禁军，都是萧家的旧部。',rel:{xiao:2},f:{lock:1},go:'@'});
+const reg = ST.d12.c.find(c => c.t.startsWith('扶幼主'));
+reg.need = s => (s.f.son_heir || s.f.adopt_prince || s.f.hui_leash) && s.st.power >= 5;
+const thr = ST.d12.c.find(c => c.t.startsWith('自己坐上去'));
+const thrNeed = thr.need; thr.need = s => thrNeed(s) || (s.f.own_girl && s.st.power >= 8 && darkScore(s) >= 12 && (s.f.lock || s.f.pei_army));
+ST.l12.c.splice(0, 0,
+ {t:'呈上萧氏留下的裴家账目',need:s=>s.f.xiao_ev,lock:'',r:'那叠账目递上去，镇北侯在兵部的女婿当天就下了狱。弹劾你父亲的折子，再没有人提起。\n\n你想起冷宫里那个劈柴的女人。她到底还是赢了裴家一回。',s:{wit:1},rel:{pei:-4},go:'@'},
+ {t:'先发制人：你早知道他们要动彤史',need:s=>s.f.warned,lock:'',r:'裴家的人还没开口，你已经请皇帝调来了彤史原本，又请来了尚宫局的老女史当面核对。\n\n裴家的折子成了一个笑话。',s:{name:1},rel:{pei:-2},go:'@'});
+ST.l6b.c.splice(0, 0, {t:'说出萧氏告诉你的事：裴家要拿彤史做文章',need:s=>s.f.xiao_hint||s.f.warned,lock:'',r:'你没有辩解，只请皇帝问一问许瑶：是谁让她在这一页上“添一笔”的。\n\n许瑶哭着说出了裴贵妃的名字。',rel:{pei:-3},go:'@'});
+const ep = window.EPILOGUE;
+window.EPILOGUE = (s, e) => {
+ const L = ep(s, e);
+ if (s.f.liu_free) L.unshift('柳莺后来做了教坊司的掌乐女官。宫里的新曲子，一半出自她手。');
+ if (s.f.xiao_ev && s.f.route === 'love') L.push('萧氏葬在西山脚下，坟前没有碑。你让人在那里种了一片梅花。');
+ if (s.f.hui_down) L.push('大皇子长大后，一次也没有提起过惠嫔。他只是每年柔妃忌日，独自在佛堂里跪一夜。');
+ return L.slice(0, 5);
+};
+Object.assign(window.ACHS, {
+ eyes:{t:'奴才这双眼睛',d:'以高怀恩的身份，替你遮掩了一回',c:s=>s.f.gao_cover},
+ balance:{t:'离岸平衡',d:'看穿了皇帝的制衡之术',c:s=>s.f.emp_balance},
+ bodhi:{t:'菩萨的另一张脸',d:'揭开了惠嫔的旧事',c:s=>s.f.hui_down||s.f.hui_leash},
+ jiaofang:{t:'女官的青衣',d:'送柳莺去了教坊司',c:s=>s.f.liu_free}
+});
+const all = window.ACHS.all; delete window.ACHS.all; window.ACHS.all = all;
+})();
+
+</script>
+<script>
+// 宫灯一盏 · 时间线与年龄统一（最后加载）
+// 设定：开篇承熙十三年，女主十五岁、皇帝三十五岁、姨母皇后三十八岁；全书跨度十五年（至承熙二十八年）。
+// 先皇后为皇帝原配，薨于承熙二年；妃嫔宫女年龄在十至三十五岁之间，嬷嬷、太监可年长。
+(() => {
+const ST = window.STORY, EVS = window.EVENTS;
+const MAP = [
+ ['承熙三年','承熙十三年'],['承熙四年','承熙十四年'],['承熙五年','承熙十五年'],['承熙六年','承熙十六年'],
+ ['承熙八年正月初一','承熙二十八年正月初一'],['承熙元年','承熙二年'],
+ ['二十年前，先皇后','十多年前，先皇后'],['二十年前给先皇后诊脉','十多年前给先皇后诊脉'],
+ ['景仁宫二十年的账本','景仁宫十几年的账本'],['一桩一桩说了二十年','一桩一桩说了十几年'],
+ ['十六岁那年，你排在','十五岁那年，你排在'],['和十六岁那年，一模一样','和十五岁那年，一模一样'],
+ ['白头宫女的证词','荒院嬷嬷的证词'],['西北角那个白头宫女','西北角荒院的老嬷嬷'],['冷宫那个白头宫女临死前','西北角荒院的老嬷嬷临死前'],
+ ['大皇子八岁，由惠嫔抚养','大皇子十岁，由惠嫔抚养'],['皇子到了开蒙的年纪，要选一位师傅。','皇子到了该换师傅的年纪，要选一位新师傅。'],
+ ['他该长这么高了，该会背诗了','他该长得比你还高了，该读完四书了'],
+ ['新帝年幼，太后垂帘。','新帝年少，太后垂帘。'],['那个孩子坐在龙椅上，脚还够不着地。','那个少年坐在龙椅上，背挺得很直，手却一直在抖。'],
+ ['念儿穿着小小的礼服站在你身边，学着大人的样子磕头。','念儿穿着礼服站在你身边，已经快和你一样高了。他规规矩矩地磕头，像个大人。'],
+ ['看守的老宫女','看守的老嬷嬷'],['老宫女说','老嬷嬷说'],['找看守的老宫女打听','找看守的老嬷嬷打听']
+];
+const fix = x => { if (typeof x !== 'string') return x; for (const [a, b] of MAP) x = x.split(a).join(b); return x; };
+const wrap = x => typeof x === 'function' ? (s => fix(x(s))) : Array.isArray(x) ? x.map(fix) : fix(x);
+const fixNode = n => { if (!n) return; n.t = wrap(n.t); (n.c || []).forEach(c => { c.t = wrap(c.t); c.r = wrap(c.r); c.lock = fix(c.lock); }); };
+Object.values(ST).forEach(fixNode);
+Object.values(EVS).forEach(e => fixNode(e.node));
+Object.values(window.ENDINGS).forEach(e => { e.d = fix(e.d); e.hint = fix(e.hint); });
+Object.keys(window.EV_NAMES).forEach(k => window.EV_NAMES[k] = fix(window.EV_NAMES[k]));
+const ep = window.EPILOGUE; window.EPILOGUE = (s, e) => ep(s, e).map(fix);
+
+// 荒院的老嬷嬷（替换“四十年没见过皇上的白头宫女”）
+EVS.e_feifei.node = {ch:'荒院',sp:'老嬷嬷',t:'你走错了路，到了西北角一处荒了的小院。院里有个头发花白的老嬷嬷在晒被子，五十多岁，背已经驼了。\n\n她说她先帝时就进了宫，伺候过先皇后。先皇后一走，她就被打发到这里看屋子，十多年了，没有一个主子来过。\n\n“先皇后最后那个月的事，”她眯着眼睛看你，“我都记着呢。”',c:[
+ {t:'坐下来，听她说',r:'她说了一下午。说到先皇后最后那个月，景仁宫的人天天往这边跑，送来的东西，她都记得。你一字一句记了下来。临走她说：“十多年了，你是头一个问我话的人。”',s:{heart:1,dark:-1},f:{ev_fei:1},go:'@'},
+ {t:'留下些银子，转身离开',r:'你走出很远，回头看，她还站在院子里，看着你走的方向。',s:{wit:1,money:-5},go:'@'}]};
+
+// 年纪对不上的事件：只在合适的时间段出现
+EVS.e_childword.when = s => !s.f.route;                       // 孩子学说话、学走路：只在第一部
+EVS.e_xingfree.when = s => s.f.route && s.y >= 7 && s.m >= 4;  // 宫女年满二十五方可放出：第二部后段
+})();
+// 皇后被废之后，不再去景仁宫请安
+(() => { const q = window.ACTIONS.find(a => a.id === 'qingan'); q.need = s => !s.f.queen_down; })();
+
+</script>
+<script>
+// 宫灯一盏 · 第七次修订：bug 守卫、五年间隔、四季推进、势力与宫中动向、场景扩写、亦敌亦友、难度平衡
+(() => {
+const ST = window.STORY, EVS = window.EVENTS, A = window.ACTIONS;
+const ix = s => (s.y - 3) * 12 + (s.m - 3);
+const p2 = s => !!s.f.route && ix(s) >= 35;
+const taiAlive = s => ix(s) < 32;
+const xingOk = s => !s.f.xing_dead && !s.f.xing_gone && !s.f.xing_free;
+const weiOk = s => s.f.wei_alive ? !s.f.wei_away : (!s.f.wei_dead && !p2(s));
+const qOk = s => !s.f.queen_down && !s.f.queen_retreat;
+const luOk = s => !s.f.lu_gone && !s.f.lu_dead;
+window.GHELP = {ix, p2, taiAlive, xingOk, qOk, luOk};
+const and = (f, g) => f ? (s => f(s) && g(s)) : g;
+const W = (id, g) => { const e = EVS[id]; const w = e.w; e.w = s => g(s) ? (typeof w === 'function' ? w(s) : (w || 0)) : 0; };
+const C = (id, p) => { const n = ST[id] || EVS[id].node; return n.c.find(c => typeof c.t === 'string' && c.t.startsWith(p)); };
+const rep = (x, a, b) => typeof x === 'string' ? x.split(a).join(b) : Array.isArray(x) ? x.map(y => rep(y, a, b)) : x;
+
+// ================= 1. Bug 守卫 =================
+EVS.e_cold.node.sp = '宫女';
+C('e_sick','请陆太医').need = s => s.f.lu && s.rel.lu >= 1 && luOk(s);
+W('e_poem', qOk); W('e_ning', s => !s.f.ning_dead); W('e_gift', qOk); W('e_account', qOk); W('e_aunt', qOk); W('e_eyes', s => !s.f.queen_down);
+W('e_tribute', s => !s.f.queen_down && !s.f.ning_dead);
+EVS.e_sachet.node.sp = '宫女'; EVS.e_sachet.node.t = rep(EVS.e_sachet.node.t, '青杏不识字', '小宫女不识字'); W('e_sachet', qOk);
+EVS.e_an.node.c.forEach(c => c.r = rep(c.r, '青杏', '身边的宫女'));
+EVS.e_spy.node.sp = '宫女'; EVS.e_spy.node.t = rep(EVS.e_spy.node.t, '青杏把你拉到一边', '贴身宫女把你拉到一边'); W('e_spy', s => !s.f.queen_down);
+W('e_rumor', luOk); W('e_luhelp', s => luOk(s) && !s.f.ning_dead); C('e_luhelp','去求皇后').need = s => s.rel.hou >= 2 && qOk(s);
+W('e_xiao', s => !s.f.xiao_dead); W('e_tai', taiAlive);
+W('e_lantern', s => !s.f.ning_dead || !s.f.ning_in);
+EVS.e_qixi_ok.node.t = '你第一个穿过了七孔针。主位娘娘笑着把一对金针赏给你：“顾妹妹心灵手巧。”'; EVS.e_qixi_ok.node.c[0].rel = {};
+W('e_ningpunish', s => !s.f.ning_dead); C('e_ningpunish','“臣妾这就去').need = s => s.rel.hou >= 2 && qOk(s);
+C('e_childsick','连夜请陆太医').need = s => s.rel.lu >= 1 && luOk(s);
+EVS.e_childword.node.t = EVS.e_childword.node.t.map(x => x.includes('杏杏') ? '念儿会叫人了。他第一个叫的是“娘”，叫得含含糊糊，你却听了一遍又一遍。' : x);
+W('e_hui2', s => !s.f.hui_down); W('e_liu2', s => !s.f.liu_free); W('e_qiu2', s => !s.f.qiu_dead && !s.f.qiu_gone);
+W('e_nian', s => !s.f.xiao_fall && taiAlive(s));
+W('e_xinghome', xingOk); W('e_leaf', xingOk); W('e_duishi', xingOk); W('e_xingfree', xingOk);
+W('e_weinight', weiOk); W('e_kite', weiOk);
+A.find(a => a.id === 'qin').r = rep(A.find(a => a.id === 'qin').r, '青杏说', '宫女们说');
+A.find(a => a.id === 'dadian').r = rep(A.find(a => a.id === 'dadian').r, '你让青杏给', '你让人给');
+A.find(a => a.id === 'yang').r = rep(A.find(a => a.id === 'yang').r, '青杏炖了', '小厨房炖了');
+A.find(a => a.id === 'zhen').r = rep(A.find(a => a.id === 'zhen').r, '你和青杏', '你和宫女们');
+A.find(a => a.id === 'yang').fx = s => { const lu = s.f.lu && s.rel.lu >= 1 && luOk(s); s.st.hp += lu ? 3 : 2; if (lu) s.rel.lu++; if (s.f.poison && lu && s.rel.lu >= 2) { s.f.poison = 0; s._r = '陆衡给你换了方子，又仔细问了你近来的饮食。“娘娘体内的余毒，总算清了。”'; } };
+A.find(a => a.id === 'fo').need = s => s.f.taihou && taiAlive(s);
+ST.lx2.t = s => '端午观龙舟，各宫妃嫔在太液池边设座。往年座次是皇后定，' + (qOk(s) ? '今年皇后称病不出，' : '今年皇后的位子空着，') + '内务府把排座次的单子送到了你这里。\n\n裴明姝要坐在皇帝左手边，惠嫔说按资历该是她。两边的人都在等你落笔。';
+
+// ================= 2. 五年间隔与四季推进 =================
+// 第二部从承熙二十一年春开始，每季一步，终章在承熙二十八年春。
+Object.assign(window.SCHED2.dark, {'6-2':'gap','7-10':'dy1','7-12':'dy2','8-2':'d11','8-5':'d12','8-6':'dfin'});
+delete window.SCHED2.dark['8-1'];
+Object.assign(window.SCHED2.love, {'6-2':'gap','7-11':'ly1','8-2':'ly2','8-4':'l12','8-6':'lfin'});
+delete window.SCHED2.love['8-1'];
+ST.gap = {ch:'五年',sp:'旁白',t:s=>{
+  const L=['五年过去了。'];
+  if(s.f.cold) L.push('你在冷宫里，过了整整五年。院墙上的草绿了五回，又黄了五回。');
+  else L.push('这五年，你在长春宫里，看着新人进来，旧人老去。');
+  if(s.f.queen_down) L.push(s.f.zhu?'姨母在冷宫里住了五年。你一次也没有去看过她，她也一次没有托人带过话。':'废后在冷宫里住了五年。凤印一直由惠嫔代管。');
+  else if(s.f.queen_retreat) L.push('姨母在佛堂里念了五年的经。凤印由惠嫔代管，六宫都在等，等下一个执凤印的人。');
+  else L.push('皇后依旧是皇后。这五年里，她又送走了两个嫔妃。');
+  if(s.f.child&&!s.f.child_taken) L.push('念儿六岁了，开始认字。他写的第一个字，是“娘”。');
+  if(s.f.wei_alive&&!s.f.wei_away) L.push('采薇还住在东配殿，鬓边添了一根白发。她说是给你操心操的。');
+  if(xingOk(s)) L.push('青杏二十二了，是长春宫的掌事宫女，说话做事越来越像一个老嬷嬷。');
+  if(s.f.ning_ally&&!s.f.ning_dead) L.push('宁婉和你，从当年斗得你死我活，到如今隔三差五一起喝茶。宫里人都看不懂。');
+  L.push('皇帝四十一岁了，鬓角有了白。他来后宫的次数越来越少，看人的眼神越来越冷。前朝的风浪一天比一天大，后宫，也要变天了。\n\n你二十三岁。');
+  return L.join('\n\n');},c:[{t:'继续',fx:s=>{s.st.money+=120;s.st.hp=Math.min(10,s.st.hp+2);s.st.sus=Math.max(0,s.st.sus-3);if(!s.f.cold){const sc=s.st.fav+Math.floor(s.st.name/3);if(sc>=4&&s.rank<4)s.rank++;}},go:s=>s.f.route==='dark'?'d1':'l1'}]};
+// 冷宫五年
+ST.d1c.t = '冷宫的墙皮一碰就往下掉。送饭的小太监把碗往地上一搁就走，饭是馊的。\n\n你在这里熬过了五个冬天。第五年开春，一个夜里，有人从门缝里塞进来一张纸条。你凑到月光下看——';
+ST.l1c.t = '冷宫的墙皮一碰就往下掉。送饭的小太监把碗往地上一搁就走，饭是馊的。\n\n你在这里熬过了五个冬天。这五年，墙根下的狗洞里，隔三差五会有人塞进来一个包袱。';
+ST.l1c2.t = '第五年开春，冷宫的门开了。\n\n来传旨的是高怀恩：“裴家的姑娘要进宫了。皇上说，后宫得有个懂事的人，替他看着。”\n\n你明白了。他放你出来，不是因为想起了你，而是因为你还有用。';
+ST.d1a.t = s => (s.f.queen_down ? '皇后被废已经五年，凤印一直由惠嫔方氏代管。谁都没想到会是她——那个从不争的菩萨。' : s.f.queen_retreat ? '姨母去佛堂五年了，凤印一直由惠嫔方氏代管。' : '五年了，皇后依旧端坐景仁宫，凤印在她手里攥得死紧。') + '\n\n你坐在长春宫里，把这些年的人和事在心里过了一遍。从今天起，你不等别人出手了。\n\n第一步，你要……';
+ST.d4.t = rep(ST.d4.t, '大皇子十岁，由惠嫔抚养', '大皇子十六岁，由惠嫔抚养'); ST.d4.t = rep(ST.d4.t, '大皇子八岁，由惠嫔抚养', '大皇子十六岁，由惠嫔抚养');
+
+// ================= 3. 势力 =================
+window.FACTIONS = [
+ {n:'景仁宫',who:()=>'皇后',k:'hou',st:s=>s.f.queen_down?'已废':s.f.queen_retreat?'佛堂清修':'',show:()=>true},
+ {n:'翊坤宫',who:s=>s.f.xiao_fall?'萧氏':'萧贵妃',k:'xiao',st:s=>s.f.xiao_dead?'已故':s.f.xiao_fall?'幽居冷宫':'',show:()=>true},
+ {n:'承乾宫',who:()=>'宁婉',k:'ning',st:s=>s.f.ning_dead?'已故':'',show:s=>s.f.ning_in},
+ {n:'慈宁宫',who:()=>'太后',k:'tai',st:s=>taiAlive(s)?'':'已薨',show:s=>s.f.taihou},
+ {n:'御前',who:()=>'高怀恩',k:'gao',st:()=>'',show:s=>ix(s)>=22},
+ {n:'惠嫔',who:()=>'方惠嫔',k:'hui',st:s=>s.f.hui_down?'获罪':'',show:s=>ix(s)>=11},
+ {n:'镇北侯府',who:()=>'裴明姝',k:'pei',st:()=>'',show:s=>p2(s)&&ix(s)>=37}
+];
+window.STANCE = v => v >= 5 ? '盟友' : v >= 2 ? '亲近' : v >= -1 ? '观望' : v >= -4 ? '提防' : '敌对';
+
+// ================= 4. 宫中动向（每月/每季开头，按势力关系自动发生）=================
+window.NEWS = [
+ {c:s=>!p2(s)&&!s.f.xiao_fall&&s.rel.xiao<=-2,t:'翊坤宫这个月又“忘了”给长春宫发冰。萧贵妃在请安时笑着说：“妹妹年轻，火气旺，用不着。”',s:{hp:-1}},
+ {c:s=>!p2(s)&&!s.f.xiao_fall&&s.rel.xiao<=-4,t:'萧贵妃当众把你的请安帖子退了回来，说字写得太难看。满宫都在传这个笑话。',s:{name:-1}},
+ {c:s=>!p2(s)&&!s.f.xiao_fall&&s.rel.xiao>=2,t:'翊坤宫的宫女悄悄递来一句话：景仁宫最近在打听你家里的事。',cnt:{info:1}},
+ {c:s=>qOk(s)&&s.rel.hou>=3,t:'景仁宫赏下两匹新缎子。送缎子的嬷嬷顺口问了一句：皇上最近，在长春宫都说些什么？',s:{money:10}},
+ {c:s=>qOk(s)&&s.rel.hou<=-2,t:'内务府说你宫里的人手“超了份例”，从长春宫调走了两个洒扫宫女。调令上，盖着景仁宫的印。',s:{power:-1}},
+ {c:s=>qOk(s)&&s.rel.hou<=-4,t:'皇后在请安时说，近来宫里有人行为不检，要各宫自查。说这话的时候，她看着你。',s:{sus:1}},
+ {c:s=>s.f.ning_in&&!s.f.ning_dead&&!s.f.ning_ally&&s.rel.ning<=-2,t:'承乾宫的宁婉在御花园设了诗会，请遍了六宫，唯独漏了长春宫。',s:{name:-1}},
+ {c:s=>s.f.ning_ally&&!s.f.ning_dead,t:'宁婉托人送来一盒点心，盒底压着一张纸条：惠嫔的人，最近常往养心殿跑。',cnt:{info:1}},
+ {c:s=>s.st.fav>=6&&!p2(s),t:'皇帝这个月翻了长春宫三次牌子。消息一传开，各宫送来的贺礼堆了半间屋子——和半屋子的眼睛。',s:{money:15,sus:1}},
+ {c:s=>s.st.fav<=1&&ix(s)>=6,t:'敬事房的人来收绿头牌，说是要换新的。你的那块，没有再送回来。'},
+ {c:s=>s.cnt.info>=3,t:'你在各宫的耳目报上来：有人在暗中收买长春宫的小太监，买的是你每天几时起、几时睡。',s:{wit:1}},
+ {c:s=>s.st.sus>=5,t:'高怀恩来长春宫转了一圈，什么也没说，喝了盏茶就走了。可第二天，你宫门口的侍卫换了人。'},
+ {c:s=>s.st.name>=5,t:'新进宫的小答应们私下都说，长春宫的娘娘最讲道理。有两个，偷偷来给你磕了头。',s:{power:1}},
+ {c:s=>s.st.name<=-1,t:'宫里起了闲话，说长春宫的人眼皮子浅、手脚不干净。你宫里的小宫女出门，被人指指点点。'},
+ {c:s=>s.f.taihou&&taiAlive(s)&&s.rel.tai>=2,t:'太后让嬷嬷给你送来一串沉香念珠：“戴着，压压惊。”宫里人都看见了。',s:{sus:-1}},
+ {c:s=>!s.f.xiao_fall&&ix(s)>=12&&ix(s)<20&&qOk(s),t:'翊坤宫和景仁宫在前朝的父兄，这个月又在朝上吵了起来。后宫请安时，两位娘娘谁也不看谁。'},
+ {c:s=>s.f.xiao_fall&&!s.f.xiao_dead&&!p2(s),t:'萧家倒了。翊坤宫的旧人被各宫瓜分，有一个分到了长春宫，见了你就跪下哭。',cnt:{info:1}},
+ {c:s=>p2(s)&&s.rel.pei<=-2,t:'承乾宫的裴明姝在西苑射柳，箭箭中靶。射完她回头看了长春宫的方向一眼，笑了。',s:{power:-1}},
+ {c:s=>p2(s)&&s.rel.pei>=3,t:'裴明姝派人送来一张北疆的狐皮：“冬天冷，别冻着。”没有别的话。'},
+ {c:s=>p2(s)&&!s.f.hui_down&&s.rel.hui<=-2,t:'惠嫔代掌凤印，这一季长春宫的份例又少了三成。账上写的是“节俭宫用”。',s:{money:-15}},
+ {c:s=>p2(s)&&!s.f.hui_down&&s.rel.hui>=2,t:'惠嫔亲自来长春宫坐了一会儿，说的都是家常。临走前她轻声说：前朝有人在参你父亲。',cnt:{info:1}},
+ {c:s=>p2(s)&&s.rel.gao>=3,t:'高怀恩递来消息：皇上近来夜里睡不好，常常一个人坐到天亮。',s:{wit:1}},
+ {c:s=>p2(s)&&s.rel.gao<=-1,t:'养心殿的赏赐，这一季又绕过了长春宫。高怀恩在廊下遇见你，行礼行得一丝不苟。',s:{fav:-1}},
+ {c:s=>p2(s)&&s.f.route==='dark'&&s.st.power>=4,t:'前朝有三位御史联名上折，说后宫有人结交外臣。折子没有点名，可人人都知道说的是谁。',s:{sus:1}},
+ {c:s=>p2(s)&&s.f.route==='dark'&&s.st.power>=6,t:'内务府、敬事房、慎刑司的管事，这一季都换成了你的人。宫里人见了长春宫的宫女，都要绕道走。',s:{power:1,sus:1}},
+ {c:s=>p2(s)&&s.f.route==='love'&&s.st.fav>=6,t:'皇帝这一季在长春宫留宿了五回。可每次天不亮他就走了，一句多余的话也没有。'},
+ {c:s=>p2(s)&&s.f.child&&!s.f.child_taken,t:'念儿在上书房被别的皇子推了一把，磕破了额头。他回来什么也没说，是伴读太监偷偷告诉你的。'},
+ {c:s=>p2(s)&&s.f.child_taken,t:'你在御花园远远看见了念儿。他跟在别人身后，规规矩矩的，没有回头。',s:{heart:-1}},
+ {c:s=>p2(s)&&xingOk(s),t:'青杏把长春宫上下管得滴水不漏。这一季，有两个想往里塞人的嬷嬷，都被她客客气气地挡了回去。'},
+ {c:()=>true,t:'这阵子宫里难得太平。可越是太平，你越睡不安稳。'}
+];
+
+// ================= 5. 关键场景前的局势铺垫 =================
+const INTRO = {
+ n1_s:'储秀宫的偏殿里挤着六十个秀女。有人在哭，有人在补妆，有人偷偷往引见嬷嬷的袖子里塞银票。\n\n你前头那个姑娘被撂了牌子，出来时脸色煞白，踉跄了一下，没有一个人扶她。\n\n',
+ n1_z:'储秀宫的偏殿里，所有秀女都在偷偷看你。你是皇后的外甥女，是来走过场的——这件事，整个储秀宫都知道。有个姑娘“不小心”踩了你的裙角，说了声对不起，眼里却没有一点歉意。\n\n',
+ n2_s:'分宫的单子贴出来，你被分到最偏的长春宫西配殿。同来的秀女里，有人分到了离养心殿最近的钟粹宫，正被一群人围着道喜。\n\n长春宫没有主位，院子里的海棠没人修剪，枝条乱长着。\n\n',
+ n2_z:'分宫的单子还没贴，内务府已经把长春宫正殿收拾了出来。你知道这是姨母的意思，也知道从今天起，六宫的眼睛都会盯着长春宫。\n\n',
+ n3:'入宫第一个月，你就明白了一件事：在这里，一个茶盏比一个宫女值钱。\n\n',
+ n4_s:'请安的路上，同住一宫的老宫人悄悄提醒你：翊坤宫那位，最见不得新人得脸。你入宫才两个月，已经听说有两个小答应被她罚跪到晕过去。\n\n萧贵妃的哥哥是镇守西北的大将军，皇后的母家是京中望族。两家在前朝斗，后宫也斗。新人进来，要么站队，要么挨打。\n\n',
+ n4_z:'萧贵妃的哥哥是镇守西北的大将军，皇后的母家是你的平阳侯府。两家在前朝斗了十年，后宫也斗了十年。你踏进翊坤宫的那一刻，就成了这场仗里的一枚子。\n\n',
+ n5:'入宫三个月，你还没见过皇帝。钟粹宫那个同期的秀女已经侍寝三回，晋了常在。宫人们看长春宫的眼神，一天比一天轻慢。\n\n',
+ n6:'你得宠的消息传开不过两个月，长春宫的门槛就被踩低了一寸。有来道喜的，有来探口风的，也有专门来看你什么时候倒的。\n\n',
+ k1:'虎圈那件事之后，翊坤宫与景仁宫之间那层窗户纸，薄得一捅就破。宫里人人都在押宝，押谁会先倒。\n\n',
+ t1:'太后不问世事已经十年，可她一句话，皇帝也要掂量三分。六宫都想在寿宴上入太后的眼：萧贵妃备了珊瑚，皇后备了亲手绣的百寿屏风。\n\n',
+ n7:'寿宴上太后多看了你一眼。就这一眼，让你成了好几个人的眼中钉。\n\n',
+ n8_s:'入宫第二年的春天，你已经是常在了。可宫里风声紧，听说开春又要选秀，各宫都在暗暗较劲。\n\n',
+ n8_z:'入宫第二年的春天，你是长春宫主位，是皇后的外甥女，是六宫最不能得罪、也最想扳倒的人。\n\n',
+ x1:'新人入宫，像往一池静水里扔了一块石头。萧贵妃忙着拉拢，皇后忙着试探，每个旧人都在算：这一批里，谁会踩着我上去。\n\n',
+ w1a:'宁贵人入宫不过两个月，已经三次在请安时“无意”提起采薇出身寒微。采薇每次都笑着应了，回到长春宫却一个人坐到半夜。\n\n',
+ bi1:'景仁宫的规矩最严。皇后从不打骂宫人，可犯了错的宫女，总会“自己”去慎刑司领罚，没有一个敢求情。\n\n',
+ n9:'端午之后，长春宫的灯总是灭得很早。采薇的事像一根刺，扎在每个人心里。可皇帝的秋猎照常进行，他甚至没有问起过东配殿。\n\n',
+ n10_s:'采薇出事之后，你在皇后面前跪得更低，笑得更恭顺。皇后看在眼里，终于在这个秋天，向你伸出了手。\n\n',
+ n10_z:'采薇出事之后，你在姨母面前越来越安静。姨母看在眼里，以为你终于懂事了。\n\n',
+ xs:'萧家倒得比所有人想的都快。前朝的折子一夜之间堆满了御案，每一道都要萧大将军的命。翊坤宫的宫人开始偷偷往外搬东西。\n\n',
+ n11:'萧大将军下了诏狱。昔日门庭若市的翊坤宫，如今只剩两个老宫人守门。\n\n',
+ gao1:'新年刚过，宫里起了风声：皇帝嫌后宫用度太大，要裁撤。各宫都在打听，裁的是谁。\n\n',
+ p1a:'入宫第三年，你的位分已经比许多老人都高了。有人说你命好，有人说你手段好，只有你自己知道，每往上走一步，脚下的冰就薄一分。\n\n',
+ p1b:'入宫第三年，你学会了一件事：在这宫里，宠爱来得快，去得更快。\n\n',
+ q1a:'有孕的消息，比你想的传得更快。不到十天，六宫都知道了。\n\n',
+ q1b:'承乾宫的喜讯压了长春宫整整三个月。宁嫔每次请安都扶着腰，走得极慢，像是怕别人看不见。\n\n',
+ liu1:'承乾宫近来失宠，宁嫔急着给皇帝找一个新鲜的玩意儿，好把他的心拴回来。\n\n',
+ g1:'皇后开始清理六宫了。这个月，已经有三个宫的掌事宫女被换掉，换上的都是景仁宫出来的人。下一个，轮到长春宫。\n\n',
+ ny:'慎刑司的事之后，长春宫和承乾宫成了六宫里唯二没被景仁宫换过人的地方。敌人的敌人，有时候比朋友更可靠。\n\n',
+ b1a:'临盆前一个月，长春宫换了三拨稳婆。每一拨都是不同的宫荐来的，每一拨你都不敢信。\n\n',
+ ad1:'念儿满周岁那天，皇帝赏了一把金锁。第二天，景仁宫就派人来，说要给念儿“量量尺寸，做几身冬衣”。\n\n',
+ t2a:'太后病了一个夏天。六宫轮流侍疾，人人都在等，等慈宁宫那扇门关上之后，这宫里会变成什么样子。\n\n',
+ qiu1:'太后病重，宫里人心惶惶。养心殿往各宫添人的旨意，就是在这时候下来的。\n\n',
+ n12:'太后薨了。宫里撤了红，挂满了白。没了慈宁宫压着，景仁宫的手伸得更长了。\n\n',
+ fin:'腊月里，景仁宫的人进出养心殿的次数多了起来。碧痕见了你，不再行礼。你知道，这一场，躲不过去了。\n\n',
+ d2:'后宫平静了五年。新人入宫的消息，像一声惊雷。\n\n',
+ d6:'承乾宫和长春宫斗了一整个秋天，谁也没占到便宜。皇帝冷眼看着，谁也不帮。\n\n',
+ d7a:'你的势力越大，盯着你的眼睛就越多。\n\n', d7b:'你的势力越大，盯着你的眼睛就越多。\n\n',
+ d9a:'前朝的风向变了。皇帝要削兵部的权，宁家首当其冲。\n\n', d9b:'前朝的风向变了。皇帝要削兵部的权，宁家首当其冲。\n\n',
+ d12:'皇帝病了两个季，养心殿外每天都跪满了人。有人来请安，有人来探病，更多的人是来看风向的。\n\n',
+ l2:'协理六宫的第一年，你得罪的人，比过去五年加起来还多。\n\n',
+ l5:'裴明姝入宫后，承乾宫成了六宫最热闹的地方，也成了最危险的地方。\n\n',
+ l8:'那一年，宫里死的人，比过去十年加起来都多。\n\n',
+ l12:'裴家在前朝的势力，已经大到皇帝也要让三分。皇帝不喜欢让。\n\n'
+};
+for (const [id, pre] of Object.entries(INTRO)) { const n = ST[id]; if (!n) { console.warn('intro miss', id); continue; } const t = n.t; n.t = typeof t === 'function' ? (s => pre + t(s)) : pre + t; }
+
+// ================= 6. 亦敌亦友 =================
+ST.n6.c.forEach(c => { if (c.t.startsWith('趁乱')) c.f = Object.assign({}, c.f, {pushed:1}); c.go = 'n6b'; });
+ST.n6b = {ch:'虎圈 · 夜',sp:'萧贵妃',route:s=>s.f.pushed?'n6p':'n6c'};
+ST.n6c = {ch:'虎圈 · 夜',sp:'萧贵妃',t:'当夜，萧贵妃的贴身宫女敲开了长春宫的门，说贵妃请你过去“说几句话”。\n\n翊坤宫里只点了一盏灯。萧贵妃靠在榻上，没有化妆，眼角有细纹。\n\n“今天熊冲上来的时候，本宫跑了。”她看着你，“可你知道皇后在做什么吗？她站在原地，一步没动，看着熊往你那边去。”\n\n“本宫讨厌你。可本宫更讨厌她。”',c:[
+ {t:'“娘娘想说什么？”',r:'萧贵妃笑了一下：“没什么。只是想让你知道，这宫里，最不会跑的那个人，最可怕。”\n\n你走出翊坤宫，夜风很凉。你第一次觉得，萧贵妃也许不是最该怕的那个人。',rel:{xiao:2},f:{xiao_warn:1},go:'@'},
+ {t:'“臣妾只知道，今天娘娘跑得最快。”',r:'萧贵妃的脸一下子沉了下去：“滚。”\n\n你行了礼，退了出来。身后传来茶盏摔碎的声音。',s:{name:1},rel:{xiao:-2},cnt:{edge:1},go:'@'}]};
+ST.n6p = {ch:'虎圈 · 夜',sp:'萧贵妃',t:'当夜，萧贵妃的贴身宫女敲开了长春宫的门。\n\n翊坤宫里只点了一盏灯。萧贵妃看着你，没有让你起身：“今天，是你推的本宫。”\n\n她没有问，是在说。',c:[
+ {t:'“娘娘想怎样？”',r:'萧贵妃慢慢笑了：“本宫想怎样？本宫想让你知道——你推本宫的时候，皇后看见了。她什么也没说。你猜她为什么不说？”\n\n“因为她在等。等你和本宫斗得两败俱伤。”\n\n你走出翊坤宫，手心全是汗。',rel:{xiao:-1},f:{xiao_warn:1},go:'@'},
+ {t:'跪下请罪',r:'萧贵妃看了你很久：“起来吧。本宫不会说出去——说出去，皇后最高兴。”\n\n她挥挥手让你走了。这是你第一次欠萧贵妃一个人情。',rel:{xiao:1},go:'@'}]};
+ST.ny.c.forEach(c => { const g = c.go; c.go = s => (s.f.queen || s.f.owe) && qOk(s) ? 'owe1' : (typeof g === 'function' ? g(s) : g); });
+ST.owe1 = {ch:'人情',sp:'皇后',t:'宁婉前脚刚走，景仁宫的人后脚就到了。\n\n皇后没有绕弯子：“承乾宫那位深夜去长春宫，说了些什么，本宫都知道。”\n\n她给你斟了一杯茶：“妹妹欠本宫的人情，也该还了。明日请安时，你当着六宫的面，说宁嫔私藏外男书信。”',c:[
+ {t:'答应她，出卖宁婉',r:'第二天请安，你说了。宁婉看着你，脸色一点一点白下去。她被降为答应，禁足承乾宫。\n\n皇后在散席时拍了拍你的手：“妹妹是聪明人。”',s:{dark:3},rel:{hou:3,ning:-8},f:{ning_ally:0,ev_ning:0},go:'@'},
+ {t:'答应，但当夜派人给宁婉报信',need:s=>s.st.wit>=6,lock:'你还看不透这一层',r:'宁婉连夜把所有书信都烧了。第二天你在请安时说了，皇后派人去搜，什么也没搜到。\n\n皇后看你的眼神，多了一层东西。宁婉看你的眼神，也是。',s:{wit:1},rel:{hou:-1,ning:2},go:'@'},
+ {t:'“这个人情，臣妾还不起。”',r:'皇后放下茶盏，笑意一点没变：“那妹妹就慢慢还吧。”\n\n第二天，长春宫的份例减了三成。',s:{money:-30},rel:{hou:-4},f:{queen_angry:1},go:'@'}]};
+ST.d8.c.forEach(c => { const g = c.go; c.go = s => s.f.pei_ally ? 'd8b' : g; });
+ST.d8b = {ch:'凤翎 · 真相',sp:'裴明姝',t:'参汤的事过去没几天，裴明姝来了长春宫，屏退了左右。\n\n“那碗参汤，是我向皇上进的言。”她看着你，“皇上问我，顾氏的手是不是伸得太长了。我说是。”\n\n“我得让他觉得，我在防着你。不然，下一碗汤就是给我们两个人的。”',c:[
+ {t:'“下次，先告诉我。”',r:'裴明姝点点头：“好。”她起身走到门口，又回头，“你没问我那碗汤里有没有东西。”\n\n“因为你知道答案。”你说。她笑了。',rel:{pei:2},go:'@'},
+ {t:'从此对她留一手',r:'你笑着谢了她。等她走了，你让人把承乾宫这三个月的出入都查了一遍。',s:{wit:1},rel:{pei:-1},f:{pei_guard:1},go:'@'}]};
+ST.l7a.c.splice(1, 0, {t:'去求裴明姝，让她自己推掉',need:s=>s.rel.pei>=4,lock:'',r:'裴明姝听完，冷笑一声，第二天就跪在养心殿：“臣妾不要别人的孩子。臣妾要自己生。”\n\n皇帝只好作罢。裴明姝出来时经过长春宫，在门口停了一下，没有进来。',s:{sus:1},rel:{pei:1},go:'@'});
+
+// ================= 7. 第二部新增后段剧情 =================
+Object.assign(ST, {
+ dy1:{ch:'凤翎 · 立储',sp:'旁白',t:'前朝终于逼到了明处。二十三位大臣联名上折，请立大皇子为太子。\n\n折子是惠嫔的娘家牵的头，镇北侯府按兵不动，你的母家门生，一个也没有署名。\n\n皇帝把折子留中不发。可所有人都知道，这一局，开了。',c:[
+  {t:'让母家门生上折反驳',need:s=>s.st.power>=4,lock:'你在前朝还没有能说上话的人',r:'第二天，十一位大臣联名上折，说大皇子生母不详，不宜为储。朝堂上吵了整整三天。\n\n皇帝冷眼看着，谁也不帮。',s:{power:1,sus:2},go:'@'},
+  {t:'去见惠嫔，摊开来谈',r:'惠嫔听你说完，沉默了很久：“我只要他活着。谁坐那个位子，我不在乎。”\n\n你不知道她说的是真话，还是她最擅长的那种真话。',rel:{hui:2},f:{hui_ally:1},go:'@'},
+  {t:'按兵不动，看他们斗',r:'朝堂上吵翻了天，你在长春宫里抄经。高怀恩来传话时说：“皇上说，后宫里，就娘娘最沉得住气。”',s:{sus:-2,wit:1},go:'@'}]},
+ dy2:{ch:'凤翎 · 旧账',sp:'碧痕',route:s=>s.f.bihen_turn||s.rel.bi>=3?'dy2b':'dy2x'},
+ dy2b:{ch:'凤翎 · 旧账',sp:'碧痕',t:'碧痕来了。她如今是尚宫局的二把手，穿着女官的青袍，见了你只行半礼。\n\n“当年我替娘娘开了口。”她说，“如今尚宫局的掌事姑姑要告老，我想要那个位子。”\n\n“娘娘若不给，我手里，也还有一些娘娘的事。”',c:[
+  {t:'给她',r:'碧痕做了尚宫局掌事。她第一天上任，就把长春宫的份例提了一等。你们都知道，从今往后，谁也离不开谁。',s:{power:1},rel:{bi:2},go:'@'},
+  {t:'“你在威胁本宫？”',need:s=>s.st.power>=5,lock:'你的势力还压不住她',r:'碧痕看着你，第一次露出了怕的神色。她跪下来磕了个头，再也没提过这件事。\n\n可你知道，一条被踩过的蛇，是会记仇的。',s:{dark:2},rel:{bi:-3},go:'@'},
+  {t:'答应她，转头让她出个错',r:'一个月后，碧痕被查出私吞尚宫局的绸缎，发去了浣衣局。她被拖走时，冲着长春宫的方向，笑了。',s:{dark:3,sus:1},rel:{bi:-6},go:'@'}]},
+ dy2x:{ch:'凤翎 · 旧账',sp:'旁白',t:'冷宫里有人递出一封血书，状告长春宫当年构陷废后。\n\n信没有署名，字迹歪歪扭扭，可里面说的每一件事，都真得让你后背发凉。\n\n信先到了高怀恩手里。',c:[
+  {t:'让高怀恩把信烧了',need:s=>s.rel.gao>=3,lock:'高怀恩不会为你冒这个险',r:'高怀恩当着你的面把信烧了：“娘娘，奴才这是第二回了。”',rel:{gao:1},go:'@'},
+  {t:'查出是谁写的',need:s=>s.cnt.info>=3,lock:'你在宫里的耳目还不够',r:'写信的是冷宫里一个疯了的老宫人，当年在景仁宫当差。三天后，她被发现死在了井边。\n\n不是你下的手。可也没有人会信。',s:{sus:2,dark:1},go:'@'},
+  {t:'由它去',r:'信递到了御前。皇帝看完，什么也没说，只是那一季，再也没来过长春宫。',s:{sus:3,fav:-2},go:'@'}]},
+ ly1:{ch:'海棠 · 盟',sp:'裴明姝',t:'裴明姝深夜来了长春宫。她没有带宫女，身上还带着夜里的寒气。\n\n“皇上要削我父亲的兵权了。”她开门见山，“下一个，是你父亲。惠嫔的娘家，在前朝替皇上递刀子。”\n\n“你我斗了这么多年，斗到最后，便宜的是谁？”',c:[
+  {t:'“你想怎么样？”',r:'裴明姝说了她的打算：惠嫔经手的宫务账，她手里有一半，你手里有一半。合在一起，够惠嫔娘家吃一壶。\n\n你们在灯下对了一夜的账。天亮时，她把她那一半留给了你。',rel:{pei:3},f:{pei_deal:1},go:'@'},
+  {t:'“我信不过你。”',r:'裴明姝点点头：“我也信不过你。所以我来了。”她站起来，“你想好了，来承乾宫找我。”',rel:{pei:1},go:'@'},
+  {t:'转头把这件事告诉皇帝',r:'皇帝听完，看了你很久：“你倒是忠心。”\n\n第二天，裴大将军被召回京城述职。裴明姝在宫道上遇见你，什么也没说，只是看了你一眼。',s:{fav:2,dark:2},rel:{pei:-6},go:'@'}]},
+ ly2:{ch:'海棠 · 天心',sp:'皇帝',t:'皇帝召你去养心殿，屏退了所有人。他瘦了很多，咳嗽的时候，要扶着桌角。\n\n“裴家的事，你知道多少？”他问。\n\n“朕要你替朕看着承乾宫。她每天见了谁，说了什么，朕都要知道。”',c:[
+  {t:'“臣妾遵旨。”',r:'从那天起，你每个月都要去一趟养心殿，把承乾宫的事说给皇帝听。你说的每一句都是真的。你只是挑着说。',s:{fav:2,wit:1},rel:{pei:-1},go:'@'},
+  {t:'“臣妾不擅此道，怕误了皇上的事。”',r:'皇帝看着你，眼神一点一点冷下来：“你是第一个跟朕说‘不’的人。”\n\n他没有罚你。可你知道，从今往后，你在他心里，和裴明姝是一样的了。',s:{sus:3,heart:1},go:'@'},
+  {t:'答应，再把这件事告诉裴明姝',need:s=>s.rel.pei>=4,lock:'你和她还没到这一步',r:'裴明姝听完，沉默了很久：“那你就照实说。说我每天骑马射箭，见的都是马夫。”\n\n你们一起编了一年的“实话”。皇帝很满意。',s:{fav:1},rel:{pei:3},go:'@'}]}
+});
+// 裴氏账目可以在风暴中派上用场
+ST.l12.c.splice(0, 0, {t:'把你和裴明姝合起来的账，递到御前',need:s=>s.f.pei_deal,lock:'',r:'账递上去的第二天，惠嫔的兄长被革职查办。皇帝看着那本账，问你：“这是你一个人查的？”\n\n你说是。你没有提裴明姝。他也没有再问。',s:{wit:1},rel:{pei:2,hui:-4},go:'@'});
+
+// ================= 8. 难度平衡 =================
+ST.l10.route = s => {
+ if (!s.f.infected) return 'l10a';
+ const doc = s.rel.lu >= 3 && luOk(s);
+ if (!doc && s.st.hp < 6) return 'l10d';
+ return 'l10r';
+};
+ST.l10r = {ch:'海棠 · 病',sp:'旁白',t:s=>'照顾春桃之后的第十天，你发起了高热。\n\n'+(s.rel.lu>=3&&luOk(s)?'陆衡守了你七天七夜，换了四张方子。':'你咬着牙，一碗一碗地灌苦药。')+'\n\n第十五天，烧退了。你瘦得脱了形，可你活下来了。',c:[{t:'继续',s:{hp:-3},f:{infected:0},go:'l10a'}]};
+ST.l10d.t = '照顾春桃之后，你开始咳嗽，起初只是夜里，后来白天也咳，咳出了血。\n\n太医来了三拨，开了三张方子，都说是时疫的余毒入了肺腑。你的身子本就虚，经不起了。\n\n照顾春桃的那七天，你一点也不后悔。你只是有点遗憾，还有好多事，来不及做了。';
+EVS.e_wind = {w:s=>(s.st.fav>=8||s.st.power>=6)?3:0,node:{ch:'树大招风',sp:'旁白',t:['六宫难得地齐心了一回：几位娘娘联名上书，说长春宫恃宠生骄，坏了宫规。领头的人，你昨天还一起喝过茶。','请安时，所有人都对你格外客气。客气得像在送别。散了之后，你才听说，她们昨夜在承乾宫聚了一整晚。'],c:[
+ {t:'收敛锋芒，主动请辞几样差事',r:'你交出了几样宫务，又在皇帝面前说了几句软话。风头过去了，你的位置还在，只是不再是最高的那一个。',s:{fav:-2,sus:-2,power:-1},go:'@'},
+ {t:'硬扛，一个个找回来',r:'你一个个去拜访了联名的人。有的被你说服了，有的被你吓住了，还有两个，从此成了死敌。',s:{name:1,sus:2},go:'@'},
+ {t:'找出领头的人，拆散她们',need:s=>s.st.wit>=7,lock:'你还看不透这一层',r:'你查出领头的人是谁，又查出她许了其他人什么好处。你把这些好处，一样一样地，许得更多。\n\n三天后，联名的人散了一半，剩下一半开始互相猜忌。',s:{wit:1,power:1},go:'@'}]}};
+})();
+
+</script>
+<script>
+// 宫灯一盏 · 第八次修订：补足篇幅（场景铺垫、事件引子、终章回顾）与猜忌缓冲
+(() => {
+const ST = window.STORY, EVS = window.EVENTS, G = window.GHELP;
+const pre = (n, p) => { if (!n) return; const t = n.t; const P = s => typeof p === 'function' ? p(s) : p; n.t = typeof t === 'function' ? (s => P(s) + t(s)) : Array.isArray(t) ? (s => P(s) + t[Math.floor(Math.random() * t.length)]) : (s => P(s) + t); };
+
+// —— 更多场景铺垫 ——
+const MORE = {
+ h1s:'入宫半年，你学会了在每个月初一数月例银子，也学会了把最好的那支簪子收起来，只在见皇上时戴。\n\n',
+ h1z:'入宫半年，长春宫的门槛被踩得很低。来的人都叫你“贵人”，背地里叫你“皇后的人”。\n\n',
+ y1a:'这一年，你见过了翊坤宫的狠，见过了景仁宫的笑，也见过了虎圈里那头熊。你还活着，采薇也还活着。\n\n',
+ y1b:'这一年，你见过了翊坤宫的狠，见过了景仁宫的笑，也学会了在雨里低头。只是低头的代价，比你想的重。\n\n',
+ hui1:'萧贵妃和皇后斗得正凶，后宫里谁都要站队。只有一个人，好像从来不站——\n\n',
+ c1:'亲蚕礼是一年里唯一由皇后主持、六宫都要到场的大典。在这里出一点错，就是天下皆知的错。\n\n',
+ w2_x:'端午是驱五毒的日子。可这宫里的毒，从来不在草丛里。\n\n',
+ w3a:'东配殿的药味，飘了整整一个夏天。\n\n', w3b:'东配殿的药味，飘了整整一个夏天。\n\n',
+ lu1:'这一年的倒春寒格外长，太医院忙得脚不沾地。只有陆衡，每隔三天必来长春宫一趟。\n\n',
+ sk1:'这一年，宫里接连没了两个孩子，一个是承乾宫的，一个是钟粹宫的。皇帝在早朝上发了一通脾气，回来就病倒了。\n\n',
+ b1b:'这一年，你没有孩子，却比有孩子的人活得更累。人人都在算你还有几年好光景。\n\n',
+ t2b:'太后病了一个夏天。你去慈宁宫请过几次安，都被嬷嬷挡在门外。\n\n',
+ d1c:'',
+ d3:'裴明姝入宫之后，承乾宫成了六宫最热闹的地方。可宫里谁都知道，热闹的地方，最容易死人。\n\n',
+ d4:'前朝的风，终于刮进了后宫。\n\n',
+ d5a:'这一年冬天来得早。冷宫那边，已经三天没有人去送炭了。\n\n',
+ d5b:'你以为扳倒一个人，路就宽了。可这宫里，倒下一个，总会有另一个站起来。\n\n',
+ d10a:'皇帝的身子一年不如一年。前朝在押太子，后宫在押太后。你知道，再等下去，等来的只会是一碗参汤，或者一条白绫。\n\n',
+ l1a:'五年里，裴家在北疆连打了三场胜仗。裴大将军的女儿要进宫的消息，比圣旨来得还快。\n\n',
+ l3:'裴明姝入宫第一天，就把一个嚼舌根的小太监罚去了慎刑司。六宫都在看，看长春宫会怎么接这一招。\n\n',
+ l4w:'这一年夏天，宫里死了一个答应，疯了一个常在。你和采薇守着长春宫的门，像守着最后一块干净的地方。\n\n',
+ l4n:'这一年夏天，承乾宫的宁婉被裴明姝压得喘不过气。她来长春宫的次数，越来越多了。\n\n',
+ l6a:'彤史，是宫里最不起眼、也最要命的一本册子。谁哪天承宠、哪天有孕，都在上面。改一笔，就是一条命。\n\n',
+ l6b:'彤史，是宫里最不起眼、也最要命的一本册子。谁哪天承宠、哪天有孕，都在上面。改一笔，就是一条命。\n\n',
+ l7a:'皇帝老了，越来越喜欢把后宫当成棋盘。他挪一颗子，从不问那颗子疼不疼。\n\n',
+ l7b:'皇帝老了，越来越喜欢把后宫当成棋盘。他挪一颗子，从不问那颗子疼不疼。\n\n',
+ l7c:'皇帝老了，越来越喜欢把后宫当成棋盘。他挪一颗子，从不问那颗子疼不疼。\n\n',
+ l9q:'秋月在长春宫待了整整十年。十年里，她往养心殿走过一百二十次。\n\n',
+ l10a:'时疫过去了，宫里少了很多人，也空出了很多位子。有人在哭，有人已经在笑了。\n\n',
+ l11a:'这些年，陆衡的鬓角也白了。他还是每隔几天来请一次脉，从不多说一句话。\n\n'
+};
+for (const [id, p] of Object.entries(MORE)) if (p) pre(ST[id], p);
+
+// —— 随机事件的引子：让每件事都落在势力格局里 ——
+const EVPRE = {
+ e_sum:s=>s.st.fav>=6?'六宫都在数皇帝这个月去了谁那里几回。长春宫，又多了一回。\n\n':'',
+ e_cold:'入冬以后，各宫的份例都是看人下菜碟。得宠的宫里炭堆成山，失势的宫里冷得像冰窖。\n\n',
+ e_home:'后宫和前朝，从来只隔着一道宫墙。\n\n',
+ e_sick:'宫里的病，一半是天时，一半是人心。\n\n',
+ e_poem:'赏花会上，诗写得好不好不要紧，要紧的是谁先开口、谁替你说话。\n\n',
+ e_ning:'承乾宫和长春宫的梁子，宫里人尽皆知。\n\n',
+ e_feifei:'',
+ e_an:'在这宫里，主动送上门的好处，十有八九带着钩子。\n\n',
+ e_spy:'',
+ e_rumor:'宫里的流言，从来不需要真相，只需要一个开头。\n\n',
+ e_plum:'',
+ e_steal:'一个宫女犯了错，怎么罚，六宫都在看。罚轻了是纵容，罚重了是刻薄。\n\n',
+ e_paint:'',
+ e_gift:'景仁宫的赏赐，从来不是白给的。\n\n',
+ e_tai:'',
+ e_luhelp:'太医院的事，向来是后宫斗争的延伸。\n\n',
+ e_account:'掌了账，就是掌了一半的六宫。\n\n',
+ e_ningpunish:'位分高一级，就能压死人。\n\n',
+ e_angry:'前朝的仗打输了，后宫也要跟着受罪。\n\n',
+ e_oldeunuch:'',
+ e_childsick:'在这宫里，孩子生病，从来不只是生病。\n\n',
+ e_library:'',
+ e_aunt:'',
+ e_eyes:'',
+ e_bi2:'',
+ e_gao2:'御前的人，是这宫里最贵的消息。\n\n',
+ e_hui2:'',
+ e_wind:''
+};
+for (const [id, p] of Object.entries(EVPRE)) if (p && EVS[id]) pre(EVS[id].node, p);
+
+// —— 终章前的十五年回顾 ——
+const recap = s => {
+ const L = ['你想起十五岁那年，储秀宫外的海棠。'];
+ if (s.f.wei_dead) L.push('采薇抄了七遍的《女诫》，你一直收着。'); else if (s.f.wei_alive) L.push('采薇还在，鬓边的白发比你多。');
+ if (s.f.xing_dead) L.push('青杏那方绣着歪梅花的帕子，压在妆奁最底下。'); else if (s.f.xing_free) L.push('青杏出宫了，前年托人捎来一双给念儿的虎头鞋。'); else if (G.xingOk(s)) L.push('青杏还守在门外，像当年一样。');
+ if (s.f.queen_down) L.push(s.f.killed_queen ? '冷宫那口井已经封了，你从不从那边走。' : '冷宫里那个人，你很久没有想起了。'); else if (s.f.queen_retreat) L.push('佛堂里的木鱼声，隔着几道宫墙也听得见。'); else L.push('景仁宫的灯，十五年来从没熄过。');
+ if (s.f.liu_dead) L.push('柳莺的曲子，宫里已经没有人会唱了。');
+ if (s.f.child && !s.f.child_taken) L.push('念儿十三岁了，读书的声音隔着窗子传进来。'); else if (s.f.child_taken) L.push('念儿十三岁了，叫别人母妃。');
+ L.push('三十岁的你，坐在长春宫里。十五年，像一场很长的雪。');
+ return L.join('') + '\n\n';
+};
+pre(ST.dfin, recap);
+pre(ST.lfin, recap);
+
+// —— 猜忌缓冲：第一次触顶时降罪而不赐死 ——
+ST.susw = {ch:'降罪',sp:'高怀恩',t:s=>'高怀恩带着一道口谕来了长春宫，站在院子里宣的，声音不大，满宫都听得见：\n\n“'+(s.f.route?'顾氏':'顾氏')+'近来行止失当，着即降一级，闭门思过。”\n\n他宣完旨，压低声音说了一句：“娘娘，皇上这回是给您留了余地。再有下一回……”\n\n他没有说完。',c:[
+ {t:'跪下领旨',r:'你跪着接了旨。那一季，长春宫的门没有开过。可你知道，你还活着，就还有机会。',s:{fav:-2},fx:s=>{s.st.sus=6;s.rank=Math.max(0,s.rank-1);s.f.grounded=(s.f.grounded||0)+1},go:'@'},
+ {t:'托高怀恩带一句话给皇上',need:s=>s.rel.gao>=2,lock:'高怀恩不会替你开这个口',r:'你只托他带了一句话：“臣妾知错。”\n\n第二天，降级的旨意改成了罚俸半年。高怀恩来时说：“娘娘这句话，说得好。”',s:{money:-40},rel:{gao:1},fx:s=>{s.st.sus=6},go:'@'},
+ {t:'请盟友在皇上面前替你说话',need:s=>s.rel.pei>=5||s.rel.hui>=5||(s.rel.hou>=5&&G.qOk(s))||s.rel.ning>=5,lock:'没有哪一方肯在这时候替你出头',r:'有人替你说了话。降级免了，可这个人情，你要拿别的东西还。',fx:s=>{s.st.sus=7},go:'@'}]};
+})();
+
+</script>
+<script>
+// 宫灯一盏 · 第九次修订：采女开局、储秀宫初选复选、殿选定位分与封号、落选结局
+(() => {
+const ST = window.STORY;
+window.ORIGINS.guan.rank = 0; window.ORIGINS.zhu.rank = 0;
+window.ORIGINS.guan.f = Object.assign({}, window.ORIGINS.guan.f, {cainv:1});
+window.ORIGINS.zhu.f = Object.assign({}, window.ORIGINS.zhu.f, {cainv:1});
+window.ORIGINS.guan.d = '江南小户，无依无靠。殿选若得青眼，可封答应；若得赐封号，便是有封号的答应。';
+window.ORIGINS.zhu.d = '平阳侯嫡女，母亲是皇后的亲妹妹。殿选之后，至少是常在，得体些便是贵人。';
+window.SCHEDULE['3-3'] = 'x0';
+const set = (rank, feng) => s => { s.rank = rank; s.feng = feng || ''; s.f.cainv = 0; };
+
+Object.assign(ST, {
+ x0:{ch:'储秀宫 · 初选',sp:'旁白',t:s=>s.f.zhu
+  ?'承熙十三年二月，你以采女的身份入了储秀宫。你是县主，本可以单住一间，可姨母说要避嫌，让你和别的秀女一样睡大通铺。\n\n六十个姑娘挤在一处，每天卯时起，跟着教习嬷嬷学走路、学跪、学怎么低头。所有人都知道你是谁，所有人都在看你出错。\n\n第三天早上，你发现自己的鞋被人剪开了一道口子。点卯就在一刻钟后。穿破鞋去，是失仪；不去，是怠慢。'
+  :'承熙十三年二月，你以采女的身份入了储秀宫。\n\n六十个姑娘挤在一间大通铺里，每天卯时起，跟着教习嬷嬷学走路、学跪、学怎么低头。有人带了整箱的金银来打点，你只带了母亲缝的两双鞋。\n\n第三天早上，你发现其中一只鞋被人剪开了一道口子。点卯就在一刻钟后。穿破鞋去，是失仪；不去，是怠慢。',c:[
+  {t:'飞针走线，把口子缝成一朵花',need:s=>s.st.art>=1,lock:'你的针线活还不够快',r:'你缝得手指都扎破了，赶在最后一刻进了院子。教习嬷嬷低头看见你鞋面上那朵歪歪扭扭的梅花，什么也没说，只在名册上你的名字旁边点了一个点。\n\n后来你才知道，那是“心灵手巧”的意思。',s:{art:1},go:'x0b'},
+  {t:'光着脚去点卯，当众请嬷嬷做主',r:'满院子的秀女都看着你。教习嬷嬷看了看你手里的破鞋，又看了看你：“谁干的？”\n\n没有人出声。可从那天起，再也没人敢动你的东西。也从那天起，所有人都记住了你。',s:{name:1},cnt:{edge:1},go:'x0b'},
+  {t:'向同铺的姑娘借一双鞋',r:'睡在你旁边的姑娘二话不说，把自己的鞋递了过来，小声说：“我叫温采薇，苏州来的。鞋大了些，你塞点棉花。”\n\n那双鞋有点大，你却穿着走完了整整一个月的规矩。',rel:{wei:2},go:'x0b'}]},
+ x0b:{ch:'储秀宫 · 复选',sp:'旁白',route:s=>s.f.zhu?'x0z':'x0g'},
+ x0g:{ch:'储秀宫 · 复选',sp:'旁白',t:'复选前一夜，通铺上一个姑娘忽然哭起来，说她娘给的玉镯丢了，求嬷嬷搜所有人的包袱。\n\n搜到你的时候，镯子就躺在你的包袱里。\n\n满屋子的人都看着你。复选前出这种事，是要直接撂牌子的。',c:[
+  {t:'请嬷嬷看包袱的结',need:s=>s.st.wit>=1||s.st.art>=2,lock:'你一时想不出辩白的法子',r:'“嬷嬷请看，我的包袱打的是江南的双环结，现在这个是单结。有人动过。”\n\n嬷嬷看了看结，又看了看那个哭着的姑娘。那姑娘的脸，一点一点白了。第二天，她被送出了宫。',s:{wit:1,name:1},go:'n1'},
+  {t:'看向温采薇',need:s=>s.rel.wei>=1,lock:'这里还没有人肯为你作证',r:'采薇站了出来：“她一晚上都和我在一处，没离开过。”她的声音在抖，却说得很清楚。\n\n嬷嬷没有再追究。那天夜里，你们俩缩在一个被窝里，谁也睡不着。',rel:{wei:2},go:'n1'},
+  {t:'塞给嬷嬷一锭银子',need:s=>s.st.money>=15,lock:'囊中羞涩',r:'嬷嬷把银子收进袖子里，说镯子“许是掉进去的”，这事就算了。\n\n你保住了名字，也第一次明白：在这宫里，银子比道理好使。',s:{money:-15,dark:1},go:'n1'},
+  {t:'跪下：“不是我拿的。”',r:'没有人信你，也没有人不信你。嬷嬷在名册上你的名字旁边，画了一个圈。\n\n你不知道那个圈是什么意思。殿选那天，你才会知道。',s:{fav:-1},go:'n1'}]},
+ x0z:{ch:'储秀宫 · 复选',sp:'旁白',t:'复选前一夜，通铺上一个姑娘忽然哭起来，说她娘给的玉镯丢了。嬷嬷搜遍了所有人的包袱，唯独没有搜你的——没人敢搜县主的包袱。\n\n镯子最后在另一个姑娘的枕头底下找到了。那姑娘生得极好，是这一批秀女里最出挑的一个。她哭着喊冤，第二天一早还是被送出了宫。\n\n后来你听景仁宫的宫女说漏了嘴：镯子是皇后的人放的，为的是给你“腾个位子”。',c:[
+  {t:'托人给那姑娘家里送一笔银子',need:s=>s.st.money>=30,lock:'囊中羞涩',r:'银子送出去了，没有署名。你不知道她会不会恨你。你只知道，自己欠了一个素不相识的人。',s:{money:-30,heart:1,dark:-1},go:'n1'},
+  {t:'去问姨母',r:'姨母正在修剪一盆兰花，听完只说了一句：“阿{字}，在这宫里，不是你踩别人，就是别人踩你。姨母替你踩了，你该谢我。”\n\n剪刀咔嚓一声，剪掉了一枝开得最好的花。',rel:{hou:-1},f:{aunt_know:1},go:'n1'},
+  {t:'当作不知道',r:'你把这件事咽了下去。复选那天，你站在最前面，再也没有人比你更出挑。',s:{dark:1},go:'n1'}]}
+});
+
+// —— 殿选：定位分、封号与落选 ——
+ST.n1_s.c = [
+ {t:'“略识几个字，不敢称读书。”',r:'规矩、稳妥、挑不出错。皇后在一旁微微点头。\n\n御座上的人说了一个字：“留。”\n\n你被封为答应。',s:{name:1,wit:1},rel:{hou:1},fx:set(0),go:'n2'},
+ {t:'“读过《山海经》，最喜欢里头会唱歌的鸟。”',r:'皇帝终于抬起头，笑出了声：“会唱歌的鸟……那就叫‘灵’吧。”\n\n你被封为灵答应。站在他身侧的萧贵妃，笑意淡了。一个答应得了封号，这是今年头一个。',s:{fav:2,art:1},rel:{xiao:-2},cnt:{edge:1},fx:set(0,'灵'),go:'n2'},
+ {t:'故意答错，想落选回家',r:'你答得颠三倒四。皇帝皱了皱眉，摆摆手：“撂牌子。”\n\n你退出殿外，腿一软，差点跪在台阶上。不知道是怕，还是高兴。',go:'E:jia'}];
+ST.n1_z.c = [
+ {t:'“臣女顾{字}，叩见皇上。”端庄行礼',r:'皇后满意地点头。皇帝的目光在你身上停了一瞬，又移开了——他看的不是你，是你身后的顾家。\n\n“留。封贵人。”',s:{name:1},rel:{hou:1},fx:set(2),go:'n2'},
+ {t:'“臣女是顾{字}，不是谁的外甥女。”',r:'殿里静了一瞬。皇帝挑了挑眉，竟笑了：“有意思。”皇后的笑容，僵在了脸上。\n\n“留。封常在。”皇后原本替你求的是贵人。',s:{fav:2,sus:-1},rel:{hou:-2},cnt:{edge:1},fx:set(1),go:'n2'},
+ {t:'低头不语，等姨母替你开口',r:'皇后笑着说：“这孩子腼腆。”皇帝“嗯”了一声：“那就先封个常在，磨磨性子。”',s:{wit:1},rel:{hou:1},fx:set(1),go:'n2'},
+ {t:'“臣女不愿入宫。”',r:'满殿的人都愣住了。皇后的脸色白了又青。\n\n皇帝看了你很久，慢慢说：“撂牌子。”\n\n你走出储秀宫的那一刻，还以为自己赢了。',rel:{hou:-5},go:'E:heqin'}];
+ST.n2_s.t = ST.n2_s.t.replace('你被封为答应，分到偏僻的长春宫西配殿。', '你被封为{封}，分到偏僻的长春宫西配殿。');
+ST.n2_z.t = ST.n2_z.t.replace('你直接被封为贵人，赐住长春宫正殿，成了一宫主位。', '你被封为{封}，赐住长春宫正殿。长春宫没有主位，你的位分最高。');
+
+// —— 落选结局 ——
+const E = window.ENDINGS, old = Object.assign({}, E);
+for (const k in E) delete E[k];
+Object.assign(E, {
+ jia:{cat:'luoxuan',t:'布衣',seal:'布',hint:'县令之女：殿选落选，回乡嫁人',d:'你回了江南。第二年开春，嫁给了自小一起长大的表哥。他在镇上开着一间绸缎铺子，算盘打得噼啪响，见了你总是憨憨地笑。\n\n你们生了两个孩子，铺子从一间开到了三间。你学会了看账，学会了跟布商讲价，学会了在下雨天把晾着的布匹一匹匹收回来。\n\n很多年后，镇上来了个说书先生，讲宫里的娘娘们怎么斗来斗去。你坐在台下听着，剥着瓜子，笑了。\n\n你这一辈子，没有凤冠，也没有白绫。'},
+ heqin:{cat:'luoxuan',t:'出塞',seal:'塞',hint:'县主：殿选落选，等来的却是另一道旨意',d:'你回了平阳侯府，以为从此自由了。\n\n三个月后，宫里来了一道旨意：北狄可汗求娶大周公主。皇帝加封平阳侯之女顾{字}为“安宁公主”，择日出塞。\n\n母亲抱着你哭了一夜。你知道这是谁的意思——你让姨母在满殿人面前丢了脸，她就让你永远消失在满殿人的视线里。\n\n出塞那天，风沙很大。你掀开车帘回头看了一眼，京城的城墙越来越小，最后只剩一条线。\n\n你没有入那座宫，却比任何人都走得更远。'},
+ ...old
+});
+window.ENDING_CATS = Object.assign({luoxuan:'落选 · 宫墙之外'}, window.ENDING_CATS);
+window.ENDING_CATS.common = '共通线 · 早逝';
+
+// —— 凤翎终章：让玉石俱焚与囚凤可以走到 ——
+const dg = ST.dfin.c[0].go;
+ST.dfin.c[0].go = s => {
+ if (s.f.ruin && !s.f.lock && !s.f.pei_army && !s.f.end_throne) return 'E:ruin';
+ const e = dg(s);
+ if ((e === 'E:ruler' || e === 'E:mother') && (s.st.fav < 8 || s.st.sus >= 6)) return 'E:qiufeng';
+ return e;
+};
+window.ACHS.common_life = {t:'寻常人家',d:'落选回乡，过完了普通人的一生',c:(s,e)=>e==='jia'};
+window.ACHS.frontier = {t:'安宁',d:'没有入宫，却远嫁塞外',c:(s,e)=>e==='heqin'};
+const all = window.ACHS.all; delete window.ACHS.all; window.ACHS.all = all;
+})();
+// —— 行动的余波：让日常也落在宫斗里 ——
+window.ACT_TAIL = {
+ qingan:['散了之后，几位娘娘三三两两走在一处，没有人叫你。','回去的路上，有人在你背后小声说：“又是她最早到。”','皇后身边的嬷嬷多看了你一眼，那一眼，说不清是夸还是防。'],
+ qin:['琴声传出去，隔壁宫的人推开窗听了一会儿，又关上了。','第二天，宫里就有人说长春宫整日弹琴，不知是弹给谁听的。','你弹着弹着，想起殿选那天，御座上的人问你读过什么书。'],
+ shu:['你把读到的东西，一条条对上了宫里的人和事。','夜深了，你把书合上，心里却比白天更清楚。','读到一半你停下来：书上写的那些人，下场都不太好。'],
+ dadian:['银子撒出去，消息收回来。只是你也知道，这些人收谁的银子都一样。','有个小太监悄悄告诉你：翊坤宫那边，也在打听长春宫的事。','你在宫里多了几双眼睛，也多了几张不知会不会背叛的嘴。'],
+ wei:['回来的路上，你看见景仁宫的人站在夹道口，不知看了多久。','采薇送你到门口，叮嘱你夜里关好窗。','你们说的都是闲话。可在这宫里，能说闲话的人，比金子还难得。'],
+ yuan:['你走出园子时回头看了一眼，假山后有个影子一闪而过。','园子里的花开得再好，也是给别人看的。','回宫的路上，你遇见几个新来的小答应，她们给你行礼，眼神里有怕，也有羡慕。'],
+ fo:['太后念经的时候，你偷偷看了她一眼。她的手在抖。','慈宁宫的嬷嬷送你出门，说：“太后难得这样喜欢一个人。”','你走出慈宁宫，各宫的人都知道你又去了。'],
+ yang:['身子好了些，可宫里的病，从来不只在身上。','你歇着的这些天，长春宫的门槛冷清了不少。','养病的日子，你把这宫里的人一个个在心里过了一遍。'],
+ zhen:['绣活卖出去了。你把银子收好，不让任何人知道。','你数着那几两银子，想起母亲在灯下做针线的样子。','有个小宫女问你，娘娘怎么还做这个。你说，手上有活，心里才不慌。'],
+ shu2:['信送出去了。回信要等很久，也许永远等不到。','你写信的时候，总要先想一想，这封信会被谁拆开看。','家里的事，你只能在信里问。宫里的事，你一个字也不能写。'],
+ shili:['你的人越来越多，你能信的人却越来越少。','有人来投靠，有人来试探，你分不清哪个是哪个。','前朝有人开始叫你“娘娘”的时候，加了一个“贵”字。'],
+ banjia:['皇帝批折子的时候，从不让你看。你也从不看。','走出养心殿时，你看见裴明姝的轿子停在外头。','他今天说了三句话。你回去想了一夜。'],
+ chao:['佛堂里很静。你抄着抄着，忘了外面的事。','抄好的经送到养心殿，高怀恩说皇上看了，什么也没说。','你在佛前跪了很久，不知道该求什么。'],
+ ning:['宁婉送你出门的时候说：“下回早点来。”','你们说起当年的事，都笑了。笑完了，都不说话。','承乾宫的宫女看你的眼神，不再像从前那样防着了。'],
+ nian:['念儿问你，为什么别的皇子都有很多人跟着。你说，人多了，不一定好。','念儿睡着的时候，眉头还皱着，像极了他父皇。','你给念儿掖好被角，坐了很久才走。'],
+ qishe:['裴明姝拉弓的时候说：“这宫里，只有这一箭是自己的。”','你射偏了，裴明姝笑你，笑完了又手把手教你。','回去的路上，你们谁也没提宫里的事。']
+};
+// 请安顶撞：没有靠山又不得宠，才会提前出局
+(() => { const c = window.STORY.n4_s.c.find(x => x.t.startsWith('“茶是娘娘宫里')); c.go = s => (s.rel.hou < 2 && s.st.fav <= 0) ? 'fail1' : 'n4b'; })();
+// —— 第二部按季推进：节令与季节对齐 ——
+(() => {
+const ST = window.STORY, EVS = window.EVENTS, G = window.GHELP;
+const SM = [0,0,0,0,1,1,1,2,2,2,3,3,3];
+const season = s => G.p2(s) ? (G.ix(s) - 35) % 4 : SM[s.m];   // 0春 1夏 2秋 3冬
+window.SEASON_OF = season;
+// 海棠线日程：端午在夏、七夕在秋、时疫在春、除夕在冬
+const L = window.SCHED2.love;
+Object.assign(L, {'6-6':'lx3','6-7':'lx2','6-8':'l4','7-3':'lx8','7-6':'l8','8-1':'lx11'});
+delete L['7-12'];
+ST.l10r.t = s => '照顾春桃之后没几天，你发起了高热。\n\n' + (s.rel.lu >= 3 && G.luOk(s) ? '陆衡守了你七天七夜，换了四张方子。' : '你咬着牙，一碗一碗地灌苦药。') + '\n\n半个月后，烧退了。你瘦得脱了形，可你活下来了。';
+// 凤翎线：去掉与季节冲突的月份
+const fixT = (id, a, b) => { const n = ST[id]; const t = n.t; n.t = typeof t === 'function' ? (s => t(s).split(a).join(b)) : t.split(a).join(b); };
+fixT('d5a', '这一年冬天来得早。冷宫那边，已经三天没有人去送炭了。', '这一年开春，冷宫那边的院墙塌了一角，没有人去修。');
+fixT('d6', '腊月，皇帝立裴明姝为继后', '这年秋天，皇帝立裴明姝为继后');
+fixT('d6', '腊月，', '这年秋天，');
+fixT('dx6', '正月十五，命妇入宫朝贺', '腊月二十三，小年，命妇入宫朝贺');
+fixT('d11_a', '十月，皇帝在早朝上晕倒了', '这年开春，皇帝在早朝上晕倒了');
+fixT('d11_a', '十月，皇帝染了风寒，一病不起', '这年开春，皇帝染了风寒，一病不起');
+fixT('d11s', '十月，皇帝病了', '这年开春，皇帝病了');
+// 节令事件按季节触发
+const setW = (id, ok, w) => { if (EVS[id]) EVS[id].w = s => ok(s) ? (typeof w === 'function' ? w(s) : w) : 0; };
+const keep = id => { const w = EVS[id].w; return s => typeof w === 'function' ? w(s) : (w || 0); };
+const wrapSeason = (id, seasons) => { const w0 = keep(id); EVS[id].w = s => seasons.includes(season(s)) ? w0(Object.assign(Object.create(s), {m: [3,6,9,12][season(s)]})) : 0; };
+// 这些事件原本按月份判断，换成按季节判断（并把月份伪装成该季的代表月）
+EVS.e_lantern.w = s => season(s) === 0 && (!s.f.ning_dead || !s.f.ning_in) ? (G.p2(s) ? 2 : (s.m === 1 || s.m === 2 ? 5 : 0)) : 0;
+EVS.e_qixi.w = s => season(s) === 2 ? (G.p2(s) ? 2 : (s.m === 7 || s.m === 8 ? 5 : 0)) : 0;
+EVS.e_plum.w = s => s.f.met && season(s) === 3 ? 2 : 0;
+EVS.e_cold.w = s => season(s) === 3 ? 3 : 0;
+EVS.e_kite.w = s => season(s) === 0 && !s.f.wei_dead && !s.f.wei_away && s.rel.wei >= 1 ? 3 : 0;
+EVS.e_poem.w = s => season(s) === 0 && G.qOk(s) ? 2 : 0;
+EVS.e_sachet.w = s => season(s) === 1 && G.qOk(s) ? (G.p2(s) ? 2 : 6) : 0;
+EVS.e_tribute.w = s => season(s) === 2 && s.f.met && !s.f.queen_down && !s.f.ning_dead ? 4 : 0;
+EVS.e_nian.w = s => s.f.met && [0, 2].includes(season(s)) && !s.f.xiao_fall && G.taiAlive(s) ? 3 : 0;
+EVS.e_hedeng.w = s => season(s) === 2 && (s.f.wei_dead || s.f.xing_dead) ? 6 : 0;
+// 宫中动向里“发冰”只在夏天
+const ice = window.NEWS.find(n => n.t.includes('发冰')); const c0 = ice.c; ice.c = s => c0(s) && season(s) === 1;
+})();
+
+</script>
+<script>
+// 宫灯一盏 · 第十次修订：全面查错 + “置之死地而后生”
+(() => {
+const ST = window.STORY, EVS = window.EVENTS, G = window.GHELP, A = window.ACTIONS;
+const C = (id, p) => { const n = ST[id] || EVS[id].node; return n.c.find(c => typeof c.t === 'string' && c.t.startsWith(p)); };
+const sub = (x, a, b) => typeof x === 'function' ? (s => sub(x(s), a, b)) : Array.isArray(x) ? x.map(y => sub(y, a, b)) : (typeof x === 'string' ? x.split(a).join(b) : x);
+const fixNodeText = (id, a, b) => { const n = ST[id] || EVS[id].node; n.t = sub(n.t, a, b); n.c.forEach(c => { c.t = sub(c.t, a, b); c.r = sub(c.r, a, b); }); };
+
+// ================= 一、查错 =================
+// 1. 县主位分不再写死为“贵人”
+fixNodeText('n2_z', '“谢……谢贵人。”', '“谢……谢谢姐姐。”');
+fixNodeText('n4_z', '顾贵人仗着皇后', '顾{位}仗着皇后');
+fixNodeText('n8_z', '“贵人的脉案', '“小主的脉案');
+fixNodeText('h1z', '来的人都叫你“贵人”', '来的人都叫你“小主”');
+// 2. 宁婉的位分：无论哪条支线，承熙十五年开春都晋了嫔
+ST.p1a.t = sub(ST.p1a.t, '恭喜小主，是喜脉。”', '恭喜小主，是喜脉。”\n\n同一个月，承乾宫的宁贵人也晋了嫔位。');
+// 3. 皇后仍在位时，惠嫔只是协理宫务，不是代掌凤印
+ST.dx2.t = s => (G.qOk(s) ? '皇后让惠嫔协理宫务以后' : '惠嫔代掌凤印以后') + '，长春宫的份例一季比一季少。炭是潮的，绸缎是去年的旧货，连给皇子的笔墨都短了。\n\n惠嫔见了你，还是笑眯眯的：“内务府说今年开销大，各宫都减了。妹妹体谅。”\n\n可承乾宫的份例，一两都没少。';
+const nw = window.NEWS.find(n => n.t.startsWith('惠嫔代掌凤印')); nw.t = '惠嫔手里管着宫务，这一季长春宫的份例又少了三成。账上写的是“节俭宫用”。';
+// 4. 对质时只摆出你真正拿到的证据
+C('fin', '呈上所有证据').r = s => { const ev = Object.keys(window.EV_NAMES).filter(k => s.f[k]).map(k => window.EV_NAMES[k]); return ev.join('、') + '……一件件摆上御案。\n\n皇帝一件件看完，面无表情：“皇后失德，废居冷宫。”他看了你一眼：“你很会收集东西。”\n\n你忽然明白，他早就想废后了，只缺一个由头。你就是那个由头。'; };
+// 5. 碧痕只有真的站出来作过证，才会回来讨这份人情
+C('fin', '让碧痕站出来').f = Object.assign({}, C('fin', '让碧痕站出来').f, {bi_testified:1});
+C('d5b', '看向碧痕').f = Object.assign({}, C('d5b', '看向碧痕').f, {bi_testified:1});
+ST.dy2.route = s => s.f.bi_testified ? 'dy2b' : 'dy2x';
+// 6. 陪伴圣驾、骑射只在第二部（裴明姝入宫后）出现
+A.find(a => a.id === 'banjia').need = s => G.p2(s) && s.f.met;
+A.find(a => a.id === 'qishe').need = s => G.p2(s) && s.rel.pei >= 2;
+// 7. 囚凤的位分随实际
+window.ENDINGS.qiufeng.d = window.ENDINGS.qiufeng.d.replace('你仍是贵妃，仍住在长春宫。', '你仍是{名}，仍住在长春宫。');
+// 8. 宁婉死后，承乾宫的事件不再以她为主角
+['e_ning','e_ningpunish','e_tribute'].forEach(id => { const w = EVS[id].w; EVS[id].w = s => s.f.ning_dead ? 0 : (typeof w === 'function' ? w(s) : (w || 0)); });
+// 9. 柳莺去了教坊司以后，凤翎线不再写她有孕
+ST.d3.route = undefined;
+const d3t = ST.d3.t; ST.d3.t = s => s.f.liu_free ? '教坊司传来消息：新进的一个小答应有了身孕。宫里一个无宠无势的答应有了孩子，等于在额头上写了一个“死”字。' : d3t(s);
+// 10. 被禁足时不能去别宫（行动列表已限制），宫中动向里也不写“出门”
+// 11. 冷宫里五年，第二部开场若仍在冷宫，宫中动向不出现热闹的事
+const nc = window.NEWS.map(n => n.c); window.NEWS.forEach((n, i) => { n.c = s => !s.f.cold && nc[i](s); });
+
+// ================= 二、置之死地而后生 =================
+// 处境很差时（失宠、降罪、禁足、猜忌深重），会遇到一次翻身的机会。只有一个选项能真正翻身。
+const bad = s => s.f.met && G.ix(s) >= 8 && (s.st.fav <= 1 || s.st.sus >= 7 || s.f.grounded || s.f.disgrace || s.f.cold);
+const revive = s => { s.st.fav = Math.max(s.st.fav, 0) + 5; s.st.sus = Math.max(0, s.st.sus - 5); s.f.grounded = 0; s.f.cold = 0; s.f.disgrace = 0; s.rank = Math.min(5, s.rank + 1); s.f.revived = 1; };
+const knowsSong = s => s.f.ev_fei || s.f.emp_know || s.st.art >= 6;
+// 降罪之后记为“失势”
+const sw = ST.susw.c; sw.forEach(c => { const fx = c.fx; c.fx = s => { if (fx) fx(s); s.f.disgrace = 1; }; });
+
+EVS.e_ghost = {once:1, w:s=>bad(s)?9:0, node:{ch:'梅影',sp:'旁白',t:s=>'先皇后的忌日快到了。宫里没有人敢提她。可你听说过：每年这一夜，皇帝会屏退所有人，独自去先皇后生前住过的永寿宫，坐到天亮。\n\n'+(s.f.ev_fei?'荒院的老嬷嬷还告诉过你，先皇后生前最爱吹一支《梅花引》，吹到第三叠，总要停一停。\n\n':'')+'永寿宫离长春宫不远，中间隔着一片梅林。\n\n你已经很久没有见过皇帝了。再这样下去，你会像那些被忘了的人一样，老死在这座宫里。',c:[
+ {t:'穿一身素白，去梅林里吹那支曲子',need:knowsSong,lock:'你不知道先皇后生前爱听什么',r:'',go:'e_ghost2'},
+ {t:'写一封悔过书，托人递到永寿宫',r:'悔过书递进去了，又原样退了出来。高怀恩说，皇上那一夜不看任何东西。',s:{sus:-1},go:'@'},
+ {t:'关紧门窗，这一夜不出声',r:'你听着梅林里的风声，坐到了天亮。什么也没有发生。',s:{heart:1},go:'@'}]}};
+EVS.e_ghost2 = {node:{ch:'梅影',sp:'皇帝',t:'笛声一起，永寿宫的门开了。\n\n脚步声穿过梅林，在离你十几步的地方停住了。很久很久，没有一点动静。\n\n然后你听见一个你很熟悉、却从没听过这样的声音：\n\n“……是你吗？”\n\n他的声音在抖。',c:[
+ {t:'不应声。把曲子吹完，转身走进梅林深处',r:'你吹到第三叠，停了一停，又接着吹完。然后你放下笛子，一步一步走进了梅林，没有回头。\n\n身后的脚步声追了几步，又停下了。\n\n第二天一早，高怀恩亲自来了。“皇上问，昨夜梅林里吹笛的，是哪一宫的人。”他顿了顿，压低声音，“娘娘，您的好日子，回来了。”',fx:revive,go:'@'},
+ {t:'跪下：“皇上，是臣妾。”',r:'他愣在原地，看了你很久。月光下，他的脸一点一点冷下去。\n\n“谁教你的？”\n\n你答不上来。他拂袖而去。第二天，他没有罚你，可也没有再来。',s:{sus:2,fav:1},go:'@'},
+ {t:'压低声音：“皇上还记得，承熙二年那碗药吗？”',need:s=>s.f.ev_fei||s.f.emp_secret,lock:'',r:'梅林里一片死寂。他踉跄着后退了两步，撞在梅树上，花瓣落了一身。\n\n第二天，永寿宫被封了。可半个月后，宫里开始悄悄查承熙二年的旧事，查到了景仁宫。\n\n你没有重获荣宠。可你在他心里，埋下了一根刺。',s:{fav:2,sus:1},rel:{hou:-3},f:{emp_know:1},go:'@'}]}};
+
+EVS.e_jiujia = {once:1, w:s=>bad(s)&&window.SEASON_OF(s)===0?7:0, node:{ch:'上元',sp:'旁白',t:'上元节，宫里在太液池边放烟花。你失了宠，被排在最末的看台，离御座最远，离宫墙最近。\n\n第一朵烟花升起来的时候，所有人都仰着头。只有你，看见宫墙上伏着一个黑影。\n\n黑影手里，有一点寒光，正对着御座的方向。',c:[
+ {t:'一声不吭，抄起案上的铜灯台冲过去',need:s=>s.st.hp>=4,lock:'你的身子撑不住',r:'你撞在那人身上的时候，烟花正好炸开。刀锋划过你的手臂，铜灯台砸在了他的额角。\n\n侍卫扑上来的时候，你已经倒在地上，血把半边袖子都染红了。\n\n醒来时，你躺在养心殿的偏殿里。皇帝坐在床边，看了你很久，只说了一句：“你倒是不怕死。”\n\n那一夜之后，宫里再也没有人敢叫你“失宠的那个”。',s:{hp:-3,name:3},fx:revive,go:'@'},
+ {t:'放声大喊：“有刺客！”',r:'侍卫们一拥而上，刺客翻墙跑了。事后论功行赏，没有人记得是谁先喊的那一声。',s:{name:1},go:'@'},
+ {t:'往后躲',r:'刺客被侍卫发现，当场格杀。你缩在看台的柱子后面，一直到烟花放完。',go:'@'}]}};
+
+// 冷宫五年里，也可以凭一支曲子出来
+const ghostCold = {t:'在冷宫的墙根下，吹那支《梅花引》',need:knowsSong,lock:'',r:'冷宫的后墙，正对着永寿宫。先皇后忌日那一夜，你吹完了整支曲子，吹到第三叠，停了一停。\n\n第二天，冷宫的门开了。高怀恩站在门口，看着你，很久才说：“娘娘，皇上请您回去。”',fx:s=>{revive(s);s.rank=Math.max(s.rank,2)},go:'@'};
+ST.d1c.c.splice(0, 0, ghostCold);
+ST.l1c.c.splice(0, 0, Object.assign({}, ghostCold, {go:'@'}));
+
+window.ACHS.revive = {t:'置之死地而后生',d:'在最坏的时候，选对了那一步',c:s=>s.f.revived};
+const all = window.ACHS.all; delete window.ACHS.all; window.ACHS.all = all;
+})();
+// —— 自动查错发现的问题 ——
+(() => {
+const ST = window.STORY, EVS = window.EVENTS, G = window.GHELP;
+const sub = (x, a, b) => typeof x === 'function' ? (s => sub(x(s), a, b)) : Array.isArray(x) ? x.map(y => sub(y, a, b)) : (typeof x === 'string' ? x.split(a).join(b) : x);
+const fixAll = (n, a, b) => { n.t = sub(n.t, a, b); (n.c || []).forEach(c => { c.t = sub(c.t, a, b); c.r = sub(c.r, a, b); }); };
+// 太后十一月已薨，秋月入宫时不能再说“太后病重”
+fixAll(ST.qiu1, '太后病重，宫里人心惶惶。', '太后刚薨，宫里人心惶惶。');
+// 青杏可能已不在
+const q1 = ST.qiu1.t; const Q = s => typeof q1 === 'function' ? q1(s) : q1; ST.qiu1.t = s => G.xingOk(s) ? Q(s) : Q(s).split('青杏私下说').join('长春宫的老宫人私下说');
+fixAll(EVS.e_sick.node, '又叮嘱青杏怎么煎药', '又叮嘱宫人怎么煎药');
+fixAll(ST.dx2, '你让青杏把旧绸缎', '你让人把旧绸缎');
+// 春桃一事里残留的旧名字
+fixAll(EVS.e_steal.node, '秋月', '春桃');
+// 宁婉不在了，柳莺不再提她
+fixAll(EVS.e_liu2.node, '宁嫔不许我唱', '承乾宫不许我唱');
+// 秋月不在了，不能再让她递消息
+const c12 = ST.l12.c.find(c => c.t.startsWith('让秋月'));
+c12.need = s => s.f.qiu_double && !s.f.qiu_dead && !s.f.qiu_gone;
+// 终章回顾：没有孩子时不提念儿
+const fixRecap = n => { const t0 = n.t; const t = s => typeof t0 === 'function' ? t0(s) : t0; n.t = s => t(s).split('前年托人捎来一双给念儿的虎头鞋').join(s.f.child ? '前年托人捎来一双给念儿的虎头鞋' : '前年托人捎来一包家乡的桂花糖'); };
+fixRecap(ST.dfin); fixRecap(ST.lfin);
+})();
+// —— 封号：全部取自封号表，按人物气质而定 ——
+(() => {
+const ST = window.STORY, EVS = window.EVENTS;
+const c = ST.n1_s.c.find(x => x.t.startsWith('“读过《山海经》'));
+c.r = '皇帝终于抬起头，笑出了声：“答得倒机敏。”他提笔在名册上写了一个字，“赐号‘敏’。”\n\n你被封为敏答应。站在他身侧的萧贵妃，笑意淡了。一个答应得了封号，这是今年头一个。';
+const fx0 = c.fx; c.fx = s => { fx0(s); s.feng = '敏'; };
+// 老太监口中的旧事：宸妃 → 婉妃（江南女子，婉顺柔嘉）
+const n = EVS.e_oldeunuch.node; const sub = x => typeof x === 'string' ? x.split('宸妃').join('婉妃') : x;
+n.t = sub(n.t); n.c.forEach(k => { k.r = sub(k.r); k.t = sub(k.t); });
+// 晋到嫔位仍无封号时，按气质赐号
+window.pickFeng = s => {
+ const d = window.darkScore(s);
+ const cand = [['淑', s.st.heart], ['敏', s.st.wit], ['雅', s.st.art], ['端', s.st.name], ['肃', d]];
+ cand.sort((a, b) => b[1] - a[1]);
+ if (s.f.zhu) return d >= s.st.heart ? '肃' : (s.st.heart >= 6 ? '令' : '嘉');
+ return cand[0][0];
+};
+})();
+// —— 第二轮查错 ——
+(() => {
+const ST = window.STORY;
+const sub = (x, a, b) => typeof x === 'function' ? (s => sub(x(s), a, b)) : (typeof x === 'string' ? x.split(a).join(b) : x);
+// 入宫第二年未必已是常在
+const t8 = ST.n8_s.t; ST.n8_s.t = s => { const t = typeof t8 === 'function' ? t8(s) : t8; return s.rank >= 1 ? t : t.split('入宫第二年的春天，你已经是常在了。').join('入宫第二年的春天，你还是个答应，在长春宫里不上不下地熬着。'); };
+// 年龄：承熙二十一年皇帝四十三岁；柳莺死于第二部时已二十出头；青杏放出时二十六
+ST.gap.t = sub(ST.gap.t, '皇帝四十一岁了', '皇帝四十三岁了');
+ST.l5.c.forEach(c => c.r = sub(c.r, '她才十七岁。', '她才二十出头。'));
+ST.lx9x.t = sub(ST.lx9x.t, '青杏今年二十五了。', '青杏今年二十六了，早过了年限。');
+const ep = window.EPILOGUE; window.EPILOGUE = (s, e) => ep(s, e).map(l => l.split('柳莺死的时候才十七岁。').join(s.f.route ? '柳莺死的时候才二十出头。' : '柳莺死的时候才十七岁。'));
+// 县主不是从答应起步
+window.ENDINGS.ruler.d = window.ENDINGS.ruler.d.replace('从答应走到这里', '从储秀宫走到这里');
+// 降罪的闭门思过至少一季
+const c0 = ST.susw.c[0]; const f0 = c0.fx; c0.fx = s => { f0(s); s.f.grounded = (s.f.grounded || 0) + 1; };
+})();
+
+</script>
+<script>
+// 宫灯一盏 · 第十一次修订：把悬空的选择接到后面的剧情
+(() => {
+const ST = window.STORY, EVS = window.EVENTS, G = window.GHELP;
+const T = n => s => typeof n === 'function' ? n(s) : n;
+const C = (id, p) => (ST[id] || EVS[id].node).c.find(c => typeof c.t === 'string' && c.t.startsWith(p));
+const andNeed = (c, g) => { const n = c.need; c.need = n ? (s => n(s) || g(s)) : g; };
+const preIf = (id, cond, txt) => { const n = ST[id]; const t = T(n.t); n.t = s => (cond(s) ? (typeof txt === 'function' ? txt(s) : txt) : '') + t(s); };
+
+// ① 第一部：瞒孕成功，钦天监的折子落不到你头上
+const q1r = ST.q1.route; ST.q1.route = s => (s.f.preg && s.f.preg_hide && !s.f.watched) ? 'q1h' : q1r(s);
+ST.q1h = {ch:'星象',sp:'旁白',t:'钦天监上了一道折子，说宫中有星相冲撞皇嗣，请孕中的妃嫔迁居避煞。\n\n可整个后宫，没有人知道长春宫有孕。折子在六宫转了一圈，最后落在了一个刚有身孕的小常在头上。她被迁去了北边的咸福宫。\n\n陆衡给你请脉时，低声说了一句：“娘娘瞒得好。”',c:[
+ {t:'暗中给咸福宫送去炭火和被褥',r:'你没有署名。那个小常在后来平安生下了一个公主。她一直不知道，那年冬天的炭是谁送的。',s:{heart:1,money:-20},go:'@'},
+ {t:'什么也不做',r:'你守着自己的秘密，一天一天熬过了那个春天。',s:{wit:1},go:'@'}]};
+
+// ② 第一部：虎圈之夜萧贵妃的提醒、茱萸之约 → 她落难时更肯把密信交给你
+andNeed(C('n11', '听她说完'), s => s.f.xiao_warn || s.f.xiao_ally);
+preIf('n11', s => s.f.xiao_ally, '你想起重阳那夜，翊坤宫后门的黑地里，她说过“本宫保你”。如今，轮到她来求你了。\n\n');
+preIf('xs', s => s.f.xiao_warn, '你还记得虎圈那一夜，她在一盏灯下说的话：“这宫里，最不会跑的那个人，最可怕。”\n\n');
+
+// ③ 第一部：拒绝还皇后的人情 → 对质时更难求皇上彻查；宫中动向里景仁宫会报复
+const fq = C('fin', '“臣妾请皇上彻查。”');
+fq.need = s => s.st.fav >= (s.f.queen_angry ? 8 : 6);
+fq.lock = '你在皇上面前，还说不上这句话' ;
+window.NEWS.push({c:s=>s.f.queen_angry&&G.qOk(s)&&!G.p2(s),t:'自从你没还那份人情，景仁宫的赏赐再没进过长春宫的门。连请安时奉的茶，都比别人的凉一些。',s:{name:-1}});
+
+// ④ 第一部：采薇的事
+preIf('w3a', s => s.f.stay, '那天你替她抄完的三遍《女诫》，字迹和她的混在一处，分不出哪一笔是谁的。\n\n');
+preIf('w3b', s => s.f.stay, '那天你替她抄完的三遍《女诫》，字迹和她的混在一处，分不出哪一笔是谁的。\n\n');
+ST.gap.t = (t0 => s => t0(s).replace('采薇还住在东配殿，鬓边添了一根白发。她说是给你操心操的。', s.f.lone ? '采薇还住在东配殿。你们做了这么多年邻居，始终隔着一层，像刚进宫那晚她背对着你睡时一样。' : '采薇还住在东配殿，鬓边添了一根白发。她说是给你操心操的。'))(T(ST.gap.t));
+
+// ⑤ 惠嫔的出身（见过她的底细）→ 后来揭穿她时多一张牌
+andNeed(C('dx11', '当殿揭发'), s => s.f.hui_know);
+ST.lx7.c.splice(1, 0, {t:'当面点破她的出身',need:s=>s.f.hui_know,lock:'',r:'你只说了一句：“姐姐当年在皇后娘家，是管账的丫头吧。”\n\n惠嫔脸上的笑一点一点僵住。第二天，三千两补上了，她手里协理的几样宫务，也悄悄交到了你这里。',s:{power:1},rel:{hui:-2},f:{hui_leash:1},go:'@'});
+
+// ⑥ 识破秋月是皇上的眼睛 → 收服她时事半功倍
+const qc = C('d1a', '把秋月变成自己的人'); const qfx = qc.fx; qc.fx = s => { if (qfx) qfx(s); if (s.f.qiu_know) s.st.power += 1; };
+qc.r = s => (s.f.qiu_know ? '你早就知道她是谁的人。你把秋月叫到跟前，只说了一句：“你娘的坟，本宫让人去修了。三年前我就知道你往养心殿递话，我没拆穿你。”\n\n秋月跪下来，哭得浑身发抖。' : '你把秋月叫到跟前，只说了一句：“你娘的坟，本宫让人去修了。”秋月跪下来，哭得浑身发抖。') + '从此，她往养心殿递的每一句话，都是你教的。';
+
+// ⑦ 柳莺：当年把她当棋子 → 她从不肯与你交心；凤翎线利用她的孩子 → 宫门外的老妇人
+{ const w = EVS.e_liu2.w; EVS.e_liu2.w = s => s.f.liu_pawn ? 0 : w(s); }
+{ const c = C('d3', '用她的孩子'); const f0 = c.fx; c.fx = s => { if (f0) f0(s); if (s.f.liu_pawn) s.st.power += 1; }; }
+const dy2r = ST.dy2.route; ST.dy2.route = s => (!s.f.bi_testified && s.f.liu_used) ? 'dy2l' : dy2r(s);
+ST.dy2l = {ch:'凤翎 · 旧账',sp:'旁白',t:'神武门外跪着一个瞎眼的老妇人，怀里抱着一个布包。侍卫赶了她三次，她跪了三天。\n\n布包里是一封信，是柳莺死前托人带出宫的。信上只有几行歪歪扭扭的字：“娘，长春宫的娘娘待我好。若女儿有个万一，您去求她。”\n\n高怀恩把信呈到了你面前。他什么也没说，只是看着你。',c:[
+ {t:'把老妇人接进宫，奉养终老',r:'你把她安置在长春宫后头的小院里，每天让人送饭。她摸着你的手说：“莺儿说得对，娘娘是好人。”\n\n你每次听到这句话，都要在佛前跪很久。',s:{heart:2,money:-50},go:'@'},
+ {t:'送一笔银子出去，把信烧了',r:'信烧成了灰。老妇人拿着银子，在宫门口磕了三个头，摸索着走了。\n\n高怀恩把炭盆端走的时候，轻轻说了一句：“娘娘，奴才什么也没看见。”',s:{dark:1,money:-30},rel:{gao:1},go:'@'}]};
+
+// ⑧ 皇子的师傅 → 影响垂帘与结局
+const reg = ST.d12.c.find(c => c.t.startsWith('扶幼主')); const rn = reg.need;
+reg.need = s => rn(s) || ((s.f.son_heir || s.f.adopt_prince || s.f.hui_leash) && s.f.tutor === 1 && s.st.power >= 4);
+{ const ep = window.EPILOGUE; window.EPILOGUE = (s, e) => { const L = ep(s, e);
+ if (e === 'chuilian' && s.f.tutor === 2) L.unshift('那位脾气古怪的老帝师，在新帝登基那年告老还乡。临走前他对新帝说：“你母亲为你做的事，你要记一辈子，也要改一辈子。”');
+ if (e === 'chuilian' && s.f.tutor === 1) L.unshift('新帝的每一道诏书，都先经过翰林院掌院的手。那是你母家的门生。');
+ if (s.f.tutor === 3 && ['chuilian','shuangfeng'].includes(e)) L.unshift('新帝骑射极好，每年秋狝都要去西苑。裴明姝站在看台上，看他拉弓，像在看自己年轻的时候。');
+ if (s.f.homesick && ['free','free2','haitang','jia'].includes(e)) L.push('你终于回到了家乡。家门口那棵老树还在，只是比你记忆里矮了一些。');
+ return L.slice(0, 5); }; }
+
+// ⑨ 裴明姝：你对她留了一手，她也对你留了一手
+const dual = ST.d12.c.find(c => c.t.startsWith('与裴明姝共掌'));
+dual.need = s => s.f.pei_ally && s.rel.pei >= (s.f.pei_guard ? 10 : 8);
+dual.lock = s => s.f.pei_guard ? '你们都防着对方，走不到这一步' : '她还没有那么信你，你也没有';
+if (typeof dual.lock === 'function') { const lf = dual.lock; dual.lock = '你们之间，还差一点信任'; }
+
+// ⑩ 参汤与侍疾：皇帝记得
+preIf('d11_a', s => s.f.emp_tried, '他病中醒来的第一句话，是问高怀恩：“那碗参汤，长春宫喝了没有？”\n\n');
+{ const dg = ST.dfin.c[0].go; ST.dfin.c[0].go = s => (s.f.vigil && s.f.end_wait && s.st.fav >= 5 && !s.f.ruin) ? (s.f.child && !s.f.child_taken ? 'E:mother' : 'E:ruler') : dg(s); }
+window.ENDINGS.ruler.d += '';
+
+// ⑪ 帮陆衡查师父的死 → 他知道真相后，愿意为你配那味药而不必辞官
+const lc = C('d10a', '“本宫要。”');
+lc.r = s => (s.f.lu_secret && s.f.emp_secret) ? '你把废后的话告诉了他：先皇后的方子，是他开的。\n\n陆衡跪在地上，很久没有动。再抬起头时，眼睛是红的：“师父投井的那年，臣十二岁。”\n\n三天后，他交给你一个小小的瓷瓶。他没有辞官，他说，他要亲眼看着。' : '陆衡闭上眼睛，叩了一个头。三天后，他交给你一个小小的瓷瓶，然后递上了辞官的折子。';
+lc.fx = s => { if (s.f.lu_secret && s.f.emp_secret) s.f.lu_gone = 0; };
+andNeed(C('e_ghost2', '压低声音'), s => s.f.lu_secret);
+
+// ⑫ 许瑶：替你改过彤史 / 替裴明姝添过一笔
+const l6r = ST.l6.route; ST.l6.route = s => s.f.yao_used ? 'l6u' : l6r(s);
+ST.l6u = {ch:'海棠 · 彤史',sp:'裴明姝',t:'裴明姝当着六宫的面，捧出一册彤史：“去年长春宫的几页，墨色比前后都新。改的人是许瑶，改的是谁的日子，诸位自己看。”\n\n许瑶跪在那里，脸白得像纸。她看了你一眼，又低下头去。\n\n这件事，是你求她做的。',c:[
+ {t:'站出来：“是我让她改的。”',r:'满殿哗然。皇帝罚你降一级、禁足一季，许瑶只被罚了俸。\n\n她从尚宫局托人带来一句话：“姐姐，我们都脏了。可你没有让我一个人脏。”',s:{sus:3,fav:-2},rel:{yao:4,pei:-2},f:{yao_ally:1,grounded:1},fx:s=>{s.rank=Math.max(0,s.rank-1)},go:'@'},
+ {t:'一言不发，让许瑶一个人担',r:'许瑶被杖责二十，发回尚宫局做粗使。她被拖下去的时候，没有看你。\n\n你保住了自己。只是从那天起，宫里的彤史，又多了一双恨你的手。',s:{dark:2},rel:{yao:-6},f:{yao_hate:1},go:'@'},
+ {t:'请高怀恩出面压下',need:s=>s.rel.gao>=4,lock:'高怀恩不会为你冒这个险',r:'高怀恩说，彤史年久受潮，墨色深浅不一，是常事。皇帝没有再追究。\n\n裴明姝看着你，冷笑了一声。许瑶在散席时，悄悄握了一下你的手。',rel:{gao:1,yao:2,pei:-2},go:'@'}]};
+ST.l12.c.splice(0, 0, {t:'找许瑶对质，让她说出那一笔是谁让她添的',need:s=>s.f.yao_forged&&!s.f.yao_hate,lock:'',r:'许瑶跪在你面前，哭着说出了裴明姝的名字，又说出了日子和经手的宫女。\n\n你把这些话一字一句写下来，递到了御前。弹劾你父亲的折子，就此不了了之。',rel:{pei:-3,yao:1},go:'@'});
+
+// ⑬ 识破皇帝的心思 / 看穿制衡
+ST.ly2.c.splice(2, 0, {t:'“皇上真正想知道的，是她，还是裴家？”',need:s=>s.f.emp_cold&&s.st.wit>=6,lock:'',r:'皇帝看了你很久，忽然笑了，笑得咳嗽起来：“你倒是看得明白。”\n\n他没有再让你去盯承乾宫，只让你每月来陪他下一盘棋。棋盘上，他从不让你。',s:{fav:2,sus:-2},go:'@'});
+ST.dx9.c.splice(1, 0, {t:'既然他要制衡，就给他一个更大的对手',need:s=>s.f.emp_balance,lock:'',r:'你在皇帝面前，不经意地夸了几句裴家的军功。三个月后，皇帝开始忌惮镇北侯府，新晋的两位嫔妃，也被他悄悄冷落了。\n\n他要的从来不是谁赢，而是没有人赢。你只是让他觉得，你不是最该防的那一个。',s:{sus:-2,power:1},rel:{pei:-2},go:'@'});
+
+// ⑭ 父亲当年的案子
+preIf('l12', s => s.f.dad, '你父亲当年的案子，是你求皇上赦免的。如今有人把旧账翻了出来，说顾家的人，从那时起就仗着后宫。\n\n');
+})();
+
+</script>
+<script>
+// 宫灯一盏 · 第十二次修订：月份与节令全面对齐（按农历四季：正至三月春，四至六月夏，七至九月秋，十至腊月冬）
+(() => {
+const ST = window.STORY, G = window.GHELP;
+const sub = (x, a, b) => typeof x === 'function' ? (s => sub(x(s), a, b)) : (typeof x === 'string' ? x.split(a).join(b) : x);
+const fixT = (id, a, b) => { const n = ST[id]; n.t = sub(n.t, a, b); (n.c || []).forEach(c => { c.r = sub(c.r, a, b); }); };
+
+// 承熙十四年日程重排：二月选秀、三月亲蚕（季春之礼）、四月采薇有孕、五月端午、六月惠嫔、七月碧痕
+Object.assign(window.SCHEDULE, {'4-2':'x1','4-3':'c1','4-4':'w1','4-5':'w2','4-6':'hui1','4-7':'bi1'});
+fixT('c1', '四月，皇后率六宫行亲蚕礼', '三月，皇后率六宫行亲蚕礼');
+// 惠嫔登场挪到六月，铺垫语改为当时的局势
+fixT('hui1', '萧贵妃和皇后斗得正凶，后宫里谁都要站队。只有一个人，好像从来不站——', '采薇出事之后，六宫人人自危，个个都在找靠山。只有一个人，好像从来不找——');
+// 念儿八月出生，九月只是满月
+fixT('ad1', '念儿满周岁那天，皇帝赏了一把金锁。', '念儿满月那天，皇帝赏了一把金锁。');
+// 四月已入夏
+fixT('q1a', '正是倒春寒的时候', '夜里的风还凉得透骨');
+
+// 农历四季：引擎与事件共用
+const SM = [0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3];
+window.SEASON_OF = s => G.p2(s) ? (G.ix(s) - 35) % 4 : SM[s.m];
+window.LUNAR_SM = SM;
+// 北疆的狐皮只在秋冬送来
+const fox = window.NEWS.find(n => n.t.includes('狐皮')); const fc = fox.c; fox.c = s => fc(s) && window.SEASON_OF(s) >= 2;
+// 七月十五中元节：第一部按七月，第二部按秋季
+window.EVENTS.e_hedeng.w = s => (G.p2(s) ? window.SEASON_OF(s) === 2 : s.m === 7) && (s.f.wei_dead || s.f.xing_dead) ? 6 : 0;
+// 七夕：第一部只在七月
+window.EVENTS.e_qixi.w = s => G.p2(s) ? (window.SEASON_OF(s) === 2 ? 2 : 0) : (s.m === 7 ? 5 : 0);
+// 元宵：第一部只在正月
+window.EVENTS.e_lantern.w = s => (!s.f.ning_dead || !s.f.ning_in) ? (G.p2(s) ? (window.SEASON_OF(s) === 0 ? 2 : 0) : (s.m === 1 ? 5 : 0)) : 0;
+window.EVENTS.e_jiujia.w = (w0 => s => (G.p2(s) || s.m === 1) ? w0(s) : 0)(window.EVENTS.e_jiujia.w);
+// 端午团扇：第一部只在五月
+window.EVENTS.e_sachet.w = s => G.qOk(s) ? (G.p2(s) ? (window.SEASON_OF(s) === 1 ? 2 : 0) : (s.m === 5 ? 6 : 0)) : 0;
+// 万寿节：第一部只在九月
+window.EVENTS.e_tribute.w = s => s.f.met && !s.f.queen_down && !s.f.ning_dead ? (G.p2(s) ? (window.SEASON_OF(s) === 2 ? 4 : 0) : (s.m === 9 ? 6 : 0)) : 0;
+})();
+
+</script>
+<script>
+{
+const KEY='gongdeng-save-v2',GAL='gongdeng-endings-v2',ACHK='gongdeng-ach-v2';
+const mem={};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]??null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}},del(k){try{localStorage.removeItem(k)}catch(e){delete mem[k]}}};
+const list=k=>{try{const a=JSON.parse(store.get(k))||[];return k===GAL?a.filter(x=>ENDINGS[x]):k===ACHK?a.filter(x=>ACHS[x]):a}catch(e){return[]}};
+
+const RANKS=['答应','常在','贵人','嫔','妃','贵妃','皇贵妃','皇后'];
+const WAGE=[8,12,18,25,35,50,70,100];
+const XUN=['上旬','中旬','下旬'];
+const MON=['','正月','二月','三月','四月','五月','六月','七月','八月','九月','十月','冬月','腊月'];
+const CNN=n=>{const d='零一二三四五六七八九';return n<10?d[n]:n<20?'十'+(n%10?d[n%10]:''):d[Math.floor(n/10)]+'十'+(n%10?d[n%10]:'')};
+const P2=35;
+const isP2=()=>idx()>=P2;
+const kk=()=>idx()-P2;
+const yearNo=()=>isP2()?21+Math.floor(kk()/4):10+S.y;
+const SEAS=['春','夏','秋','冬'];
+const sea=()=>isP2()?kk()%4:([0,0,0,0,1,1,1,2,2,2,3,3,3][S.m]);
+const late=()=>kk()%4>=2;
+const yLabel=()=>'承熙'+CNN(yearNo())+'年';
+const age=()=>isP2()?23+Math.floor(kk()/4):15+Math.floor((idx()+2)/12);
+const H2=[['开春了，御花园的海棠又开了一树。','春寒料峭，长春宫的炭盆还没撤。'],['入夏了，蝉声一天比一天响。','暑气重，各宫都在领冰。'],['入秋了，长春宫的落叶扫了一层又一层。','秋风起了，各宫开始领冬衣。'],['又是一个冬天，宫墙上落了薄薄一层雪。','天寒地冻，夹道里的水缸都结了冰。']];
+const TOTAL=63;
+const PEOPLE={wei:'温采薇',xing:'青杏',qiu:'秋月',hou:'皇后',xiao:'萧贵妃',ning:'宁婉',hui:'方惠嫔',liu:'柳答应',tai:'太后',lu:'陆太医',gao:'高怀恩',bi:'碧痕',pei:'裴明姝',yao:'许瑶'};
+const STN={fav:'圣宠',wit:'心计',art:'才情',hp:'体魄',heart:'本心',name:'名声',sus:'猜忌',power:'势力',dark:'心冷'};
+const SEASON={1:'正月里，宫里到处挂着红灯笼。',2:'二月，残雪还没化尽。',3:'三月，海棠开了。',4:'四月，柳絮飘得满宫都是。',5:'五月，天渐渐热了。',6:'六月，蝉声一天比一天响。',7:'七月，傍晚常有雷雨。',8:'八月，桂花开了，满院子都是香气。',9:'九月，御花园的菊花开了。',10:'十月，秋风一起，落叶扫也扫不完。',11:'冬月，第一场雪落下来了。',12:'腊月，内务府开始备年货了。'};
+const LOCKF={'才情':'你的才情还撑不起这个场面','心计':'你还看不透这一层','体魄':'你的身子撑不住','圣宠':'你在皇上心里，还没有这个分量'};
+
+const N={...STORY};
+for(const k in EVENTS)N[k]=EVENTS[k].node;
+
+const fresh=()=>({origin:null,given:'',feng:'',y:3,m:3,phase:'pre',half:0,cur:null,rank:0,st:{fav:0,wit:0,art:0,hp:7,money:20,heart:2,name:0,sus:0,dark:0,power:0},rel:{wei:0,xing:0,hou:0,xiao:0,ning:0,tai:0,lu:0,gao:0,bi:0,qiu:0,hui:0,liu:0,pei:0,yao:0},f:{},cnt:{edge:0,love:0,sleep:0,info:0,revenge:0},done:{},used:{},evLast:{},steps:0,res:'',last:[],today:[]});
+let S=fresh();
+
+const $=id=>document.getElementById(id);
+const pickOne=a=>a[Math.floor(Math.random()*a.length)];
+const val=x=>typeof x==='function'?x(S):x;
+const toast=m=>{const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),2900)};
+const save=()=>store.set(KEY,JSON.stringify(S));
+const rk=()=>S.f.cainv?'采女':RANKS[S.rank];
+const title=()=>S.f.cainv?'顾采女':S.feng?S.feng+RANKS[S.rank]:'顾'+RANKS[S.rank];
+const fill=t=>String(t??'').replace(/\{字\}/g,S.given).replace(/\{姓名\}/g,'顾'+S.given).replace(/\{乡\}/g,S.f.zhu?'侯府里的娘':'江南的家').replace(/\{名\}/g,title()).replace(/\{位\}/g,rk()).replace(/\{封\}/g,(S.feng||'')+RANKS[S.rank]).replace(/\{子\}/g,S.f.son?'皇子':'公主').replace(/顾答应/g,title());
+const idx=()=>(S.y-3)*12+(S.m-3);
+function lockText(l){
+ if(!l)return '';
+ l=l.replace(/（.*?）/g,'');
+ const m=l.match(/^(才情|心计|体魄|圣宠)需达到 \d+$/);if(m)return LOCKF[m[1]];
+ if(/^需要 \d+ 两银子$/.test(l))return '囊中羞涩';
+ return l;
+}
+
+function apply(c){
+ const b={st:{...S.st},rel:{...S.rel}};
+ for(const k in c.s||{})S.st[k]=(S.st[k]||0)+c.s[k];
+ for(const k in c.rel||{})S.rel[k]=(S.rel[k]||0)+c.rel[k];
+ for(const k in c.f||{})S.f[k]=c.f[k];
+ for(const k in c.cnt||{})S.cnt[k]=(S.cnt[k]||0)+c.cnt[k];
+ if(c.fx)c.fx(S);
+ const st=S.st;st.hp=Math.min(10,st.hp);st.money=Math.max(0,st.money);
+ for(const k of ['fav','wit','art','heart','name','power'])st[k]=Math.max(-9,Math.min(20,st[k]||0));
+ st.sus=Math.max(0,st.sus);
+ for(const k in S.rel)S.rel[k]=Math.max(-9,Math.min(12,S.rel[k]));
+ return delta(b);
+}
+function delta(b){
+ const out=[];
+ for(const k in STN){const d=(S.st[k]||0)-(b.st[k]||0);if(d)out.push(STN[k]+(d>0?' ↑':' ↓'))}
+ const dm=S.st.money-b.st.money;if(dm)out.push('银 '+(dm>0?'+':'')+dm);
+ for(const k in PEOPLE){const d=(S.rel[k]||0)-(b.rel[k]||0);if(d)out.push(PEOPLE[k]+(d>0?' ↑':' ↓'))}
+ return out.join('　');
+}
+function promote(){
+ const need=[0,2,4,6,8,11];let r=S.rank;
+ const score=S.st.fav+Math.floor(S.st.name/3)+(S.f.route==='dark'?Math.floor(S.st.power/3):0);
+ while(r<5&&score>=need[r+1])r++;
+ if(r>S.rank){S.rank=r;if(r>=3&&!S.feng&&window.pickFeng){S.feng=pickFeng(S);toast('晋封为 '+S.feng+RANKS[r]+'，赐号「'+S.feng+'」')}else toast('晋封为 '+(S.feng||'')+RANKS[r]);}
+}
+
+function hud(){
+ const s=S.st;
+ const last=S.f.route==='dark'?`<span>势 <b>${s.power}</b></span>`:`<span>证据 <b>${evCount(S)}</b></span>`;
+ $('hud').innerHTML=`<span>银 <b>${s.money}</b></span><span>体 <b>${Math.max(0,s.hp)}</b>/10</span><span>才 <b>${s.art}</b></span><span>谋 <b>${s.wit}</b></span>${last}`;
+ $('seal').textContent=rk();
+ $('pg').style.width=Math.min(100,idx()/TOTAL*100)+'%';
+ const se=sea();const op=(id,v)=>$(id).setAttribute('opacity',v);
+ op('spring',se===0?'.9':'0');op('summer',se===1?'.9':'0');op('autumn',se===2?'.95':'0');op('snow',se===3?'.9':'0');op('wcap',se===3?'.85':'0');
+ const fv=S.st.fav;op('lan2',fv>=3?'1':'0');op('pearls',fv>=6?'.9':'0');op('ingots',fv>=9?'1':'0');op('glow',fv>=9?'.25':'0');op('hairpin',fv>=12?'1':'0');
+ const sat=Math.max(.2,1-.06*S.st.sus-.03*Math.max(0,darkScore(S)));
+ document.querySelector('header').style.filter=`saturate(${sat.toFixed(2)})`;$('hud').style.filter=`saturate(${sat.toFixed(2)})`;
+}
+function part(){return S.f.route==='dark'?'凤翎':S.f.route==='love'?'海棠':'第一部'}
+function setText(who,t){
+ $('who').textContent=fill(val(who));
+ const x=$('txt');x.classList.remove('fade');void x.offsetWidth;x.classList.add('fade');
+ x.textContent=fill(t);
+}
+function showRes(t,d){const r=$('res');if(t){r.textContent=fill(t);r.style.display='block'}else r.style.display='none';$('dl').textContent=d||'';$('epi').style.display='none'}
+function btn(label,fn,cls,sub,dis,tip){
+ const b=document.createElement('button');b.textContent=label;if(cls)b.className=cls;
+ if(sub){const s=document.createElement('small');s.textContent=sub;b.append(s)}
+ if(dis)b.disabled=true;if(tip)b.title=tip;b.onclick=fn;return b;
+}
+
+// —— 剧情 / 事件节点 ——
+function goNode(id){
+ let n=N[id];
+ while(n&&n.route){id=n.route(S);n=N[id]}
+ if(!n){return backToLoop()}
+ S.cur=id;if(n.on)n.on(S);save();
+ hud();
+ $('chap').textContent=`${yLabel()} · ${n.ch}`;
+ setText(n.sp,typeof n.t==='function'?n.t(S):Array.isArray(n.t)?pickOne(n.t):n.t);
+ showRes('');
+ if(n.end)return finish(n.end);
+ const o=$('opts');o.innerHTML='';
+ n.c.forEach(c=>{
+  const ok=!c.need||c.need(S);
+  if(!ok&&!c.lock)return;
+  const lab=fill(val(c.t));
+  o.append(btn(lab,()=>choose(n,c),lab==='继续'||lab==='开始'?'go':'',ok?'':'🔒 '+lockText(c.lock),!ok,ok?'':c.lock));
+ });
+}
+function choose(n,c){
+ const d=apply(c);S.steps++;
+ if(n.promote)promote();
+ const nx=typeof c.go==='function'?c.go(S):c.go;
+ hud();
+ const r=val(c.r);
+ if(!r){if(d)toast(d);return advance(nx)}
+ S.pend={nx,r,d};
+ showRes(r,d);
+ const o=$('opts');o.innerHTML='';
+ const b=btn('继续',()=>advance(nx),'go');o.append(b);b.focus();
+ save();
+}
+function advance(nx){
+ S.pend=null;
+ if(nx.startsWith('E:'))return finish(nx.slice(2));
+ if(nx==='@')return backToLoop();
+ goNode(nx);
+}
+function backToLoop(){
+ S.cur=null;
+ if(S.phase==='pre'){S.phase='plan';S.half=0;S.res='';S.today=[];return renderPlan()}
+ endMonth();
+}
+
+// —— 每月循环 ——
+function startMonth(){
+ const key=S.y+'-'+S.m;
+ S.half=0;S.res='';S.today=[];
+ S.news='';S.newsd='';
+ if(idx()>=1){const pool=NEWS.filter((n,i)=>n.c(S)&&!(S.lastNews||[]).includes(i));const pick=pool.length&&Math.random()<.8?pool[Math.floor(Math.random()*Math.min(pool.length,pool.length))]:null;
+  if(pick){const i=NEWS.indexOf(pick);S.lastNews=[i,...(S.lastNews||[])].slice(0,5);S.newsd=apply(pick);S.news=pick.t}}
+ const sch=(S.f.route&&SCHED2[S.f.route]&&SCHED2[S.f.route][key])||SCHEDULE[key];
+ if(sch&&!S.done[key]){S.done[key]=1;S.phase='pre';return goNode(sch)}
+ S.phase='plan';renderPlan();
+}
+function avail(a){
+ if(S.f.grounded&&!['qin','shu','yang','zhen','shu2','nian'].includes(a.id))return false;
+ return !a.need||a.need(S);
+}
+function renderPlan(){
+ save();hud();
+ $('chap').textContent=isP2()?`${yLabel()} · ${SEAS[sea()]} · 其${['一','二','三'][S.half]}`:`${yLabel()} · ${MON[S.m]}${XUN[S.half]}`;
+ let t=isP2()?(S.half?(S.half===1?'日子一天天过去。':'这一季，还能再做一件事。'):(pickOne(H2[sea()])+(sea()===0?'\n\n这一年，你'+CNN(age())+'岁。':''))):(S.half?(S.half===1?'到了中旬。':'下旬了，这个月还能再做一件事。'):SEASON[S.m]);
+ if(!S.half&&S.f.grounded)t+='\n\n你仍在禁足中，出不了宫门。';
+ if(!S.half&&S.f.poison)t+='\n\n近来你总是乏力心慌，夜里咳得睡不着。';
+ if(!S.half&&S.st.hp<=3)t+='\n\n你的身子越来越弱了。再这样下去，怕是要病倒。';
+ if(!S.half&&S.st.sus>=7)t+='\n\n皇上最近看你的眼神，越来越冷了。';
+ if(!S.half&&S.news)t='【宫中动向】'+S.news+'\n\n'+t;
+ setText(S.half?'':part(),t);
+ showRes(S.res,S.half?S.resd:(S.newsd||''));
+ const o=$('opts');o.innerHTML='';
+ const acts=ACTIONS.filter(avail);
+ if(S.half===0&&S.last.length===3&&S.last.every(id=>acts.some(a=>a.id===id))){
+  const names=S.last.map(id=>ACTIONS.find(a=>a.id===id).t).join(' · ');
+  o.append(btn('照旧安排',repeatLast,'go',names));
+ }
+ const g=document.createElement('div');g.className='grid';
+ acts.forEach(a=>g.append(btn(a.t,()=>doAction(a),'',a.d)));
+ o.append(g);
+}
+function runAction(a){S._r=null;const d=apply(a);S.steps++;let r=S._r||pickOne(a.r);delete S._r;const tl=window.ACT_TAIL&&ACT_TAIL[a.id];if(tl&&Math.random()<(isP2()?.7:.45))r+=pickOne(tl);S.today.push(a.id);return [r,d]}
+function doAction(a){
+ const [r,d]=runAction(a);
+ if(S.half<2){S.half++;S.res=r;S.resd=d;return renderPlan()}
+ S.last=S.today.slice();S.res='';S.resd='';S.half=3;S.pendA={r,d};hud();
+ showRes(r,d);
+ const o=$('opts');o.innerHTML='';
+ const b=btn('继续',postActions,'go');o.append(b);b.focus();save();
+}
+function repeatLast(){
+ const b={st:{...S.st},rel:{...S.rel}};const lines=[];
+ for(const id of S.last){const a=ACTIONS.find(x=>x.id===id);if(a&&avail(a))lines.push(XUN[lines.length]+'：'+runAction(a)[0])}
+ S.half=3;S.res='';S.resd='';S.pendA={r:lines.join('\n'),d:delta(b)};hud();
+ showRes(lines.join('\n'),delta(b));
+ const o=$('opts');o.innerHTML='';
+ const bt=btn('继续',postActions,'go');o.append(bt);bt.focus();save();
+}
+function postActions(){
+ S.phase='post';S.pendA=null;
+ if(Math.random()<.85){
+  const pool=[];let tot=0;
+  for(const id in EVENTS){
+   const e=EVENTS[id];
+   if(e.once&&S.used[id])continue;
+   if(S.evLast[id]!=null&&idx()-S.evLast[id]<3)continue;
+   if(e.when&&!e.when(S))continue;
+   const w=typeof e.w==='function'?e.w(S):(e.w||0);
+   if(w>0){pool.push([id,w]);tot+=w}
+  }
+  if(tot>0){let r=Math.random()*tot;for(const[id,w]of pool){r-=w;if(r<=0){S.used[id]=1;S.evLast[id]=idx();return goNode(id)}}}
+ }
+ endMonth();
+}
+function endMonth(){
+ const s=S.st;
+ if(s.hp<=0)return finish(S.f.route==='love'?'hongyan':'sick');
+ if(s.sus>=10){if(!S.f.sus_warn){S.f.sus_warn=1;S.phase='post';return goNode('susw')}return finish(S.f.route==='dark'?'bird':S.f.route==='love'?'zhen':'death')}
+ const w=WAGE[S.rank]+(S.f.zhu?10:0);
+ s.money+=w;
+ if(S.f.poison)s.hp-=1;
+ if(S.f.grounded){S.f.grounded--;if(!S.f.grounded)toast('禁足解除')}
+ if(s.hp<=0)return finish(S.f.route==='love'?'hongyan':'sick');
+ S.m++;
+ if(S.m%(S.f.route?2:4)===0)s.sus=Math.max(0,s.sus-1);
+ if(S.m>12){S.m=1;S.y++;if(!S.f.route)promote()}
+ if(isP2()&&kk()%4===0)promote();
+ toast(isP2()?`${yLabel()}${SEAS[sea()]} · 俸银 ${w} 两`:`${MON[S.m]} · 月例 ${w} 两`);
+ startMonth();
+}
+
+// —— 结局 ——
+function finish(e){
+ if(['ruler','mother'].includes(e))S.rank=7;
+ if(e==='chong')S.rank=Math.max(S.rank,6);
+ S.ended=e;
+ const E=ENDINGS[e];
+ const g=list(GAL);if(!g.includes(e)){g.push(e);store.set(GAL,JSON.stringify(g))}
+ const a=list(ACHK);
+ for(const k in ACHS)if(!a.includes(k)&&ACHS[k].c(S,e,g.length)){a.push(k);setTimeout(()=>toast('成就：'+ACHS[k].t),400)}
+ store.set(ACHK,JSON.stringify(a));
+ store.del(KEY);
+ hud();
+ $('seal').textContent=E.seal;
+ $('chap').textContent=ENDING_CATS[E.cat].split(' · ')[0]+' · '+E.t;$('pg').style.width='100%';
+ setText('顾'+S.given,E.d);
+ showRes(E.cat==='luoxuan'?`殿选落选 · 十五岁`:`入宫 ${CNN(Math.max(1,yearNo()-13))} 年 · ${CNN(age())}岁 · ${title()} · 侍寝 ${S.cnt.sleep} 次`);
+ const ep=EPILOGUE(S,e);
+ if(ep.length){$('epi').textContent='尾声\n'+ep.join('\n');$('epi').style.display='block'}
+ const o=$('opts');o.innerHTML='';
+ o.append(btn('再入宫一次',()=>{S=fresh();renderStart()},'go'),btn(`命运图鉴 ${list(GAL).length}/${Object.keys(ENDINGS).length} · 成就 ${list(ACHK).length}/${Object.keys(ACHS).length}`,()=>openPanel('gal')));
+}
+
+// —— 开局：起名与出身 ——
+const NAMES=['婉清','知意','云舒','念安','清辞','听雪','疏桐','晚吟','若宁','攸宁','令仪','初霁'];
+function renderStart(){
+ $('seal').textContent='入宫';$('chap').textContent='宫灯一盏';$('pg').style.width='0';
+ $('hud').innerHTML='<span>承熙十三年 · 春 · 选秀</span>';
+ setText('旁白','承熙十三年春，选秀的旨意送到了顾家。你十五岁。\n\n你是顾家的女儿。宫门一入，往后几十年，都是那四方的天了。\n\n先告诉我，你叫什么名字？');
+ showRes('');
+ const o=$('opts');o.innerHTML='';
+ const row=document.createElement('div');row.className='namerow';
+ row.innerHTML='<label for="nm">顾</label><input id="nm" maxlength="3" autocomplete="off" placeholder="名"><button type="button" id="rnd">随机</button>';
+ o.append(row);
+ const nm=row.querySelector('#nm');nm.value=pickOne(NAMES);
+ row.querySelector('#rnd').onclick=()=>{nm.value=pickOne(NAMES.filter(x=>x!==nm.value))};
+ const tip=document.createElement('div');tip.className='tip';tip.textContent='选择出身：';o.append(tip);
+ for(const k in ORIGINS){const g=ORIGINS[k];o.append(btn(g.t,()=>begin(k,nm.value),'',g.d))}
+}
+function begin(k,name){
+ name=(name||'').replace(/[^一-龥a-zA-Z]/g,'').slice(0,3)||pickOne(NAMES);
+ const g=ORIGINS[k];
+ S=fresh();S.origin=k;S.given=name;
+ Object.assign(S.st,g.st);Object.assign(S.rel,g.rel);Object.assign(S.f,g.f);S.rank=g.rank;
+ startMonth();
+}
+
+// —— 存档码 ——
+const CODE_PREFIX='GDYZ1:';
+function makeCode(){const data={s:S.origin?S:null,g:list(GAL),a:list(ACHK)};const j=JSON.stringify(data);return CODE_PREFIX+btoa(unescape(encodeURIComponent(j)));}
+function loadCode(txt){
+ txt=(txt||'').trim().replace(/\s+/g,'');
+ if(!txt.startsWith(CODE_PREFIX))return '存档码不对，请确认复制完整。';
+ let d;try{d=JSON.parse(decodeURIComponent(escape(atob(txt.slice(CODE_PREFIX.length)))))}catch(e){return '存档码读不出来，可能复制得不完整。'}
+ const g=[...new Set([...list(GAL),...(d.g||[])])].filter(x=>ENDINGS[x]);store.set(GAL,JSON.stringify(g));
+ const a=[...new Set([...list(ACHK),...(d.a||[])])].filter(x=>ACHS[x]);store.set(ACHK,JSON.stringify(a));
+ if(d.s&&d.s.origin){S=Object.assign(fresh(),d.s);S.st=Object.assign(fresh().st,d.s.st);S.rel=Object.assign(fresh().rel,d.s.rel);save();$('panel').classList.remove('on');resume();return '已读取。'}
+ return '已合并图鉴和成就。这个存档码里没有进行中的游戏。';
+}
+
+// —— 菜单 ——
+let tab='me',confirmReset=false;
+function openPanel(t){tab=t||tab;confirmReset=false;drawPanel();$('panel').classList.add('on')}
+function lvl(v){return v>=9?'极':v>=6?'甚':v>=3?'中':v>=0?'浅':'恶'}
+function met(k){
+ const v=S.rel[k];if(v)return true;
+ return {ning:S.f.ning_in,tai:S.f.taihou,lu:S.f.lu,pei:S.f.route&&S.y>=6&&S.m>=4||S.y>=7,yao:S.f.route==='love'&&(S.y>=7||S.m>=4),qiu:S.f.qiu,liu:S.y>=5&&S.m>=5||S.y>=6,hui:S.y>=4&&S.m>=2||S.y>=5,gao:S.y>=5,bi:S.y>=4&&S.m>=6||S.y>=5}[k]??true;
+}
+function drawPanel(){
+ const g=list(GAL),a=list(ACHK);
+ let h=`<h2>宫灯一盏</h2>${tab==='me'?'<div class="note" style="margin-top:-2px">数值只显示个大概。宫里的事，哪能样样看得清。</div>':''}<div class="tabs">${[['me','我的处境'],['gal','命运图鉴'],['ach','成就'],['save','存档']].map(([k,v])=>`<button data-t="${k}" aria-pressed="${tab===k}">${v}</button>`).join('')}</div>`;
+ if(tab==='me'){
+  if(!S.origin){h+='<div class="note">尚未入宫。</div>'}else{
+  const bar=(l,v,max=12)=>`<div class="stat"><span>${l}</span><i><u style="width:${Math.max(0,Math.min(100,(v+2)/(max+2)*100))}%"></u></i><span>${lvl(v)}</span></div>`;
+  h+=`<div class="pcard"><div class="pname">${title()}<small>顾${S.given}</small></div><div class="pline">${yLabel()}${isP2()?SEAS[sea()]+'季':MON[S.m]}，你${CNN(age())}岁。</div><div class="pline">${ORIGINS[S.origin].t}出身${S.f.route?'，如今走在'+(S.f.route==='dark'?'凤翎':'海棠')+'线上':''}。</div></div>`;
+  h+=bar('圣宠',S.st.fav)+bar('名声',S.st.name)+bar('本心',S.st.heart)+bar('心冷',darkScore(S))+bar('猜忌',S.st.sus,10);
+  if(S.f.route==='dark')h+=bar('势力',S.st.power,10);
+  const dead={wei:S.f.wei_dead,xing:S.f.xing_dead,liu:S.f.liu_dead,ning:S.f.ning_dead,qiu:S.f.qiu_dead,lu:S.f.lu_dead,tai:S.f.nun_path};
+  const gone={xing:S.f.xing_gone||S.f.xing_free,wei:S.f.wei_away,lu:S.f.lu_gone&&!S.f.lu_dead,qiu:S.f.qiu_gone};
+  h+=`<div class="sub">人心</div>`+Object.entries(PEOPLE).filter(([k])=>met(k)).map(([k,l])=>bar(l+(dead[k]?'（已故）':gone[k]?'（离去）':''),S.rel[k])).join('');
+  h+=`<div class="sub">各方势力</div>`+FACTIONS.filter(x=>x.show(S)).map(x=>{const st=x.st(S);return `<div class="stat"><span>${x.n}</span><span style="font-size:13px;color:var(--mute)">${x.who(S)}${st?'（'+st+'）':''}</span><span style="white-space:nowrap">${st&&/已|获罪|薨/.test(st)?'—':STANCE(S.rel[x.k])}</span></div>`}).join('');
+  const ev=Object.keys(EV_NAMES).filter(k=>S.f[k]);
+  h+=`<div class="sub">手中证据（${ev.length}）</div><div class="tags">${ev.length?ev.map(k=>`<span>${EV_NAMES[k]}</span>`).join(''):'<em class="note">还没有。</em>'}</div>`;
+ }}
+ if(tab==='gal')for(const c in ENDING_CATS){h+=`<div class="cat">${ENDING_CATS[c]}</div>`;h+=Object.entries(ENDINGS).filter(([,e])=>e.cat===c).map(([k,e])=>g.includes(k)?`<div class="it"><b>${e.seal}</b><div><strong>${e.t}</strong><span>${e.hint}</span></div></div>`:`<div class="it lock"><b>?</b><div><strong>未解锁</strong><span>${e.hint}</span></div></div>`).join('')}
+ if(tab==='ach')h+=Object.entries(ACHS).map(([k,x])=>`<div class="it ${a.includes(k)?'':'lock'}"><b>${a.includes(k)?'✓':'?'}</b><div><strong>${x.t}</strong><span>${x.d}</span></div></div>`).join('');
+ if(tab==='save')h+=`<div class="sub" style="margin-top:0">导出存档</div><div class="note">生成一串存档码，复制到另一台设备上导入，就能接着玩。图鉴和成就也会一起带过去。</div><button class="act" id="mkcode">生成存档码</button><textarea class="savebox" id="code" readonly placeholder="点上面的按钮生成"></textarea><button class="act" id="cpcode">复制</button><div class="savemsg" id="msg1"></div><div class="sub">导入存档</div><div class="note">把别的设备上生成的存档码粘贴到这里。当前进度会被替换。</div><textarea class="savebox" id="incode" placeholder="粘贴存档码"></textarea><button class="act" id="ldcode">读取存档</button><div class="savemsg" id="msg2"></div>`;
+ h+=`<div class="acts"><button class="act" id="close">返回游戏</button><button class="act warn" id="reset">${confirmReset?'确定？进度会清空':'重新开始'}</button></div>`;
+ $('sheet').innerHTML=h;
+ $('sheet').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;confirmReset=false;drawPanel()});
+ $('close').onclick=()=>$('panel').classList.remove('on');
+ if(tab==='save'){
+  $('mkcode').onclick=()=>{$('code').value=makeCode();$('msg1').textContent=S.origin?'已生成。复制后在另一台设备的「存档」里导入。':'当前没有进行中的游戏，只会带上图鉴和成就。'};
+  $('cpcode').onclick=async()=>{const v=$('code').value||makeCode();$('code').value=v;try{await navigator.clipboard.writeText(v);$('msg1').textContent='已复制。'}catch(e){$('code').focus();$('code').select();$('msg1').textContent='无法自动复制，请长按上面的文字手动复制。'}};
+  $('ldcode').onclick=()=>{const r=loadCode($('incode').value);$('msg2').textContent=r;};
+ }
+ $('reset').onclick=()=>{if(!confirmReset){confirmReset=true;drawPanel();return}S=fresh();store.del(KEY);$('panel').classList.remove('on');renderStart()};
+}
+$('menuBtn').onclick=()=>openPanel();
+$('panel').onclick=e=>{if(e.target.id==='panel')$('panel').classList.remove('on')};
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')$('panel').classList.remove('on');
+ if($('panel').classList.contains('on'))return;
+ if(e.target.tagName==='INPUT')return;
+ const n=+e.key;if(n>=1&&n<=9){const b=$('opts').querySelectorAll('button')[n-1];if(b&&!b.disabled)b.click()}
+ if(e.key==='Enter'||e.key===' '){const b=$('opts').querySelector('button.go');if(b&&document.activeElement===document.body){e.preventDefault();b.click()}}
+});
+
+// —— 读档 ——
+let loaded=false;
+try{const s=JSON.parse(store.get(KEY));if(s&&s.y&&s.origin){S=Object.assign(fresh(),s);S.st=Object.assign(fresh().st,s.st);S.rel=Object.assign(fresh().rel,s.rel);loaded=true}}catch(e){}
+function resume(){
+if(!S.origin)return renderStart();
+if(S.pend&&S.cur&&N[S.cur]){const p=S.pend;hud();const n=N[S.cur];$('chap').textContent=`${yLabel()} · ${n.ch}`;setText(n.sp,typeof n.t==='function'?n.t(S):Array.isArray(n.t)?n.t[0]:n.t);showRes(p.r,p.d);const o=$('opts');o.innerHTML='';o.append(btn('继续',()=>advance(p.nx),'go'))}
+else if(S.phase==='plan'&&S.half===3){hud();$('chap').textContent=yLabel();setText('',' ');showRes((S.pendA&&S.pendA.r)||'这个月的事都做完了。',(S.pendA&&S.pendA.d)||'');const o=$('opts');o.innerHTML='';o.append(btn('继续',postActions,'go'))}
+else if(S.cur&&N[S.cur])goNode(S.cur);
+else if(S.phase==='plan')renderPlan();
+else startMonth();
+}
+resume();
+}
+</script>
+</body>
+</html>
