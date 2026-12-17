@@ -132,7 +132,7 @@ main.after #who,main.after #txt{order:5}
 #rnote .rnr b{font-size:1.3em;color:var(--w);letter-spacing:.15em}
 .lg{font-size:15px;line-height:1.9;color:var(--ink)}
 .lg .lgh{font-weight:700;letter-spacing:.2em;color:var(--w);font-size:13px;margin-bottom:2px}
-.lg .lgl{margin:2px 0}.lg .lgl i{font-style:normal;white-space:nowrap}.lg .lgl>b{color:var(--w);font-weight:700}
+.lg .lgl{margin:2px 0}.lg .lgl i{font-style:normal}.lg .lgl span{white-space:nowrap}#opts button{overflow:hidden;overflow-wrap:anywhere}.lg .lgl>b{color:var(--w);font-weight:700}
 .lg .lgr{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted var(--line)}
 .lg .lgr b{font-weight:600;white-space:nowrap}
 .lg .up{color:#3d7a4e}.lg .dn{color:#a8332b}
@@ -174,7 +174,8 @@ main{min-height:0;overflow:hidden;padding-bottom:10px!important}
 #sbar{position:absolute;right:5px;width:4px;border-radius:2px;background:color-mix(in srgb,var(--line) 60%,transparent);pointer-events:none;display:none}
 #sbar i{position:absolute;left:0;right:0;border-radius:2px;background:color-mix(in srgb,var(--gold) 85%,transparent)}
 #more{position:absolute;left:50%;transform:translateX(-50%);font-size:12px;color:var(--mute);background:color-mix(in srgb,var(--paper) 92%,transparent);border:1px solid var(--line);border-radius:12px;padding:0 10px;line-height:22px;pointer-events:none;display:none;letter-spacing:.1em}
-#opts{flex:none;margin-top:0!important;max-height:46%;overflow-y:auto;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+#opts>*{flex-shrink:0}
+#opts{flex:none;margin-top:0!important;max-height:60%;overflow-y:auto;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 #txt p,#res p{margin:0 0 .95em}#txt p:last-child,#res p:last-child{margin-bottom:0}
 #res p{margin-bottom:.92em}
 </style>
@@ -3951,6 +3952,13 @@ EVS.e_fengC = {once:1, prio:1, w:s => !s.feng && !s.f.feng_at && !s.f.cainv && !
   {t:'悄悄退回廊下，装作刚到', r:s => '你退到廊下，站了一盏茶的工夫，才让宫女进去通传。请安的时候，皇后待你和往常一样，一个字也没提。\n\n三天后，旨意到了长春宫：赐号「' + (s.feng || pick(s)) + '」。高怀恩念完，笑着说：“是皇上自己想起来的。”', fx:give, go:'@'},
   {t:'等皇上出来，在门口行礼谢恩', r:s => '皇帝出来看见你，愣了一下，随即笑了：“耳朵倒尖。”\n\n他没有怪你。三天后，旨意到了长春宫：赐号「' + (s.feng || pick(s)) + '」。可景仁宫那边，从此知道你会在屏风后面听话了。', fx:s => { give(s); s.st.sus += 1; }, go:'@'}
 ]}};
+})();
+</script>
+<script>// 宫灯一盏 · 第三十二次修订：出身说明精简
+(() => {
+const O = window.ORIGINS;
+if (O.guan) { O.guan.t = '翰林院典籍（从八品）之女'; O.guan.d = '清贫无靠，却易得圣宠，宫人也肯帮你。'; }
+if (O.zhu) { O.zhu.d = '助力多、银钱足，但圣宠来得慢，最招人眼。'; }
 })();
 </script>
 <script>
